@@ -222,7 +222,7 @@ function renderLeadList() {
   renderLeadDetail();
 }
 
-function creditTable(journey, credits) {
+function creditTable(journey, credits, reconciled) {
   const models = MODELS.map((m) => ({
     ...m,
     credits: m.id === "markov" && credits ? credits : touchCredits(journey, m.id, state.result.markov.removalEffects, state.settings.splitRule),
@@ -238,7 +238,7 @@ function creditTable(journey, credits) {
   const totals = Object.entries(byChannel)
     .map(([c, v]) => `<tr><td></td><td>${channelChip(c)}</td><td class="muted small">channel total</td>${models.map((m) => `<td class="num"><b>${pct(v[m.id])}</b></td>`).join("")}</tr>`)
     .join("");
-  const leadTotal = `<tr class="total"><td></td><td><b>Lead total</b></td><td class="muted small">${credits && state.settings.reconcile ? "Markov reconciled" : ""}</td>${models.map((m) => `<td class="num"><b>${pct(m.credits.reduce((a, b) => a + b, 0))}</b></td>`).join("")}</tr>`;
+  const leadTotal = `<tr class="total"><td></td><td><b>Lead total</b></td><td class="muted small">${reconciled ? "Markov reconciled to channel totals" : ""}</td>${models.map((m) => `<td class="num"><b>${pct(m.credits.reduce((a, b) => a + b, 0))}</b></td>`).join("")}</tr>`;
   return `<div class="table-wrap"><table><thead><tr><th class="num">#</th><th>Channel</th><th>Campaign</th>${models.map((m) => `<th class="num">${m.label}</th>`).join("")}</tr></thead>
     <tbody>${rows}${totals}${leadTotal}</tbody></table></div>`;
 }
@@ -264,13 +264,13 @@ function timeline(allTouches, journey) {
     .join("")}</ol>`;
 }
 
-function leadDetailHtml(journey, allTouches, credits, extra = "") {
+function leadDetailHtml(journey, allTouches, credits, extra = "", reconciled = false) {
   const head = `<div class="card-head"><div><h2 class="mono" style="font-size:18px">${esc(journey.lead_id)}</h2>
     <p>${journey.converted ? `Converted ${fmtDateTime(journey.conversionMs)}` : "Did not convert"} · source of record: ${esc(channelLabel(journey.sourceOfRecord ?? "—"))}</p></div>
     ${journey.converted ? `<span class="badge badge-green">Converted</span>` : `<span class="badge badge-grey">Not converted</span>`}</div>`;
   const path = `<div class="eyebrow" style="margin-bottom:8px">Path the model sees</div>${pathChips(journey.steps.map((s) => s.channel), journey.converted)}`;
   const credit = journey.converted
-    ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per touch</div>${creditTable(journey, credits)}`
+    ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per touch</div>${creditTable(journey, credits, reconciled)}`
     : `<div class="callout" style="margin-top:16px">This journey did not convert, so it earns no credit. It still matters: it is one of the failed paths Markov learns from.</div>`;
   return `${head}${extra}${path}<div class="eyebrow" style="margin:20px 0 8px">Timeline</div>${timeline(allTouches, journey)}${credit}`;
 }
@@ -282,7 +282,7 @@ function renderLeadDetail() {
     return;
   }
   const all = state.result.byLead.get(j.lead_id) ?? j.touches;
-  $("#lead-detail").innerHTML = leadDetailHtml(j, all, state.result.leadCreditById.get(j.lead_id));
+  $("#lead-detail").innerHTML = leadDetailHtml(j, all, state.result.leadCreditById.get(j.lead_id), "", state.settings.reconcile);
 }
 
 // ---------------------------------------------------------------- render: try
