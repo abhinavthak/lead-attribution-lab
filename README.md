@@ -1,0 +1,107 @@
+# Lead Attribution Lab
+
+A working prototype for multi-touch lead attribution. It takes a CRM touch log (one row per touch, with the landing URL) and splits each conversion across channels with five models, side by side:
+
+| Model | Question it answers |
+|---|---|
+| **Markov** (primary) | Which channels do conversions depend on? Removal effect from a transition graph of every journey, converting and not. |
+| First touch | What brought the lead in? |
+| Last touch | What made them act? |
+| U-shaped | 40% first, 40% last, 20% shared by the middle steps |
+| Linear | Equal credit to every step |
+
+Everything runs in the browser. Nothing is uploaded.
+
+## What's in the demo
+
+- **Overview**: credit by channel under each model, Markov removal effects, the most common journeys, and auto-generated notes on where the models disagree.
+- **Lead explorer**: any lead's timeline, its merged path, and the credit each touch gets under every model.
+- **Try your URLs**: paste a lead's URL dump (`timestamp, url` per line) to see how each URL is mapped and credited.
+- **Stability check**: Markov on two halves of the data. If channel shares move by more than 5 points, there isn't enough data yet.
+- **Validation**: the in-browser Markov and heuristic models compared with the reference [`ChannelAttribution`](https://pypi.org/project/ChannelAttribution/) Python package.
+- **Downloads**: channel-level and lead-level JSON, plus the sample CSVs.
+
+Settings: conversion event (qualified lead or enrolment), lookback window, re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+
+## Are these real models?
+
+Yes. `src/models.js` implements ChannelAttribution's definitions:
+
+- Markov builds a k-order transition graph with `(start)`, `(conversion)` and `(null)` states. It computes P(conversion | start), then removes each channel in turn and measures the drop. That drop is the removal effect, and credit is proportional to it. ChannelAttribution estimates these probabilities by simulation; this code solves the absorbing chain exactly.
+- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if any heuristic differs at all. Current result: at most **0.17 points** for Markov orders 1–3, and an exact match for first, last and linear. CI runs this check on every push.
+
+## Run it locally
+
+```bash
+python3 -m http.server 8765      # then open http://localhost:8765
+npm test                         # unit tests (Node 20+)
+
+# Optional: re-run the ChannelAttribution comparison
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+node scripts/export-paths.mjs
+.venv/bin/python scripts/reference_channelattribution.py
+```
+
+No build step: plain HTML, CSS and ES modules.
+
+## Using your own export
+
+Load two CSVs from the sidebar.
+
+`touches.csv`, one row per touch:
+
+```
+lead_id,timestamp,url,touch_type,referrer
+L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&gclid=…,lead_submit,
+L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&utm_medium=reengagement,click,
+L-10001,2026-09-21T10:05:00+05:30,,call,
+```
+
+`touch_type` is `lead_submit`, `click`, `visit` or `call`. `referrer` is optional.
+
+`leads.csv`, one row per lead, **including leads that never converted** (leave the dates blank):
+
+```
+lead_id,university,created_at,qualified_at,enrolled_at
+L-10001,univa,2026-09-14T11:22:00+05:30,2026-11-27T11:00:00+05:30,
+```
+
+## How a URL becomes a channel
+
+Parameter names are lower-cased first, so `utm_Medium` works, and unfilled placeholders such as `{gender}` are dropped. Then the first matching rule wins:
+
+1. `touch_type = call` → counsellor call
+2. `gclid` / `gbraid` / `wbraid` → Google Ads (works even when `utm_source` is missing)
+3. `utm_source` = whatsapp / email / sms → that owned channel
+4. `utm_source` + `utm_medium` → Google Ads, Meta Ads, influencer, organic
+5. Internal `media` param: `IGAW-Search` → Google Ads, `Instagram` → influencer
+6. `fbclid` → Meta Ads
+7. Search-engine or social referrer → organic search or organic social
+8. No parameters and no referrer → direct. Anything else → **Unmapped**, flagged for review
+
+The internal `source` param is the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down. Add rules in `src/parse.js`.
+
+## Project layout
+
+```
+index.html                 the app shell
+assets/styles.css          design tokens (PostHog DESIGN.md via getdesign.md) + components
+src/parse.js               URL → source / medium / channel + tags
+src/pipeline.js            touches → journeys (lookback, labels, merging) → path table
+src/models.js              Markov (k-order, removal effects) + heuristics
+src/leadCredit.js          lead-level credit and reconciliation
+src/synth.js               seeded synthetic data generator
+src/charts.js              SVG bar charts
+src/app.js                 UI
+scripts/                   export + ChannelAttribution comparison
+test/                      node:test unit tests
+data/                      sample export + reference results
+```
+
+## Caveats
+
+- **The sample data is synthetic.** It has a known pattern: WhatsApp, counsellor calls and influencer touches raise the chance of qualifying, while brand search mostly follows intent. Domains, IDs and campaign names are made up.
+- **Markov shows dependence, not causation.** It still credits brand search that only shows up because the lead already intended to convert. Use holdout tests before moving budget.
+- **Data quality matters more than the model.** Untagged WhatsApp links or overwritten sources give a confident but wrong answer from every model.
+
+Design reference: [PostHog DESIGN.md on getdesign.md](https://getdesign.md/posthog/design-md).

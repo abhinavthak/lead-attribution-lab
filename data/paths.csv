@@ -1,0 +1,2223 @@
+path,total_conversions,total_null
+direct > instagram_influencer > google_cpc > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > email > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > email,0,4
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > email,1,0
+instagram_influencer,10,11
+google_organic > counsellor_call > google_cpc > whatsapp > instagram_influencer,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social,0,5
+meta_paid_social > counsellor_call,19,64
+google_cpc > whatsapp > google_cpc,3,14
+direct > google_cpc > counsellor_call > whatsapp,1,9
+google_organic > google_cpc,19,32
+google_organic > whatsapp > counsellor_call > instagram_influencer > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call,1,0
+direct > counsellor_call > google_cpc > whatsapp,1,4
+google_organic > direct > google_organic > whatsapp > email,0,1
+meta_paid_social > counsellor_call > email,2,14
+meta_paid_social > counsellor_call > whatsapp > counsellor_call,2,9
+google_organic > whatsapp > counsellor_call > google_cpc > whatsapp,1,1
+google_organic > direct > whatsapp > sms > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > email > google_cpc,3,2
+google_organic > counsellor_call > email > google_cpc,3,4
+direct > google_cpc > counsellor_call > email > sms > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call > meta_paid_social > whatsapp,0,1
+instagram_influencer > counsellor_call > google_cpc > email > sms,0,1
+google_cpc > counsellor_call,37,119
+instagram_influencer > sms > email > whatsapp > meta_paid_social,0,1
+meta_paid_social > google_cpc,17,22
+direct > counsellor_call > google_cpc,4,7
+direct > counsellor_call > google_cpc > whatsapp > meta_paid_social,1,0
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc > whatsapp > counsellor_call > meta_paid_social > counsellor_call > google_cpc,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > whatsapp > instagram_influencer > whatsapp > google_cpc,1,0
+instagram_influencer > email > whatsapp > counsellor_call > whatsapp,1,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > instagram_influencer > email,0,1
+google_organic > whatsapp,11,22
+google_cpc > counsellor_call > whatsapp,29,66
+google_cpc > counsellor_call > sms > meta_paid_social,1,2
+direct > counsellor_call > whatsapp > email > whatsapp,1,1
+google_organic > direct > email > counsellor_call > meta_paid_social > email > google_cpc > whatsapp,0,1
+instagram_influencer > counsellor_call,13,13
+google_organic > counsellor_call > google_cpc > email,1,3
+meta_paid_social > email > google_cpc > instagram_influencer,0,1
+google_organic > direct > counsellor_call > email > whatsapp > google_cpc,1,0
+direct,4,23
+direct > meta_paid_social > google_organic > whatsapp > meta_paid_social > email > google_cpc > email > whatsapp,1,0
+google_cpc > email > google_cpc > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > email,1,3
+meta_paid_social > google_cpc > counsellor_call,5,12
+google_cpc,31,90
+meta_paid_social > counsellor_call > google_cpc,13,14
+meta_paid_social > google_organic > instagram_influencer > counsellor_call > email > whatsapp > google_cpc > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc,5,8
+direct > google_organic > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > direct > google_cpc > counsellor_call > sms,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc,16,11
+google_cpc > whatsapp > counsellor_call > whatsapp,4,8
+google_cpc > email > whatsapp,3,10
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call,1,1
+google_cpc > counsellor_call > email > sms > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > whatsapp,5,10
+google_organic > counsellor_call > whatsapp > counsellor_call > google_cpc > whatsapp,1,0
+google_cpc > whatsapp > counsellor_call > google_cpc > email,0,2
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp,2,3
+meta_paid_social > email > whatsapp > google_cpc > email > counsellor_call,0,1
+google_cpc > meta_paid_social > whatsapp > email,0,1
+google_organic > direct > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp > sms > whatsapp > counsellor_call > whatsapp > email,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social > google_cpc,0,2
+instagram_influencer > counsellor_call > instagram_influencer > email,0,1
+direct > counsellor_call > google_cpc > meta_paid_social,0,1
+direct > google_organic > counsellor_call > meta_paid_social > whatsapp,0,2
+google_organic > google_cpc > counsellor_call,9,28
+google_cpc > counsellor_call > whatsapp > counsellor_call > email > instagram_influencer,0,1
+meta_paid_social > sms > counsellor_call > email > meta_paid_social,0,1
+direct > google_organic > google_cpc > counsellor_call > whatsapp,0,2
+meta_paid_social > google_organic > whatsapp > meta_paid_social > whatsapp > email,0,1
+google_cpc > whatsapp > email > google_cpc > counsellor_call,1,1
+meta_paid_social,11,42
+google_cpc > email > google_cpc > instagram_influencer > meta_paid_social,0,2
+google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call > email,0,1
+direct > google_cpc > counsellor_call > instagram_influencer > sms,0,1
+google_organic > meta_paid_social > whatsapp,1,11
+direct > instagram_influencer > counsellor_call > email > instagram_influencer > google_cpc,0,1
+google_organic > email > meta_paid_social,1,0
+meta_paid_social > counsellor_call > whatsapp,16,24
+google_organic > meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp > email > whatsapp > email,0,1
+google_organic > counsellor_call,22,49
+google_organic > counsellor_call > email > whatsapp,5,8
+google_organic > counsellor_call > whatsapp > email > meta_paid_social,0,1
+google_cpc > email > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > email,3,5
+google_cpc > counsellor_call > meta_paid_social > google_cpc > whatsapp > email > whatsapp,0,1
+instagram_influencer > counsellor_call > email,3,1
+meta_paid_social > google_cpc > whatsapp,4,6
+meta_paid_social > counsellor_call > whatsapp > email,0,7
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > sms > google_cpc,1,0
+google_organic > counsellor_call > email,6,18
+google_organic > counsellor_call > whatsapp,8,35
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > email > whatsapp > google_cpc,0,1
+instagram_influencer > counsellor_call > email > google_cpc,2,3
+meta_paid_social > google_cpc > instagram_influencer > whatsapp > email > whatsapp,0,1
+google_organic > google_cpc > whatsapp > counsellor_call,2,5
+google_cpc > counsellor_call > whatsapp > instagram_influencer,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > sms,1,0
+google_cpc > counsellor_call > google_cpc > whatsapp,3,13
+google_cpc > counsellor_call > email,8,25
+direct > whatsapp > google_cpc,1,2
+google_organic > meta_paid_social > counsellor_call > google_cpc,4,5
+google_organic > meta_paid_social > counsellor_call > whatsapp > counsellor_call,1,2
+google_cpc > counsellor_call > email > whatsapp > meta_paid_social,0,2
+direct > instagram_influencer > whatsapp,0,1
+google_cpc > sms > meta_paid_social > email > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > email > instagram_influencer > whatsapp,0,1
+meta_paid_social > counsellor_call > email > google_cpc > meta_paid_social,1,0
+direct > email > google_cpc,1,0
+direct > google_cpc > meta_paid_social,0,1
+google_cpc > counsellor_call > google_cpc,24,29
+direct > google_organic > meta_paid_social > counsellor_call > instagram_influencer,0,1
+direct > instagram_influencer,1,1
+direct > instagram_influencer > whatsapp > counsellor_call > google_cpc > email,1,0
+google_cpc > email > google_cpc > email > whatsapp > sms > instagram_influencer > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > email > whatsapp,5,10
+meta_paid_social > counsellor_call > email > google_cpc > meta_paid_social > google_cpc,0,1
+direct > counsellor_call > google_cpc > email > meta_paid_social > email > whatsapp,1,0
+google_cpc > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_cpc > email > sms,1,4
+google_cpc > email > meta_paid_social > whatsapp > email,0,1
+instagram_influencer > counsellor_call > google_cpc,8,9
+direct > counsellor_call > whatsapp,8,17
+meta_paid_social > google_cpc > meta_paid_social > email > google_cpc,0,1
+instagram_influencer > counsellor_call > meta_paid_social,0,3
+google_organic > meta_paid_social > counsellor_call > whatsapp,3,8
+google_cpc > counsellor_call > meta_paid_social,4,16
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp,2,0
+google_cpc > meta_paid_social > instagram_influencer > whatsapp > google_cpc > email,0,1
+direct > google_cpc > counsellor_call > email > google_cpc,1,1
+google_cpc > sms > email,1,3
+google_organic > meta_paid_social > whatsapp > email > meta_paid_social > counsellor_call > email,0,1
+google_cpc > counsellor_call > email > google_cpc > whatsapp > email > google_cpc,1,0
+google_cpc > meta_paid_social,1,10
+meta_paid_social > google_cpc > meta_paid_social > instagram_influencer > whatsapp > google_cpc > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > email > whatsapp > google_cpc,1,2
+google_organic > google_cpc > counsellor_call > google_cpc,4,4
+direct > instagram_influencer > counsellor_call > google_cpc,0,2
+meta_paid_social > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > instagram_influencer > counsellor_call,5,3
+google_organic > instagram_influencer > counsellor_call > instagram_influencer,0,2
+direct > counsellor_call,3,29
+direct > google_organic > counsellor_call,3,3
+google_cpc > counsellor_call > email > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+google_organic > email,0,11
+meta_paid_social > counsellor_call > email > whatsapp,5,5
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp,1,9
+google_organic > direct > google_organic > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp > google_cpc > whatsapp > meta_paid_social,1,0
+google_organic > counsellor_call > whatsapp > google_cpc,12,2
+meta_paid_social > whatsapp > counsellor_call > instagram_influencer > email > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > counsellor_call > whatsapp > instagram_influencer > email > whatsapp > email > whatsapp,0,1
+direct > meta_paid_social > direct > counsellor_call > meta_paid_social > whatsapp > meta_paid_social,0,1
+direct > meta_paid_social > counsellor_call > google_cpc > email > whatsapp > google_cpc > meta_paid_social,1,0
+google_organic,16,28
+instagram_influencer > email,2,5
+google_organic > direct > google_cpc > counsellor_call > meta_paid_social,0,1
+direct > google_organic > google_cpc > counsellor_call,2,2
+google_cpc > email > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > meta_paid_social > whatsapp > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > google_cpc > whatsapp,1,1
+google_cpc > counsellor_call > google_cpc > instagram_influencer > email > whatsapp,0,1
+google_cpc > whatsapp,9,59
+direct > counsellor_call > google_cpc > whatsapp > email,0,2
+google_organic > whatsapp > google_cpc,2,3
+google_cpc > email > google_cpc,4,11
+instagram_influencer > whatsapp > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > direct > whatsapp > meta_paid_social > whatsapp > google_cpc > whatsapp,0,1
+google_organic > whatsapp > sms > counsellor_call > sms,1,0
+google_organic > counsellor_call > whatsapp > counsellor_call > instagram_influencer,1,0
+google_cpc > counsellor_call > email > google_cpc > whatsapp > email > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > instagram_influencer > meta_paid_social > email,0,1
+direct > email > instagram_influencer > meta_paid_social > google_cpc > email,0,1
+meta_paid_social > counsellor_call > email > whatsapp > google_cpc > whatsapp > instagram_influencer > email > sms,0,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social,0,3
+google_organic > counsellor_call > meta_paid_social,2,6
+google_cpc > whatsapp > google_cpc > email > whatsapp > email > whatsapp,0,1
+direct > counsellor_call > whatsapp > counsellor_call > whatsapp,0,3
+google_organic > google_cpc > counsellor_call > email > whatsapp > meta_paid_social,0,3
+direct > counsellor_call > meta_paid_social > whatsapp,0,1
+direct > meta_paid_social > counsellor_call,1,4
+google_organic > whatsapp > counsellor_call > whatsapp,0,2
+direct > meta_paid_social > google_cpc > counsellor_call > sms > google_cpc,0,1
+google_organic > counsellor_call > google_cpc,13,16
+instagram_influencer > whatsapp > counsellor_call > whatsapp,2,2
+google_organic > google_cpc > whatsapp > email > google_cpc > whatsapp > email > sms,0,1
+google_cpc > counsellor_call > sms > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > whatsapp > google_cpc > email,0,1
+meta_paid_social > email > google_cpc > whatsapp > sms,0,1
+google_cpc > counsellor_call > whatsapp > email > google_cpc > sms,0,1
+google_cpc > meta_paid_social > email,3,5
+google_organic > google_cpc > counsellor_call > email > google_cpc > instagram_influencer,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > sms,0,1
+meta_paid_social > email > whatsapp > google_cpc > whatsapp,1,1
+google_cpc > instagram_influencer,1,4
+google_cpc > email > counsellor_call > google_cpc,1,1
+google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > counsellor_call,0,2
+meta_paid_social > google_organic > counsellor_call > email > meta_paid_social > email > instagram_influencer > whatsapp,0,1
+meta_paid_social > email > whatsapp,2,4
+direct > instagram_influencer > counsellor_call > whatsapp > meta_paid_social,1,0
+google_organic > whatsapp > sms,0,2
+google_cpc > counsellor_call > meta_paid_social > instagram_influencer > email > sms,0,1
+google_cpc > counsellor_call > email > whatsapp > sms > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > google_cpc > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > google_cpc > email,0,2
+google_cpc > email > counsellor_call > email,1,0
+direct > google_cpc > sms > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > meta_paid_social > whatsapp,1,4
+google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > email > whatsapp > counsellor_call > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > email > sms > email > whatsapp,0,1
+google_organic > direct > google_cpc > instagram_influencer,0,1
+google_cpc > whatsapp > sms > counsellor_call > meta_paid_social > whatsapp,1,0
+direct > google_organic > email > whatsapp,0,1
+google_cpc > counsellor_call > email > google_cpc,4,5
+google_cpc > counsellor_call > sms > google_cpc > meta_paid_social,0,1
+direct > counsellor_call > whatsapp > google_cpc > email > whatsapp > email > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > email > google_cpc,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > meta_paid_social > whatsapp > google_cpc > whatsapp,1,0
+google_cpc > counsellor_call > instagram_influencer,1,6
+google_organic > google_cpc > whatsapp,6,16
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > email > whatsapp > meta_paid_social,1,0
+direct > google_cpc,5,14
+google_cpc > counsellor_call > meta_paid_social > google_cpc > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > meta_paid_social > whatsapp > counsellor_call,0,1
+instagram_influencer > counsellor_call > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > google_organic > whatsapp,0,1
+google_cpc > email,4,23
+direct > google_cpc > meta_paid_social > google_cpc > sms > google_cpc > instagram_influencer,0,1
+direct > google_organic > counsellor_call > google_cpc,1,1
+direct > google_cpc > meta_paid_social > google_cpc,0,2
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > email,0,1
+google_organic > google_cpc > whatsapp > email > counsellor_call > email,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > sms > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > whatsapp > google_cpc,5,5
+google_organic > direct > instagram_influencer > email > counsellor_call,1,0
+google_organic > meta_paid_social > whatsapp > meta_paid_social > counsellor_call,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > counsellor_call > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > meta_paid_social > email > whatsapp,0,1
+meta_paid_social > whatsapp > counsellor_call > sms > email > whatsapp,0,1
+meta_paid_social > google_cpc > meta_paid_social,0,3
+meta_paid_social > counsellor_call > whatsapp > google_cpc,7,2
+google_organic > meta_paid_social > google_cpc > email > counsellor_call > whatsapp > email,0,1
+google_organic > email > counsellor_call > email > whatsapp,1,0
+instagram_influencer > counsellor_call > google_cpc > email,1,3
+google_cpc > meta_paid_social > email > sms > whatsapp > google_cpc > whatsapp > google_cpc > email,0,1
+direct > google_organic > direct > counsellor_call,0,2
+google_organic > counsellor_call > whatsapp > meta_paid_social > google_cpc,0,2
+meta_paid_social > counsellor_call > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > email > google_cpc,3,4
+google_organic > counsellor_call > whatsapp > meta_paid_social > whatsapp,0,2
+google_cpc > counsellor_call > meta_paid_social > whatsapp,0,6
+meta_paid_social > counsellor_call > whatsapp > email > whatsapp > google_cpc,3,0
+google_organic > meta_paid_social > email > google_cpc > email > whatsapp,0,1
+direct > sms > email > whatsapp > google_cpc > whatsapp,1,0
+google_organic > counsellor_call > meta_paid_social > whatsapp,0,4
+google_cpc > whatsapp > meta_paid_social > counsellor_call,0,1
+instagram_influencer > counsellor_call > whatsapp > instagram_influencer > whatsapp > sms > google_cpc,0,1
+google_organic > instagram_influencer > whatsapp > counsellor_call > sms > whatsapp > email > whatsapp > email > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > whatsapp > email > whatsapp,1,4
+google_cpc > meta_paid_social > whatsapp > google_cpc > email > whatsapp > counsellor_call > sms > whatsapp > counsellor_call,0,1
+google_organic > direct > google_cpc > whatsapp,0,3
+meta_paid_social > google_cpc > email > whatsapp > meta_paid_social > email,0,1
+direct > google_cpc > counsellor_call > google_cpc > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > meta_paid_social > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+google_organic > email > whatsapp > email,0,1
+direct > google_cpc > email,0,2
+google_cpc > email > sms > whatsapp,0,1
+google_organic > counsellor_call > email > sms,1,3
+meta_paid_social > counsellor_call > email > google_cpc,4,7
+direct > google_organic > google_cpc,1,3
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > email > google_cpc > email,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc,1,1
+google_cpc > meta_paid_social > email > whatsapp,0,2
+meta_paid_social > sms,0,5
+google_cpc > sms > instagram_influencer,0,2
+google_organic > counsellor_call > whatsapp > sms > whatsapp > google_cpc,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > email,0,1
+instagram_influencer > counsellor_call > whatsapp > email > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > email > whatsapp > counsellor_call,1,0
+meta_paid_social > google_cpc > meta_paid_social > google_cpc,0,2
+google_organic > counsellor_call > email > google_cpc > sms,0,1
+google_organic > direct > counsellor_call > google_cpc > email > whatsapp,1,0
+meta_paid_social > whatsapp,4,23
+google_cpc > whatsapp > counsellor_call > whatsapp > email > sms > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > email > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > meta_paid_social > counsellor_call,1,3
+google_cpc > whatsapp > email > google_cpc,2,2
+direct > google_cpc > counsellor_call > meta_paid_social,0,2
+google_organic > whatsapp > sms > meta_paid_social > google_cpc > sms > google_cpc,1,0
+meta_paid_social > email,3,7
+direct > google_organic > google_cpc > counsellor_call > email > meta_paid_social > whatsapp > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > sms > whatsapp > instagram_influencer > email > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > counsellor_call,3,10
+google_cpc > meta_paid_social > whatsapp > counsellor_call > whatsapp > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > meta_paid_social > counsellor_call > google_cpc,0,1
+instagram_influencer > email > whatsapp,2,3
+instagram_influencer > whatsapp > email > google_cpc,1,0
+direct > counsellor_call > email > meta_paid_social > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc > sms > email > whatsapp,0,1
+google_organic > direct > instagram_influencer > counsellor_call > sms > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social,0,6
+meta_paid_social > whatsapp > counsellor_call > sms > whatsapp > sms > email > whatsapp,1,0
+meta_paid_social > google_cpc > counsellor_call > email,1,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social,0,7
+instagram_influencer > counsellor_call > email > google_cpc > whatsapp > instagram_influencer > google_cpc,1,0
+google_organic > meta_paid_social > whatsapp > google_cpc > whatsapp > instagram_influencer > counsellor_call > whatsapp,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp,1,0
+direct > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc > meta_paid_social,0,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > email > whatsapp > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social > email,0,2
+google_cpc > meta_paid_social > whatsapp,3,8
+google_organic > google_cpc > email > sms > meta_paid_social,0,1
+direct > google_organic > counsellor_call > google_cpc > whatsapp > meta_paid_social > google_cpc,0,1
+google_cpc > counsellor_call > instagram_influencer > meta_paid_social > email > whatsapp > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > whatsapp,0,1
+direct > google_organic > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+direct > whatsapp,5,12
+instagram_influencer > whatsapp > meta_paid_social,1,1
+meta_paid_social > google_cpc > email > meta_paid_social > sms,0,1
+google_organic > whatsapp > meta_paid_social > whatsapp > counsellor_call > instagram_influencer,0,1
+direct > google_cpc > whatsapp > email > whatsapp > instagram_influencer > sms > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > whatsapp > email > whatsapp,0,4
+google_cpc > counsellor_call > whatsapp > sms,0,7
+meta_paid_social > google_cpc > email > whatsapp,2,2
+google_cpc > counsellor_call > instagram_influencer > whatsapp,0,1
+meta_paid_social > counsellor_call > meta_paid_social > sms,1,1
+google_cpc > whatsapp > sms > google_cpc,0,2
+google_cpc > sms > whatsapp > meta_paid_social > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > email > whatsapp,1,0
+direct > google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > counsellor_call > meta_paid_social,0,1
+meta_paid_social > whatsapp > meta_paid_social,1,0
+direct > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > whatsapp > counsellor_call > meta_paid_social > email > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call,1,4
+google_organic > counsellor_call > email > whatsapp > google_cpc,1,1
+google_organic > counsellor_call > meta_paid_social > sms > whatsapp > google_cpc > whatsapp > google_cpc > instagram_influencer > google_cpc > whatsapp,0,1
+direct > google_cpc > whatsapp > counsellor_call,0,2
+meta_paid_social > counsellor_call > email > whatsapp > counsellor_call > meta_paid_social > counsellor_call,0,1
+meta_paid_social > google_cpc > counsellor_call > sms > whatsapp > google_cpc > sms > counsellor_call,0,1
+google_organic > whatsapp > google_cpc > whatsapp,0,2
+meta_paid_social > counsellor_call > sms > email,1,2
+meta_paid_social > whatsapp > email,1,6
+meta_paid_social > whatsapp > google_cpc > whatsapp > instagram_influencer > whatsapp > email > counsellor_call > google_cpc > whatsapp,0,1
+direct > google_organic > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > sms,0,1
+direct > google_organic > counsellor_call > google_cpc > sms,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > email > counsellor_call > email > whatsapp > google_cpc,1,0
+instagram_influencer > whatsapp > meta_paid_social > counsellor_call > google_cpc,1,0
+google_cpc > whatsapp > google_cpc > counsellor_call,0,7
+instagram_influencer > counsellor_call > whatsapp > google_cpc > sms,0,1
+google_cpc > counsellor_call > sms,3,8
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > google_cpc > meta_paid_social > sms,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp,3,3
+meta_paid_social > counsellor_call > google_cpc > whatsapp,0,7
+meta_paid_social > google_organic > google_cpc > counsellor_call > sms,0,1
+google_organic > counsellor_call > google_cpc > instagram_influencer > email,0,1
+google_organic > meta_paid_social > whatsapp > email,0,4
+direct > meta_paid_social > whatsapp > google_cpc,1,2
+instagram_influencer > meta_paid_social,1,1
+instagram_influencer > counsellor_call > email > whatsapp,2,1
+google_organic > whatsapp > google_cpc > whatsapp > meta_paid_social > google_cpc > whatsapp > email,0,1
+direct > meta_paid_social > counsellor_call > whatsapp,1,4
+direct > email > meta_paid_social,0,1
+google_organic > direct > meta_paid_social > counsellor_call > google_cpc > email,0,1
+google_cpc > whatsapp > counsellor_call,5,11
+google_organic > email > counsellor_call > email,0,1
+meta_paid_social > counsellor_call > meta_paid_social > email,0,3
+direct > counsellor_call > sms > email,0,1
+google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp > email > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call,0,3
+meta_paid_social > counsellor_call > email > meta_paid_social,0,5
+meta_paid_social > google_organic > counsellor_call > whatsapp,2,4
+meta_paid_social > direct > counsellor_call > google_cpc,0,2
+google_organic > google_cpc > whatsapp > meta_paid_social,1,2
+google_cpc > counsellor_call > instagram_influencer > email > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > sms,1,0
+direct > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > email > google_cpc,0,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > whatsapp > email > instagram_influencer > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > whatsapp > meta_paid_social,1,0
+meta_paid_social > whatsapp > counsellor_call,1,9
+google_organic > google_cpc > counsellor_call > google_cpc > email > google_cpc,0,1
+meta_paid_social > direct > whatsapp > google_cpc > sms,1,0
+google_organic > google_cpc > counsellor_call > meta_paid_social > instagram_influencer > google_cpc > whatsapp,0,1
+direct > counsellor_call > email > whatsapp,3,4
+google_cpc > counsellor_call > whatsapp > email > counsellor_call > whatsapp,0,2
+meta_paid_social > whatsapp > counsellor_call > whatsapp > sms,1,0
+google_organic > counsellor_call > whatsapp > counsellor_call > whatsapp > instagram_influencer > whatsapp > meta_paid_social > sms,0,1
+google_organic > counsellor_call > whatsapp > counsellor_call > email > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social > whatsapp > google_cpc > meta_paid_social > counsellor_call,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call,0,2
+instagram_influencer > whatsapp > google_cpc > sms > whatsapp > counsellor_call > email,0,1
+meta_paid_social > counsellor_call > meta_paid_social,1,8
+meta_paid_social > google_cpc > counsellor_call > whatsapp > email > whatsapp,1,1
+google_organic > google_cpc > instagram_influencer > google_cpc > whatsapp > sms,0,1
+direct > meta_paid_social > whatsapp > instagram_influencer,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > sms,0,1
+direct > sms > google_cpc > email > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > direct > whatsapp > google_cpc > email,0,1
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call,1,1
+google_organic > google_cpc > counsellor_call > instagram_influencer,0,3
+google_organic > whatsapp > counsellor_call,3,7
+google_cpc > counsellor_call > whatsapp > email > google_cpc,4,1
+google_cpc > sms,0,10
+instagram_influencer > counsellor_call > whatsapp > google_cpc > meta_paid_social > instagram_influencer > email,0,1
+google_organic > direct > google_cpc > counsellor_call > email > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call,5,7
+meta_paid_social > google_cpc > email,2,10
+direct > whatsapp > meta_paid_social > email > meta_paid_social,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > meta_paid_social,0,1
+direct > counsellor_call > sms > whatsapp > google_cpc > whatsapp > email,0,1
+google_cpc > counsellor_call > whatsapp > email > google_cpc > counsellor_call,0,1
+instagram_influencer > counsellor_call > email > sms > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > counsellor_call,0,1
+meta_paid_social > google_cpc > whatsapp > meta_paid_social > whatsapp > google_cpc,0,1
+instagram_influencer > whatsapp > email > whatsapp > meta_paid_social > email,1,0
+instagram_influencer > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > direct > google_cpc > counsellor_call > whatsapp > google_cpc > email,0,1
+google_cpc > sms > meta_paid_social > whatsapp > meta_paid_social,0,1
+meta_paid_social > google_organic > counsellor_call > google_cpc > whatsapp > email,0,1
+google_organic > counsellor_call > google_cpc > sms,0,2
+direct > google_cpc > meta_paid_social > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > direct > google_cpc > meta_paid_social > counsellor_call > whatsapp,0,1
+google_organic > google_cpc > whatsapp > sms > google_cpc,0,1
+google_organic > direct > counsellor_call > whatsapp,0,8
+google_organic > google_cpc > whatsapp > sms,1,0
+google_cpc > whatsapp > counsellor_call > whatsapp > meta_paid_social > counsellor_call,0,1
+instagram_influencer > counsellor_call > whatsapp > meta_paid_social > whatsapp > email > whatsapp > email,1,0
+meta_paid_social > counsellor_call > email > meta_paid_social > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > whatsapp > email > meta_paid_social,2,3
+meta_paid_social > counsellor_call > sms,2,4
+direct > google_cpc > whatsapp,0,8
+google_organic > direct > counsellor_call > email > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > instagram_influencer > meta_paid_social,0,2
+meta_paid_social > google_organic > meta_paid_social > email,0,1
+direct > google_organic > instagram_influencer > whatsapp,0,1
+meta_paid_social > whatsapp > counsellor_call > email > meta_paid_social > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > meta_paid_social,1,1
+instagram_influencer > google_cpc > whatsapp > counsellor_call > email > sms > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp > meta_paid_social > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc,1,6
+meta_paid_social > direct > email > whatsapp > instagram_influencer,0,1
+meta_paid_social > google_organic > counsellor_call > email > google_cpc > whatsapp > google_cpc,0,1
+direct > google_organic > counsellor_call > meta_paid_social,1,0
+google_organic > counsellor_call > whatsapp > email > google_cpc,2,1
+google_cpc > meta_paid_social > sms > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > counsellor_call,0,4
+meta_paid_social > sms > google_cpc > email,0,1
+google_organic > google_cpc > whatsapp > email > sms > email > counsellor_call,0,1
+direct > counsellor_call > email > whatsapp > counsellor_call,0,1
+instagram_influencer > counsellor_call > whatsapp > google_cpc > sms > google_cpc,1,0
+google_organic > direct > whatsapp > email > instagram_influencer > meta_paid_social > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > whatsapp > email,1,6
+meta_paid_social > counsellor_call > whatsapp > email > whatsapp > email > whatsapp,0,2
+meta_paid_social > google_organic > counsellor_call,0,5
+google_organic > direct > counsellor_call,1,2
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp,1,8
+google_organic > direct > google_cpc > email,0,2
+meta_paid_social > counsellor_call > google_cpc > email,2,4
+google_cpc > counsellor_call > email > google_cpc > email,1,3
+meta_paid_social > counsellor_call > google_cpc > email > google_cpc > email > google_cpc,0,1
+google_organic > meta_paid_social,5,8
+direct > meta_paid_social > whatsapp,0,2
+meta_paid_social > instagram_influencer > counsellor_call > email > google_cpc > email,0,1
+google_organic > direct > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > email > google_cpc > whatsapp,0,2
+google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp,0,3
+google_cpc > email > whatsapp > counsellor_call > meta_paid_social,0,1
+google_cpc > counsellor_call > email > sms,0,2
+instagram_influencer > google_cpc > whatsapp,0,3
+instagram_influencer > counsellor_call > sms > whatsapp,1,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > meta_paid_social > whatsapp > sms > instagram_influencer > google_cpc,1,0
+google_organic > counsellor_call > whatsapp > counsellor_call > whatsapp,1,2
+meta_paid_social > email > instagram_influencer,0,2
+google_organic > counsellor_call > instagram_influencer > google_cpc,1,2
+meta_paid_social > google_organic > whatsapp > email > google_cpc,0,1
+direct > whatsapp > google_cpc > email,0,2
+google_organic > instagram_influencer > counsellor_call > meta_paid_social > google_cpc > email > meta_paid_social > sms,0,1
+google_organic > email > counsellor_call > whatsapp > meta_paid_social,1,0
+google_organic > whatsapp > counsellor_call > email,0,4
+meta_paid_social > google_cpc > email > whatsapp > sms > email > whatsapp,1,0
+google_organic > sms > google_cpc,1,2
+google_organic > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > meta_paid_social > counsellor_call,0,3
+direct > google_organic > meta_paid_social > google_cpc > counsellor_call,0,1
+google_organic > direct > google_organic > email > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > sms > whatsapp,0,3
+google_cpc > whatsapp > meta_paid_social > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > sms > whatsapp > sms,0,1
+meta_paid_social > whatsapp > email > counsellor_call,0,2
+google_organic > meta_paid_social > google_cpc > counsellor_call > email,1,1
+instagram_influencer > counsellor_call > google_cpc > whatsapp,2,2
+meta_paid_social > google_organic > counsellor_call > sms,0,1
+google_organic > meta_paid_social > google_cpc > sms > email,0,1
+direct > counsellor_call > whatsapp > email > sms > whatsapp,0,1
+google_cpc > email > counsellor_call > whatsapp > meta_paid_social > counsellor_call,0,1
+direct > google_cpc > instagram_influencer > whatsapp,0,1
+direct > whatsapp > email > whatsapp,0,2
+google_cpc > counsellor_call > whatsapp > google_cpc > instagram_influencer > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > counsellor_call > whatsapp > email > whatsapp > email > google_cpc,1,0
+google_organic > meta_paid_social > whatsapp > google_cpc,2,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > email,0,3
+google_cpc > email > meta_paid_social,1,3
+google_organic > counsellor_call > instagram_influencer > whatsapp > instagram_influencer,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc > meta_paid_social > whatsapp > google_cpc,1,0
+instagram_influencer > counsellor_call > whatsapp,5,12
+meta_paid_social > google_organic > sms > whatsapp > google_cpc,0,1
+google_organic > instagram_influencer > whatsapp,0,4
+google_cpc > counsellor_call > whatsapp > counsellor_call > email > google_cpc > sms,0,1
+meta_paid_social > counsellor_call > instagram_influencer,1,5
+google_cpc > counsellor_call > meta_paid_social > google_cpc,0,1
+google_organic > meta_paid_social > whatsapp > email > google_cpc > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > email > google_cpc > whatsapp > google_cpc > counsellor_call > meta_paid_social > whatsapp,0,1
+google_organic > sms > email,0,1
+direct > meta_paid_social > instagram_influencer > google_cpc > instagram_influencer,1,0
+direct > instagram_influencer > google_cpc > whatsapp,0,1
+direct > google_organic > counsellor_call > whatsapp,0,3
+meta_paid_social > counsellor_call > whatsapp > sms > whatsapp > sms > email > whatsapp,0,1
+google_organic > direct > email > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > meta_paid_social,1,0
+google_organic > google_cpc > counsellor_call > sms > google_cpc > whatsapp > email,0,1
+google_organic > counsellor_call > google_cpc > whatsapp,0,3
+google_cpc > meta_paid_social > whatsapp > meta_paid_social > email,0,1
+meta_paid_social > direct > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+google_organic > instagram_influencer,1,4
+google_organic > counsellor_call > google_cpc > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_organic > meta_paid_social,1,1
+google_cpc > counsellor_call > email > google_cpc > email > whatsapp,1,1
+google_organic > counsellor_call > whatsapp > counsellor_call,0,4
+direct > whatsapp > counsellor_call,0,1
+google_organic > direct > counsellor_call > email > google_cpc,1,1
+direct > counsellor_call > email > instagram_influencer > whatsapp > email > counsellor_call > email,0,1
+google_cpc > counsellor_call > email > meta_paid_social > google_cpc,0,1
+direct > google_cpc > counsellor_call > whatsapp > google_cpc > email > meta_paid_social > whatsapp > sms,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > email > whatsapp > counsellor_call,1,0
+direct > email > whatsapp > google_cpc,2,0
+google_cpc > whatsapp > counsellor_call > whatsapp > email > counsellor_call > meta_paid_social,1,0
+google_organic > meta_paid_social > instagram_influencer > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > email > sms > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > email > google_cpc,1,0
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > email,0,1
+direct > google_cpc > counsellor_call > google_cpc > whatsapp > sms > whatsapp > email > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > email > whatsapp > counsellor_call > google_cpc,2,0
+google_cpc > counsellor_call > whatsapp > email,6,8
+google_cpc > whatsapp > email > whatsapp > email,0,1
+instagram_influencer > google_cpc > whatsapp > google_cpc > email,1,1
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > google_cpc > meta_paid_social > sms > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc,0,2
+google_organic > email > meta_paid_social > instagram_influencer,0,1
+google_organic > whatsapp > sms > email,0,2
+google_cpc > counsellor_call > sms > whatsapp,0,2
+google_organic > meta_paid_social > google_cpc > counsellor_call,0,4
+google_cpc > email > counsellor_call > sms > email,0,1
+direct > google_organic > google_cpc > whatsapp > email > whatsapp > counsellor_call > instagram_influencer,0,1
+google_organic > counsellor_call > instagram_influencer > google_cpc > whatsapp > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social,0,5
+direct > whatsapp > google_cpc > sms,0,1
+google_organic > email > whatsapp > email > meta_paid_social > counsellor_call,0,1
+meta_paid_social > whatsapp > counsellor_call > email > whatsapp > google_cpc > whatsapp > google_cpc,0,1
+google_cpc > email > whatsapp > google_cpc,1,2
+google_organic > email > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+google_organic > email > instagram_influencer > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > email > google_cpc > meta_paid_social > whatsapp,0,1
+instagram_influencer > email > whatsapp > meta_paid_social,0,1
+direct > instagram_influencer > sms > email > google_cpc,1,0
+meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc,2,1
+google_cpc > email > counsellor_call > whatsapp,0,2
+google_organic > direct > google_cpc > email > google_cpc,0,1
+google_organic > counsellor_call > meta_paid_social > email > whatsapp,0,2
+direct > counsellor_call > whatsapp > google_cpc,4,0
+google_organic > counsellor_call > email > sms > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > meta_paid_social > email,1,4
+google_organic > counsellor_call > whatsapp > instagram_influencer > counsellor_call > google_cpc,0,1
+google_cpc > email > counsellor_call > whatsapp > counsellor_call > google_cpc,1,0
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > email,1,1
+meta_paid_social > google_organic > google_cpc > whatsapp > sms > whatsapp,0,1
+instagram_influencer > counsellor_call > email > whatsapp > meta_paid_social,1,0
+google_cpc > counsellor_call > whatsapp > email > whatsapp > counsellor_call,0,3
+google_organic > counsellor_call > sms,3,3
+google_cpc > meta_paid_social > whatsapp > google_cpc,1,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > google_cpc,2,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc,2,1
+google_organic > whatsapp > sms > counsellor_call > whatsapp,0,1
+direct > google_organic,2,2
+google_organic > email > counsellor_call > google_cpc > email,1,0
+google_cpc > counsellor_call > email > instagram_influencer > whatsapp,0,1
+meta_paid_social > google_organic > instagram_influencer > counsellor_call > whatsapp > google_cpc > counsellor_call > whatsapp,0,1
+meta_paid_social > google_organic > meta_paid_social > whatsapp > counsellor_call > google_cpc,1,0
+meta_paid_social > counsellor_call > google_cpc > whatsapp > counsellor_call,0,2
+direct > google_cpc > counsellor_call > meta_paid_social > email > whatsapp,1,0
+google_organic > whatsapp > sms > whatsapp > google_cpc > whatsapp > google_cpc > email,0,1
+google_cpc > whatsapp > counsellor_call > instagram_influencer,0,1
+meta_paid_social > counsellor_call > email > instagram_influencer,0,3
+google_organic > google_cpc > email,3,9
+google_organic > counsellor_call > meta_paid_social > whatsapp > counsellor_call,0,1
+meta_paid_social > google_organic > instagram_influencer > whatsapp,0,1
+direct > meta_paid_social > direct > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > instagram_influencer > google_cpc,1,1
+instagram_influencer > counsellor_call > whatsapp > email > whatsapp > email > whatsapp > counsellor_call > instagram_influencer > whatsapp > google_cpc > counsellor_call > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call > google_cpc,0,2
+direct > whatsapp > instagram_influencer > google_cpc > whatsapp > google_cpc,0,1
+instagram_influencer > whatsapp,5,6
+google_organic > whatsapp > counsellor_call > meta_paid_social > google_cpc,1,1
+direct > instagram_influencer > google_cpc > instagram_influencer > whatsapp > google_cpc > email,0,1
+direct > google_cpc > email > whatsapp > google_cpc > counsellor_call > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > counsellor_call > instagram_influencer > whatsapp,0,1
+google_cpc > whatsapp > instagram_influencer,0,3
+google_organic > google_cpc > counsellor_call > email > whatsapp > google_cpc,2,0
+google_organic > whatsapp > instagram_influencer > google_cpc > email > sms > email,1,0
+meta_paid_social > google_cpc > counsellor_call > whatsapp > email > sms,0,1
+direct > meta_paid_social > instagram_influencer > meta_paid_social,0,1
+google_cpc > counsellor_call > email > google_cpc > email > whatsapp > meta_paid_social > counsellor_call > google_cpc,1,0
+direct > google_cpc > counsellor_call,3,1
+direct > google_organic > meta_paid_social > whatsapp,0,1
+google_organic > direct > whatsapp > counsellor_call > sms > google_cpc > counsellor_call,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > email > whatsapp,0,1
+direct > whatsapp > google_cpc > counsellor_call > whatsapp > meta_paid_social > google_cpc > counsellor_call,1,0
+google_cpc > counsellor_call > whatsapp > email > instagram_influencer,0,2
+instagram_influencer > counsellor_call > sms > google_cpc,0,2
+google_cpc > counsellor_call > instagram_influencer > google_cpc > email,0,1
+direct > email > counsellor_call > whatsapp,0,1
+direct > google_cpc > email > whatsapp,1,3
+meta_paid_social > counsellor_call > email > whatsapp > sms > whatsapp > email,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > email > counsellor_call,0,1
+meta_paid_social > counsellor_call > meta_paid_social > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc > meta_paid_social > whatsapp > email > whatsapp,0,1
+meta_paid_social > direct > google_cpc > email,1,0
+google_cpc > meta_paid_social > whatsapp > google_cpc > email > google_cpc,1,0
+direct > counsellor_call > whatsapp > email,1,3
+direct > meta_paid_social > google_cpc > meta_paid_social > email > meta_paid_social,0,1
+google_cpc > meta_paid_social > email > sms,1,0
+google_organic > google_cpc > counsellor_call > email > sms > whatsapp,1,0
+google_organic > counsellor_call > google_cpc > whatsapp > sms > meta_paid_social > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > meta_paid_social,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp > instagram_influencer > meta_paid_social > email > whatsapp,1,0
+google_cpc > meta_paid_social > whatsapp > meta_paid_social > counsellor_call > google_cpc > counsellor_call,0,1
+meta_paid_social > direct > meta_paid_social > counsellor_call > email,0,1
+direct > counsellor_call > whatsapp > email > whatsapp > instagram_influencer,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > whatsapp > meta_paid_social > sms,0,1
+google_organic > meta_paid_social > google_cpc > whatsapp > counsellor_call,0,3
+google_cpc > whatsapp > counsellor_call > google_cpc,3,3
+google_cpc > whatsapp > sms > email > counsellor_call,0,1
+google_organic > counsellor_call > sms > whatsapp > instagram_influencer,0,1
+meta_paid_social > counsellor_call > whatsapp > email > sms,0,3
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > whatsapp > google_cpc > meta_paid_social > google_cpc,0,1
+google_cpc > whatsapp > google_cpc > counsellor_call > instagram_influencer,0,1
+direct > google_cpc > counsellor_call > meta_paid_social > email,0,1
+google_cpc > meta_paid_social > email > google_cpc,0,2
+direct > google_organic > counsellor_call > google_cpc > email,0,1
+google_cpc > whatsapp > google_cpc > counsellor_call > email > google_cpc,0,1
+google_cpc > counsellor_call > google_cpc > email,1,8
+meta_paid_social > counsellor_call > whatsapp > email > whatsapp,2,1
+meta_paid_social > email > whatsapp > google_cpc > whatsapp > email > google_cpc,0,1
+direct > google_cpc > counsellor_call > email > meta_paid_social > whatsapp > email,0,1
+instagram_influencer > counsellor_call > whatsapp > meta_paid_social > whatsapp > google_cpc,0,1
+meta_paid_social > direct > google_organic > meta_paid_social > counsellor_call > google_cpc,0,1
+direct > counsellor_call > meta_paid_social,1,3
+direct > meta_paid_social > counsellor_call > google_cpc > email > whatsapp,0,1
+google_organic > meta_paid_social > sms > counsellor_call > meta_paid_social,1,0
+meta_paid_social > google_organic > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call > meta_paid_social,0,1
+direct > google_organic > counsellor_call > sms > email > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > email > google_cpc,1,0
+direct > counsellor_call > whatsapp > google_cpc > counsellor_call > email,0,1
+google_organic > google_cpc > whatsapp > email > counsellor_call > whatsapp > email > counsellor_call > google_cpc,0,1
+direct > instagram_influencer > counsellor_call > whatsapp > email,1,0
+google_organic > google_cpc > email > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > instagram_influencer > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc,0,1
+meta_paid_social > whatsapp > email > google_cpc > whatsapp > email > counsellor_call,0,1
+direct > counsellor_call > whatsapp > email > instagram_influencer > whatsapp > google_cpc,1,0
+meta_paid_social > google_cpc > whatsapp > email > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > google_cpc,0,3
+instagram_influencer > counsellor_call > meta_paid_social > google_cpc,0,4
+google_organic > counsellor_call > whatsapp > email > counsellor_call > whatsapp > email > whatsapp,0,1
+direct > instagram_influencer > counsellor_call > whatsapp,0,3
+meta_paid_social > google_organic,2,0
+direct > meta_paid_social > counsellor_call > sms,0,1
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > whatsapp > meta_paid_social > whatsapp > counsellor_call > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social > google_cpc,1,1
+google_cpc > whatsapp > sms > google_cpc > email > whatsapp,0,1
+direct > whatsapp > google_cpc > whatsapp,1,0
+instagram_influencer > whatsapp > counsellor_call,1,4
+google_cpc > whatsapp > counsellor_call > google_cpc > sms > whatsapp > counsellor_call > meta_paid_social,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > google_cpc,6,1
+instagram_influencer > google_cpc,4,3
+google_cpc > email > whatsapp > counsellor_call,0,4
+google_cpc > counsellor_call > email > meta_paid_social,0,2
+google_organic > counsellor_call > meta_paid_social > google_cpc > meta_paid_social,0,1
+google_organic > meta_paid_social > whatsapp > counsellor_call > google_cpc > instagram_influencer > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > direct > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+google_cpc > email > google_cpc > instagram_influencer > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > email > whatsapp > google_cpc > email > google_cpc,1,0
+google_cpc > counsellor_call > meta_paid_social > whatsapp > google_cpc > whatsapp,1,1
+google_cpc > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+google_organic > direct > meta_paid_social > whatsapp > google_cpc > whatsapp > email,0,1
+google_organic > google_cpc > meta_paid_social > whatsapp > meta_paid_social > whatsapp,0,1
+direct > meta_paid_social > email > meta_paid_social > email,0,1
+google_organic > direct > email > google_cpc > instagram_influencer,1,0
+meta_paid_social > direct > counsellor_call > email,1,1
+meta_paid_social > whatsapp > google_cpc > whatsapp,1,1
+google_organic > direct > google_cpc > counsellor_call > email > sms,1,0
+google_organic > counsellor_call > whatsapp > email,2,7
+google_organic > meta_paid_social > google_organic > whatsapp > counsellor_call > email > whatsapp > google_cpc,0,1
+direct > google_organic > whatsapp > email > whatsapp,0,1
+google_organic > direct > whatsapp > email > counsellor_call,0,1
+google_organic > meta_paid_social > whatsapp > counsellor_call > email,1,0
+meta_paid_social > google_cpc > email > google_cpc > email > google_cpc > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > meta_paid_social,1,1
+direct > google_cpc > email > google_cpc > meta_paid_social > email > instagram_influencer,0,1
+direct > instagram_influencer > whatsapp > counsellor_call,1,0
+google_organic > direct > meta_paid_social > instagram_influencer > counsellor_call > email > sms,1,0
+google_organic > meta_paid_social > counsellor_call > google_cpc > email > google_cpc,0,1
+direct > google_organic > counsellor_call > meta_paid_social > email > whatsapp > google_cpc > instagram_influencer > whatsapp,0,1
+google_organic > meta_paid_social > google_organic > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+direct > counsellor_call > google_cpc > email > sms,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp,1,3
+google_organic > counsellor_call > whatsapp > sms > email > counsellor_call,0,1
+meta_paid_social > email > whatsapp > google_cpc > meta_paid_social,0,2
+google_cpc > whatsapp > counsellor_call > whatsapp > sms > email > counsellor_call,0,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > google_cpc > email,0,1
+google_organic > direct > meta_paid_social > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc,0,1
+direct > meta_paid_social > google_cpc > email,0,2
+meta_paid_social > google_organic > whatsapp > email > counsellor_call > instagram_influencer > counsellor_call,0,1
+direct > meta_paid_social > sms > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc,2,3
+meta_paid_social > instagram_influencer > sms > whatsapp > google_cpc,0,1
+google_organic > whatsapp > email > whatsapp,1,2
+google_organic > counsellor_call > sms > instagram_influencer > google_cpc,0,1
+google_organic > counsellor_call > meta_paid_social > google_cpc,0,2
+google_cpc > whatsapp > email > whatsapp,0,5
+google_organic > instagram_influencer > counsellor_call > meta_paid_social > google_cpc,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp,0,1
+direct > whatsapp > email > whatsapp > email > whatsapp,1,0
+google_organic > meta_paid_social > google_cpc > meta_paid_social > whatsapp,0,1
+meta_paid_social > counsellor_call > email > google_cpc > email,0,2
+google_organic > instagram_influencer > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > whatsapp > google_cpc,0,2
+meta_paid_social > counsellor_call > google_cpc > whatsapp > instagram_influencer > google_cpc > meta_paid_social > counsellor_call > whatsapp > instagram_influencer > counsellor_call,0,1
+meta_paid_social > sms > whatsapp > counsellor_call > meta_paid_social,0,1
+direct > google_cpc > counsellor_call > whatsapp > counsellor_call,0,2
+meta_paid_social > instagram_influencer > counsellor_call > google_cpc,1,0
+meta_paid_social > whatsapp > sms > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > google_organic > meta_paid_social > google_cpc > meta_paid_social > email > whatsapp,0,1
+google_cpc > counsellor_call > email > meta_paid_social > instagram_influencer > whatsapp,0,1
+meta_paid_social > email > google_cpc > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > whatsapp > google_cpc > counsellor_call,1,1
+google_organic > whatsapp > google_cpc > email,1,2
+direct > counsellor_call > email > whatsapp > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_organic > counsellor_call > meta_paid_social > whatsapp,0,1
+google_organic > direct > email > whatsapp > google_cpc > whatsapp > google_cpc,0,1
+google_organic > instagram_influencer > whatsapp > meta_paid_social > counsellor_call > whatsapp,0,1
+google_organic > instagram_influencer > whatsapp > email > google_cpc > whatsapp,1,0
+google_cpc > whatsapp > email > instagram_influencer,1,1
+google_cpc > instagram_influencer > whatsapp,2,3
+meta_paid_social > google_organic > whatsapp > meta_paid_social,0,2
+google_organic > direct > google_cpc > counsellor_call > email,2,0
+meta_paid_social > google_organic > email > whatsapp,0,2
+google_cpc > sms > email > whatsapp > email > whatsapp,1,0
+google_cpc > counsellor_call > sms > email > sms > instagram_influencer,0,1
+direct > email,3,5
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > sms,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > instagram_influencer > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > email > whatsapp > google_cpc,2,1
+google_cpc > meta_paid_social > google_cpc,1,2
+google_cpc > counsellor_call > sms > email > google_cpc,0,1
+google_cpc > whatsapp > google_cpc > sms > whatsapp,0,1
+direct > google_organic > counsellor_call > email > whatsapp > email > whatsapp > instagram_influencer > whatsapp,0,1
+google_organic > counsellor_call > email > whatsapp > counsellor_call > sms > meta_paid_social > email > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > email > google_cpc,2,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > google_organic > google_cpc > whatsapp > google_cpc,0,1
+google_cpc > whatsapp > email > google_cpc > sms > google_cpc > counsellor_call,0,1
+meta_paid_social > counsellor_call > email > google_cpc > meta_paid_social > google_cpc > instagram_influencer > email,0,1
+google_organic > direct > google_organic > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > whatsapp,0,3
+direct > google_organic > counsellor_call > whatsapp > sms > counsellor_call,1,0
+meta_paid_social > instagram_influencer > meta_paid_social > email,0,2
+google_cpc > counsellor_call > whatsapp > meta_paid_social > whatsapp > email > google_cpc,1,0
+google_organic > instagram_influencer > sms > whatsapp,1,0
+direct > google_cpc > whatsapp > email > instagram_influencer > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > email,1,1
+google_organic > direct > instagram_influencer > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > instagram_influencer > sms,0,1
+meta_paid_social > google_organic > google_cpc,0,3
+google_organic > google_cpc > sms > google_cpc,0,2
+meta_paid_social > google_cpc > counsellor_call > instagram_influencer > whatsapp,0,1
+google_cpc > instagram_influencer > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > email > sms > google_cpc > whatsapp > google_cpc,0,1
+direct > meta_paid_social > google_cpc > whatsapp,0,2
+google_organic > direct > whatsapp,0,3
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > google_cpc,0,3
+google_organic > google_cpc > email > whatsapp > google_cpc > whatsapp,0,1
+google_organic > meta_paid_social > sms > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > email > meta_paid_social > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > sms > instagram_influencer > google_cpc > counsellor_call,0,1
+google_cpc > counsellor_call > instagram_influencer > whatsapp > meta_paid_social > google_cpc,0,1
+direct > counsellor_call > whatsapp > counsellor_call > google_cpc,1,2
+google_cpc > whatsapp > sms > email > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > email > google_cpc > counsellor_call > email > counsellor_call,0,1
+google_cpc > counsellor_call > email > google_cpc > meta_paid_social > email,0,1
+meta_paid_social > google_cpc > whatsapp > meta_paid_social > whatsapp > meta_paid_social > whatsapp,1,0
+google_cpc > counsellor_call > meta_paid_social > whatsapp > google_cpc > meta_paid_social,0,1
+google_organic > direct > email,0,1
+direct > instagram_influencer > whatsapp > google_cpc,0,2
+google_cpc > counsellor_call > meta_paid_social > instagram_influencer,1,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social > email,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > google_cpc > email,0,1
+direct > counsellor_call > sms > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > whatsapp > instagram_influencer > whatsapp,1,0
+google_cpc > email > counsellor_call > email > whatsapp > counsellor_call > email > meta_paid_social > google_cpc > email,0,1
+direct > google_organic > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > meta_paid_social > whatsapp > email > whatsapp > email,0,1
+google_organic > google_cpc > whatsapp > email,2,2
+meta_paid_social > direct > google_cpc,0,1
+instagram_influencer > whatsapp > email,0,1
+google_organic > direct > instagram_influencer > whatsapp > email > google_cpc > whatsapp,0,1
+google_organic > direct > counsellor_call > google_cpc > whatsapp > counsellor_call > email,0,1
+google_cpc > sms > meta_paid_social,0,2
+meta_paid_social > google_cpc > whatsapp > google_cpc,0,3
+google_organic > google_cpc > instagram_influencer > whatsapp > counsellor_call,0,1
+instagram_influencer > email > google_cpc > whatsapp > email > counsellor_call > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > email > whatsapp > google_cpc,1,0
+meta_paid_social > email > meta_paid_social > whatsapp > instagram_influencer,0,1
+direct > google_organic > meta_paid_social > counsellor_call > whatsapp > instagram_influencer > google_cpc,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > email,0,1
+google_organic > meta_paid_social > instagram_influencer > counsellor_call,0,1
+google_organic > meta_paid_social > direct > counsellor_call,0,2
+google_cpc > instagram_influencer > whatsapp > email > google_cpc > meta_paid_social > counsellor_call,0,1
+google_cpc > email > google_cpc > whatsapp > email,0,1
+direct > counsellor_call > email,2,4
+meta_paid_social > counsellor_call > email > sms > email > whatsapp > meta_paid_social > email > whatsapp,1,0
+google_organic > meta_paid_social > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > instagram_influencer > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > counsellor_call > instagram_influencer > meta_paid_social,0,1
+google_organic > instagram_influencer > email > google_cpc,1,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > meta_paid_social,1,1
+google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp > counsellor_call > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > email,1,1
+google_organic > whatsapp > meta_paid_social > whatsapp > email > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > whatsapp > counsellor_call,0,3
+meta_paid_social > counsellor_call > email > whatsapp > counsellor_call > instagram_influencer,0,1
+google_organic > direct > google_organic > counsellor_call > email,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > counsellor_call > google_cpc,1,0
+meta_paid_social > counsellor_call > google_cpc > whatsapp > email > whatsapp > sms > counsellor_call > email,0,1
+google_cpc > counsellor_call > email > meta_paid_social > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > meta_paid_social > email > whatsapp,0,3
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc,0,2
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > google_cpc,1,1
+meta_paid_social > email > meta_paid_social > whatsapp,0,2
+google_cpc > counsellor_call > email > google_cpc > whatsapp > meta_paid_social > email,1,0
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc,0,1
+direct > google_cpc > email > counsellor_call > whatsapp > meta_paid_social > email > google_cpc > whatsapp,1,0
+google_organic > meta_paid_social > email > whatsapp > email,0,1
+google_organic > counsellor_call > meta_paid_social > google_cpc > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > meta_paid_social > whatsapp > google_cpc,0,1
+meta_paid_social > counsellor_call > email > whatsapp > email > whatsapp,2,0
+direct > google_organic > meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc,0,1
+google_organic > meta_paid_social > whatsapp > counsellor_call > whatsapp > email > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > whatsapp,0,2
+direct > email > counsellor_call > email > whatsapp > google_cpc > whatsapp,1,0
+google_organic > meta_paid_social > direct > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > sms > counsellor_call,0,1
+meta_paid_social > direct > meta_paid_social > google_cpc,2,0
+direct > meta_paid_social > google_organic > counsellor_call > sms,0,1
+meta_paid_social > google_cpc > whatsapp > email > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > direct > google_organic > counsellor_call > whatsapp > google_cpc > sms > counsellor_call > whatsapp,0,1
+google_organic > google_cpc > instagram_influencer,0,3
+direct > google_organic > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp,0,1
+google_organic > meta_paid_social > sms > google_cpc,1,0
+direct > google_organic > counsellor_call > google_cpc > whatsapp > sms > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > sms > google_cpc,1,1
+google_organic > google_cpc > whatsapp > counsellor_call > sms,0,1
+google_cpc > counsellor_call > email > whatsapp > meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > counsellor_call > meta_paid_social,0,1
+google_organic > counsellor_call > google_cpc > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > email > whatsapp > email,1,0
+meta_paid_social > whatsapp > meta_paid_social > counsellor_call,0,1
+google_organic > counsellor_call > email > meta_paid_social > google_cpc,0,1
+google_cpc > meta_paid_social > whatsapp > counsellor_call,0,3
+direct > meta_paid_social > google_organic > whatsapp > google_cpc,0,1
+direct > instagram_influencer > whatsapp > sms > google_cpc > meta_paid_social,0,1
+google_organic > direct > counsellor_call > whatsapp > counsellor_call > email,1,0
+meta_paid_social > counsellor_call > sms > google_cpc > email > whatsapp > sms > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > instagram_influencer > email,0,1
+google_organic > direct > google_cpc,3,0
+meta_paid_social > email > sms,0,1
+google_cpc > meta_paid_social > whatsapp > meta_paid_social > instagram_influencer,0,1
+direct > counsellor_call > whatsapp > email > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > email > google_cpc > whatsapp,0,2
+direct > meta_paid_social > instagram_influencer > counsellor_call > instagram_influencer > whatsapp,0,1
+direct > counsellor_call > whatsapp > sms > whatsapp,0,1
+google_cpc > counsellor_call > meta_paid_social > email > sms > whatsapp > counsellor_call > email > meta_paid_social,0,1
+meta_paid_social > whatsapp > google_cpc > counsellor_call > google_cpc > counsellor_call > instagram_influencer,0,1
+instagram_influencer > counsellor_call > email > sms > google_cpc > meta_paid_social,0,1
+meta_paid_social > counsellor_call > email > whatsapp > email > google_cpc,1,0
+direct > counsellor_call > sms > whatsapp > google_cpc > email,1,0
+meta_paid_social > direct > counsellor_call > email > whatsapp,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > email,0,1
+google_cpc > instagram_influencer > sms > whatsapp,0,1
+meta_paid_social > google_organic > whatsapp > email > google_cpc > sms > meta_paid_social > counsellor_call > instagram_influencer,0,1
+meta_paid_social > google_cpc > whatsapp > meta_paid_social > counsellor_call > google_cpc,0,1
+google_cpc > email > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > sms > google_cpc > whatsapp,1,1
+google_organic > whatsapp > meta_paid_social > counsellor_call > email > whatsapp > email > whatsapp,1,0
+google_cpc > whatsapp > email,2,9
+google_organic > direct > counsellor_call > google_cpc,3,0
+meta_paid_social > sms > whatsapp > google_cpc,0,1
+meta_paid_social > direct > counsellor_call,1,2
+google_cpc > email > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > whatsapp > meta_paid_social > sms,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc > whatsapp > email,0,1
+google_organic > counsellor_call > google_cpc > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > sms,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+direct > google_cpc > email > meta_paid_social > whatsapp,0,1
+meta_paid_social > whatsapp > email > google_cpc,1,0
+google_organic > meta_paid_social > counsellor_call > email > meta_paid_social,0,1
+direct > google_cpc > instagram_influencer > whatsapp > google_cpc,0,2
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > sms > instagram_influencer > google_cpc,1,0
+google_cpc > email > whatsapp > google_cpc > whatsapp,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > whatsapp,0,2
+meta_paid_social > google_organic > counsellor_call > email > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call > whatsapp,2,0
+meta_paid_social > google_organic > counsellor_call > whatsapp > counsellor_call,0,1
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > email > google_cpc,0,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > whatsapp,0,1
+google_organic > meta_paid_social > google_organic > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > email,1,2
+google_organic > email > whatsapp,0,5
+meta_paid_social > email > whatsapp > counsellor_call > whatsapp,0,2
+meta_paid_social > whatsapp > counsellor_call > instagram_influencer,1,0
+meta_paid_social > whatsapp > google_cpc > email > google_cpc,1,0
+google_organic > direct > counsellor_call > whatsapp > meta_paid_social > whatsapp,2,0
+instagram_influencer > counsellor_call > google_cpc > whatsapp > google_cpc,0,2
+google_organic > counsellor_call > instagram_influencer > google_cpc > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > sms > whatsapp,0,1
+meta_paid_social > counsellor_call > sms > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > sms > meta_paid_social > whatsapp > meta_paid_social > email > google_cpc,0,1
+meta_paid_social > instagram_influencer > meta_paid_social,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > google_cpc > meta_paid_social > whatsapp > google_cpc,0,1
+google_organic > meta_paid_social > google_cpc > whatsapp > sms > whatsapp,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > google_cpc > whatsapp > meta_paid_social,1,0
+google_cpc > counsellor_call > whatsapp > email > google_cpc > whatsapp > counsellor_call,0,1
+direct > counsellor_call > sms,0,6
+meta_paid_social > email > whatsapp > google_cpc,2,0
+direct > counsellor_call > google_cpc > sms,0,1
+meta_paid_social > google_organic > instagram_influencer > counsellor_call > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > counsellor_call > whatsapp > sms,0,1
+direct > meta_paid_social > email > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > sms > counsellor_call > whatsapp > email,0,1
+google_organic > meta_paid_social > counsellor_call > meta_paid_social > sms > meta_paid_social > sms,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc,2,3
+direct > counsellor_call > google_cpc > whatsapp > google_cpc > counsellor_call > email,0,1
+google_cpc > whatsapp > google_cpc > whatsapp > meta_paid_social > email > meta_paid_social > email,0,1
+instagram_influencer > counsellor_call > sms,1,3
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > google_cpc,2,0
+meta_paid_social > google_cpc > counsellor_call > instagram_influencer > email > whatsapp,0,1
+google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call,0,2
+google_organic > google_cpc > counsellor_call > whatsapp > sms > google_cpc > counsellor_call > instagram_influencer > counsellor_call > email > counsellor_call,0,1
+direct > google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call > email > whatsapp,1,0
+google_organic > instagram_influencer > counsellor_call > sms,0,1
+instagram_influencer > email > meta_paid_social > google_cpc,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > email > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > google_cpc > counsellor_call,0,1
+direct > meta_paid_social > email > instagram_influencer > email,0,1
+google_organic > instagram_influencer > whatsapp > google_cpc,1,1
+meta_paid_social > google_cpc > meta_paid_social > sms > whatsapp > email,0,1
+google_organic > meta_paid_social > email > whatsapp > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > whatsapp,2,2
+meta_paid_social > direct > meta_paid_social > email > whatsapp > google_cpc > whatsapp > email > whatsapp,1,0
+google_cpc > counsellor_call > sms > meta_paid_social > email,0,1
+direct > meta_paid_social > counsellor_call > whatsapp > email > sms,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > email > google_cpc,1,0
+meta_paid_social > instagram_influencer > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > email > whatsapp > email,0,1
+meta_paid_social > whatsapp > email > counsellor_call > google_cpc > sms > counsellor_call > google_cpc > meta_paid_social,0,1
+google_cpc > whatsapp > email > counsellor_call > whatsapp > sms,1,0
+meta_paid_social > google_organic > google_cpc > counsellor_call > email > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > email > whatsapp > meta_paid_social > instagram_influencer > whatsapp,0,1
+google_organic > direct > instagram_influencer > counsellor_call > instagram_influencer > sms,0,1
+meta_paid_social > google_cpc > whatsapp > email > whatsapp > email,1,0
+google_organic > meta_paid_social > google_cpc > counsellor_call > sms > google_cpc,0,1
+direct > google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social,0,1
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > whatsapp,1,2
+direct > email > instagram_influencer > whatsapp,0,1
+instagram_influencer > counsellor_call > whatsapp > google_cpc,3,0
+google_organic > counsellor_call > email > google_cpc > whatsapp > google_cpc,1,0
+google_organic > google_cpc > email > whatsapp > meta_paid_social > whatsapp > sms > google_cpc,0,1
+google_organic > instagram_influencer > whatsapp > counsellor_call > whatsapp > google_cpc > instagram_influencer,1,0
+meta_paid_social > google_organic > counsellor_call > whatsapp > google_cpc > whatsapp > email > whatsapp,1,0
+google_cpc > whatsapp > sms > email > instagram_influencer,0,1
+meta_paid_social > whatsapp > google_cpc > sms > email > counsellor_call,0,1
+google_cpc > counsellor_call > meta_paid_social > instagram_influencer > sms > whatsapp > meta_paid_social > email > sms,1,0
+meta_paid_social > google_cpc > whatsapp > email > counsellor_call > google_cpc > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > meta_paid_social > google_organic > counsellor_call > whatsapp > meta_paid_social > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > email > google_cpc,1,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call > email,0,1
+direct > google_organic > counsellor_call > email > sms,0,1
+google_cpc > meta_paid_social > counsellor_call,1,1
+google_organic > google_cpc > email > meta_paid_social > whatsapp > email > google_cpc,0,1
+google_organic > whatsapp > meta_paid_social > email > instagram_influencer > email,1,0
+google_organic > direct > google_cpc > counsellor_call > meta_paid_social > email > whatsapp > counsellor_call > google_cpc,1,0
+meta_paid_social > instagram_influencer,5,5
+meta_paid_social > email > sms > instagram_influencer > whatsapp > google_cpc,1,0
+instagram_influencer > counsellor_call > whatsapp > instagram_influencer > meta_paid_social,0,1
+instagram_influencer > counsellor_call > sms > whatsapp > instagram_influencer > whatsapp,1,0
+google_organic > email > counsellor_call > whatsapp,1,1
+meta_paid_social > instagram_influencer > counsellor_call > whatsapp > google_cpc,0,1
+direct > meta_paid_social > google_organic > counsellor_call > meta_paid_social > email > whatsapp > google_cpc > email,0,1
+google_organic > meta_paid_social > email > whatsapp > counsellor_call > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call > google_cpc,2,0
+meta_paid_social > whatsapp > counsellor_call > whatsapp > sms > meta_paid_social > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+direct > instagram_influencer > counsellor_call,0,3
+google_cpc > counsellor_call > instagram_influencer > whatsapp > counsellor_call,0,2
+direct > counsellor_call > whatsapp > google_cpc > whatsapp > sms > whatsapp > counsellor_call,0,1
+google_organic > direct > google_cpc > meta_paid_social,0,1
+direct > google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > email > whatsapp > counsellor_call > whatsapp > google_cpc,0,1
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc > meta_paid_social > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > email > instagram_influencer > whatsapp > meta_paid_social,1,0
+google_organic > meta_paid_social > whatsapp > counsellor_call > google_cpc,2,0
+google_organic > direct > instagram_influencer > counsellor_call > meta_paid_social > whatsapp > counsellor_call,1,0
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call,0,2
+direct > meta_paid_social > counsellor_call > whatsapp > google_cpc,2,0
+google_cpc > meta_paid_social > sms > google_cpc > whatsapp > counsellor_call,0,1
+direct > google_cpc > counsellor_call > meta_paid_social > whatsapp > email > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > email > meta_paid_social,0,1
+direct > counsellor_call > whatsapp > counsellor_call,0,2
+instagram_influencer > google_cpc > whatsapp > meta_paid_social > sms,1,0
+google_cpc > counsellor_call > whatsapp > instagram_influencer > email > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > email > google_cpc > counsellor_call,0,1
+google_cpc > whatsapp > counsellor_call > instagram_influencer > whatsapp > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > google_cpc > email,0,1
+meta_paid_social > whatsapp > counsellor_call > google_cpc,2,2
+google_cpc > counsellor_call > google_cpc > whatsapp > email > whatsapp,0,1
+meta_paid_social > google_organic > instagram_influencer > sms > whatsapp,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > email,0,1
+instagram_influencer > google_cpc > counsellor_call > email > whatsapp > email > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > counsellor_call > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_cpc > whatsapp > counsellor_call > whatsapp > email > meta_paid_social,0,1
+google_cpc > sms > whatsapp > counsellor_call,0,1
+direct > email > whatsapp > email > counsellor_call,0,1
+meta_paid_social > google_cpc > email > google_cpc > sms > google_cpc,0,1
+instagram_influencer > whatsapp > google_cpc > sms > whatsapp,0,1
+direct > google_cpc > email > google_cpc > whatsapp > email > google_cpc,1,0
+google_organic > direct > counsellor_call > meta_paid_social,0,1
+google_cpc > email > whatsapp > counsellor_call > email > google_cpc > counsellor_call > whatsapp,0,1
+direct > meta_paid_social > whatsapp > email > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > email > counsellor_call,0,1
+google_organic > instagram_influencer > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > whatsapp > meta_paid_social > whatsapp,1,0
+meta_paid_social > instagram_influencer > counsellor_call > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+instagram_influencer > counsellor_call > whatsapp > email > meta_paid_social > whatsapp,1,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > email,0,1
+google_cpc > email > instagram_influencer > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc,0,1
+google_organic > direct > google_organic > whatsapp > meta_paid_social > google_cpc,1,0
+google_cpc > instagram_influencer > counsellor_call > whatsapp > meta_paid_social,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social > email > whatsapp > email,0,1
+direct > google_organic > meta_paid_social > counsellor_call > whatsapp,0,1
+instagram_influencer > counsellor_call > google_cpc > instagram_influencer > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_cpc > counsellor_call > email > meta_paid_social > whatsapp > email > counsellor_call,0,1
+google_organic > whatsapp > sms > email > whatsapp,1,0
+google_organic > counsellor_call > email > whatsapp > counsellor_call,0,3
+google_cpc > meta_paid_social > google_cpc > email,0,1
+direct > whatsapp > counsellor_call > google_cpc > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > sms > email > sms > email > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp > email > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > instagram_influencer > counsellor_call > google_cpc,0,1
+google_cpc > counsellor_call > email > whatsapp > meta_paid_social > whatsapp,0,2
+meta_paid_social > email > counsellor_call > whatsapp > counsellor_call,0,1
+meta_paid_social > instagram_influencer > google_cpc,1,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > counsellor_call > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > sms,0,1
+meta_paid_social > counsellor_call > email > whatsapp > email > sms > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > whatsapp,3,3
+meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+meta_paid_social > whatsapp > email > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > instagram_influencer > whatsapp > google_cpc > email > sms,0,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social > email > meta_paid_social,0,1
+direct > meta_paid_social > sms > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > email > meta_paid_social > email,0,1
+google_organic > meta_paid_social > counsellor_call > email > whatsapp,2,0
+direct > google_cpc > email > whatsapp > counsellor_call > google_cpc > sms,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > email > whatsapp > meta_paid_social > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > counsellor_call > whatsapp > google_cpc > email > counsellor_call,0,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp,3,0
+direct > google_cpc > email > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > google_cpc > sms > whatsapp > meta_paid_social > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > whatsapp > counsellor_call > whatsapp > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > sms > google_cpc,1,0
+meta_paid_social > whatsapp > google_cpc > whatsapp > email > whatsapp > email,0,1
+meta_paid_social > counsellor_call > email > meta_paid_social > whatsapp > email > counsellor_call,0,1
+meta_paid_social > whatsapp > meta_paid_social > counsellor_call > email > instagram_influencer,0,1
+google_organic > direct > google_cpc > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > whatsapp,0,3
+google_organic > whatsapp > email > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > email,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call > email,0,1
+google_cpc > counsellor_call > google_cpc > email > whatsapp > instagram_influencer > whatsapp,0,1
+meta_paid_social > counsellor_call > google_cpc > email > whatsapp > google_cpc > sms > google_cpc,0,1
+google_organic > email > counsellor_call > whatsapp > email,1,0
+meta_paid_social > direct > google_cpc > counsellor_call > whatsapp > meta_paid_social,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > instagram_influencer > sms > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > sms,1,0
+meta_paid_social > google_organic > meta_paid_social > counsellor_call > whatsapp > email,0,1
+google_organic > whatsapp > instagram_influencer > sms > email > google_cpc,1,0
+meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > sms > whatsapp > email,0,1
+google_organic > sms > whatsapp,1,0
+google_cpc > email > counsellor_call > sms,0,1
+meta_paid_social > google_cpc > email > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > email > google_cpc > whatsapp,0,1
+google_cpc > meta_paid_social > whatsapp > email > whatsapp,1,0
+direct > google_organic > meta_paid_social > email > counsellor_call,0,1
+direct > meta_paid_social > email > whatsapp,1,0
+direct > whatsapp > google_cpc > counsellor_call > google_cpc,1,0
+direct > google_organic > sms > whatsapp > email > whatsapp > email > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > google_cpc,1,2
+google_cpc > counsellor_call > sms > email > sms,0,1
+meta_paid_social > whatsapp > counsellor_call > google_cpc > counsellor_call,1,0
+google_cpc > email > counsellor_call,1,2
+google_cpc > counsellor_call > whatsapp > google_cpc > email > counsellor_call,0,1
+meta_paid_social > counsellor_call > sms > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+instagram_influencer > google_cpc > whatsapp > meta_paid_social > google_cpc > email > counsellor_call,0,1
+meta_paid_social > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > email > google_cpc > sms,0,1
+google_organic > meta_paid_social > google_cpc > meta_paid_social > instagram_influencer > whatsapp > sms > meta_paid_social,0,1
+direct > counsellor_call > whatsapp > email > whatsapp > google_cpc > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > email > whatsapp,0,5
+direct > counsellor_call > whatsapp > meta_paid_social,1,1
+direct > counsellor_call > sms > email > google_cpc > whatsapp,0,1
+direct > counsellor_call > sms > whatsapp > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_organic > counsellor_call > meta_paid_social,0,1
+meta_paid_social > direct > counsellor_call > meta_paid_social > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc > email,0,1
+google_organic > counsellor_call > email > meta_paid_social > email > whatsapp > google_cpc > whatsapp > google_cpc > email > google_cpc,1,0
+meta_paid_social > google_organic > google_cpc > counsellor_call,0,2
+meta_paid_social > sms > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > whatsapp,0,2
+google_organic > sms > whatsapp > google_cpc > sms > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > sms > whatsapp,1,0
+google_organic > direct > google_cpc > instagram_influencer > whatsapp > email,1,0
+google_organic > google_cpc > counsellor_call > google_cpc > email > sms,0,1
+direct > google_cpc > whatsapp > meta_paid_social,0,1
+meta_paid_social > google_cpc > counsellor_call > meta_paid_social,2,2
+google_cpc > counsellor_call > google_cpc > whatsapp > sms > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > instagram_influencer,0,1
+meta_paid_social > counsellor_call > instagram_influencer > whatsapp > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > whatsapp > email,1,0
+google_organic > meta_paid_social > whatsapp > email > whatsapp > sms > google_cpc,1,0
+google_cpc > counsellor_call > email > whatsapp > google_cpc,2,3
+direct > counsellor_call > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > counsellor_call > google_cpc,1,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > sms,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > counsellor_call,0,2
+meta_paid_social > whatsapp > google_cpc > whatsapp > google_cpc > meta_paid_social,0,1
+direct > meta_paid_social > counsellor_call > email,0,2
+meta_paid_social > counsellor_call > google_cpc > email > whatsapp > counsellor_call,0,1
+google_organic > sms > whatsapp > sms,0,1
+meta_paid_social > email > google_cpc > whatsapp,2,2
+direct > meta_paid_social > google_organic > counsellor_call > whatsapp > instagram_influencer > google_cpc > sms > email,0,1
+direct > meta_paid_social,1,2
+meta_paid_social > sms > whatsapp > email,0,1
+direct > email > whatsapp,1,0
+google_organic > counsellor_call > google_cpc > meta_paid_social,1,2
+google_organic > instagram_influencer > counsellor_call > google_cpc,4,0
+instagram_influencer > email > counsellor_call > whatsapp,1,0
+direct > meta_paid_social > email > instagram_influencer > meta_paid_social > whatsapp,0,1
+meta_paid_social > whatsapp > sms,0,2
+google_cpc > meta_paid_social > email > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > email > whatsapp > meta_paid_social > whatsapp > email > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > whatsapp > counsellor_call > sms > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > counsellor_call > email > whatsapp > google_cpc,0,1
+google_organic > direct > google_cpc > counsellor_call,2,0
+direct > google_organic > counsellor_call > sms > email,1,0
+meta_paid_social > instagram_influencer > sms > google_cpc,1,0
+google_organic > counsellor_call > google_cpc > instagram_influencer > meta_paid_social > google_cpc > whatsapp > email,1,0
+google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp > sms > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > sms,0,1
+direct > counsellor_call > email > whatsapp > email > whatsapp,1,1
+google_cpc > counsellor_call > whatsapp > sms > meta_paid_social,0,1
+instagram_influencer > counsellor_call > sms > whatsapp > sms,0,1
+google_organic > google_cpc > counsellor_call > sms > email > sms > google_cpc,0,1
+google_cpc > meta_paid_social > whatsapp > google_cpc > sms > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > sms,0,2
+meta_paid_social > whatsapp > google_cpc > email,1,0
+direct > meta_paid_social > email,1,0
+meta_paid_social > whatsapp > google_cpc > whatsapp > counsellor_call,1,1
+instagram_influencer > counsellor_call > whatsapp > email > counsellor_call,0,1
+meta_paid_social > instagram_influencer > counsellor_call > google_cpc > whatsapp > instagram_influencer > counsellor_call > whatsapp,1,0
+google_cpc > counsellor_call > email > counsellor_call > whatsapp > google_cpc,1,1
+meta_paid_social > whatsapp > meta_paid_social > email,0,1
+google_organic > direct > counsellor_call > whatsapp > email,0,1
+meta_paid_social > instagram_influencer > counsellor_call > meta_paid_social > whatsapp,1,0
+google_cpc > whatsapp > google_cpc > sms > email,0,1
+google_cpc > counsellor_call > sms > google_cpc > whatsapp,0,1
+google_cpc > instagram_influencer > sms,0,2
+meta_paid_social > email > google_cpc > email,1,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > instagram_influencer,0,1
+google_cpc > counsellor_call > instagram_influencer > whatsapp > google_cpc > sms > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > whatsapp > instagram_influencer,0,1
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > email > whatsapp > meta_paid_social,1,0
+instagram_influencer > email > google_cpc,1,0
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > direct > google_cpc > counsellor_call > meta_paid_social > whatsapp > email,0,1
+meta_paid_social > email > meta_paid_social,0,1
+google_cpc > whatsapp > counsellor_call > google_cpc > email > whatsapp > counsellor_call > whatsapp,0,1
+direct > google_organic > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > meta_paid_social,0,1
+google_cpc > whatsapp > counsellor_call > email,0,1
+direct > counsellor_call > whatsapp > email > google_cpc > counsellor_call > instagram_influencer > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > counsellor_call > whatsapp > email > meta_paid_social,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > sms > email,1,0
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > email > google_cpc > email > google_cpc,1,0
+direct > whatsapp > counsellor_call > google_cpc > whatsapp > google_cpc > email,0,1
+google_organic > whatsapp > sms > whatsapp > email > google_cpc > whatsapp > google_cpc > email,0,1
+meta_paid_social > email > google_cpc > email > sms,0,1
+instagram_influencer > counsellor_call > whatsapp > meta_paid_social,0,1
+direct > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > email > whatsapp > meta_paid_social,0,2
+instagram_influencer > counsellor_call > whatsapp > email,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > email > counsellor_call > google_cpc,0,1
+google_organic > instagram_influencer > meta_paid_social > google_cpc,0,1
+meta_paid_social > counsellor_call > meta_paid_social > email > meta_paid_social,0,1
+google_cpc > counsellor_call > sms > google_cpc > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > sms > instagram_influencer,0,1
+direct > google_cpc > whatsapp > sms > counsellor_call,0,1
+meta_paid_social > google_cpc > counsellor_call > google_cpc,2,0
+direct > google_cpc > email > google_cpc > whatsapp,2,0
+google_organic > google_cpc > email > sms > email > whatsapp,0,1
+direct > meta_paid_social > email > instagram_influencer,1,0
+meta_paid_social > counsellor_call > email > meta_paid_social > whatsapp > google_cpc,1,0
+instagram_influencer > counsellor_call > email > google_cpc > sms > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > counsellor_call > whatsapp > google_cpc,0,1
+google_cpc > sms > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > email > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > meta_paid_social > sms,0,1
+direct > google_cpc > counsellor_call > google_cpc > meta_paid_social > google_cpc,0,1
+google_cpc > whatsapp > meta_paid_social > whatsapp > google_cpc,0,1
+instagram_influencer > whatsapp > google_cpc,2,3
+google_organic > instagram_influencer > counsellor_call > instagram_influencer > google_cpc,0,1
+instagram_influencer > counsellor_call > whatsapp > instagram_influencer,0,1
+google_organic > direct > whatsapp > counsellor_call > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > whatsapp > instagram_influencer > email > instagram_influencer,0,1
+google_cpc > instagram_influencer > whatsapp > counsellor_call > meta_paid_social > instagram_influencer > whatsapp > google_cpc > email,0,1
+google_cpc > email > counsellor_call > google_cpc > instagram_influencer > email > whatsapp,0,1
+direct > google_cpc > whatsapp > counsellor_call > whatsapp,1,0
+direct > meta_paid_social > counsellor_call > google_cpc > sms,1,0
+meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > whatsapp > counsellor_call > meta_paid_social > google_cpc > counsellor_call > whatsapp,0,1
+google_organic > google_cpc > email > whatsapp > counsellor_call > sms > meta_paid_social > email > google_cpc,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > whatsapp > sms,0,1
+meta_paid_social > instagram_influencer > email > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > whatsapp > email > whatsapp > instagram_influencer,0,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > counsellor_call > google_cpc > email > whatsapp > email > counsellor_call,0,1
+google_organic > meta_paid_social > email,1,2
+google_organic > direct > whatsapp > email > meta_paid_social,0,2
+google_organic > email > sms > whatsapp,0,1
+meta_paid_social > google_organic > whatsapp > email > whatsapp > counsellor_call,1,0
+meta_paid_social > google_cpc > whatsapp > meta_paid_social > email > whatsapp,0,1
+google_organic > google_cpc > meta_paid_social > counsellor_call > google_cpc,0,1
+direct > google_cpc > email > whatsapp > counsellor_call,0,1
+google_organic > instagram_influencer > whatsapp > sms,0,1
+google_organic > meta_paid_social > sms > google_cpc > whatsapp > counsellor_call > email,0,1
+instagram_influencer > counsellor_call > google_cpc > email > sms > whatsapp,0,1
+direct > counsellor_call > meta_paid_social > email > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > email > instagram_influencer > email > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > whatsapp > email > counsellor_call > google_cpc > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > sms,0,2
+google_organic > google_cpc > whatsapp > counsellor_call > google_cpc > meta_paid_social,0,1
+google_organic > meta_paid_social > whatsapp > meta_paid_social,1,2
+google_organic > counsellor_call > email > instagram_influencer > meta_paid_social,0,1
+google_organic > whatsapp > email > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > sms > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > counsellor_call > email > sms > whatsapp,0,1
+instagram_influencer > counsellor_call > sms > instagram_influencer > google_cpc > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > google_cpc > meta_paid_social > email,0,1
+google_organic > google_cpc > counsellor_call > instagram_influencer > whatsapp > google_cpc > counsellor_call > meta_paid_social,0,1
+google_organic > instagram_influencer > google_cpc,1,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > sms,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > instagram_influencer > whatsapp,0,1
+instagram_influencer > meta_paid_social > google_cpc,1,0
+google_cpc > counsellor_call > email > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+direct > google_organic > counsellor_call > whatsapp > instagram_influencer > google_cpc,1,0
+meta_paid_social > google_organic > direct > sms > google_cpc > email > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > email > counsellor_call > whatsapp > email,0,1
+google_cpc > counsellor_call > sms > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > email > google_cpc > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > meta_paid_social,0,2
+instagram_influencer > counsellor_call > meta_paid_social > email,0,1
+meta_paid_social > email > whatsapp > counsellor_call > whatsapp > sms > whatsapp > counsellor_call > whatsapp > google_cpc > sms > counsellor_call,1,0
+google_organic > google_cpc > counsellor_call > whatsapp > email > google_cpc > meta_paid_social,0,1
+instagram_influencer > sms > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > sms > meta_paid_social > sms > counsellor_call,0,1
+direct > google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > counsellor_call > whatsapp > sms > whatsapp,0,1
+google_cpc > whatsapp > email > whatsapp > sms > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > sms > whatsapp,0,1
+direct > whatsapp > email > meta_paid_social,0,1
+meta_paid_social > counsellor_call > google_cpc > email > whatsapp > email,0,1
+google_cpc > counsellor_call > email > google_cpc > whatsapp > counsellor_call,0,1
+meta_paid_social > google_cpc > meta_paid_social > email,1,1
+google_cpc > email > meta_paid_social > google_cpc,0,2
+google_cpc > whatsapp > email > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > google_cpc > counsellor_call,0,2
+google_cpc > counsellor_call > meta_paid_social > whatsapp > email > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > google_organic > counsellor_call > google_cpc,0,1
+meta_paid_social > sms > email,0,2
+instagram_influencer > email > whatsapp > counsellor_call,0,2
+google_organic > counsellor_call > whatsapp > sms > whatsapp > counsellor_call > sms > whatsapp > google_cpc > instagram_influencer,0,1
+meta_paid_social > google_cpc > counsellor_call > google_cpc > email,1,0
+direct > meta_paid_social > instagram_influencer > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > counsellor_call > meta_paid_social,0,1
+google_cpc > counsellor_call > email > google_cpc > whatsapp > email,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc,0,1
+meta_paid_social > google_organic > google_cpc > counsellor_call > email,0,1
+google_cpc > counsellor_call > meta_paid_social > sms > email > whatsapp > email,0,1
+google_organic > meta_paid_social > counsellor_call > sms > instagram_influencer > email,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > sms > google_cpc,1,0
+google_organic > instagram_influencer > counsellor_call > whatsapp > google_cpc,1,0
+google_cpc > sms > whatsapp,0,6
+google_cpc > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc,1,0
+direct > google_organic > direct > counsellor_call > google_cpc > email,0,1
+google_organic > instagram_influencer > whatsapp > email,0,1
+google_organic > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+instagram_influencer > google_cpc > whatsapp > google_cpc,2,0
+google_organic > meta_paid_social > counsellor_call > email > google_cpc > whatsapp,0,1
+instagram_influencer > whatsapp > meta_paid_social > google_cpc > email > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social > whatsapp,0,1
+instagram_influencer > whatsapp > email > whatsapp > meta_paid_social,1,0
+meta_paid_social > email > google_cpc,3,1
+meta_paid_social > whatsapp > email > meta_paid_social > instagram_influencer,0,1
+meta_paid_social > counsellor_call > email > google_cpc > whatsapp > counsellor_call,0,2
+meta_paid_social > direct > google_organic > counsellor_call > email > whatsapp,0,1
+google_cpc > sms > email > whatsapp > email > google_cpc,1,0
+direct > instagram_influencer > counsellor_call > whatsapp > counsellor_call,1,0
+direct > google_cpc > counsellor_call > whatsapp > email > whatsapp > email > instagram_influencer,0,1
+google_organic > meta_paid_social > counsellor_call > instagram_influencer,1,0
+google_cpc > counsellor_call > instagram_influencer > google_cpc > whatsapp > meta_paid_social,1,0
+meta_paid_social > google_cpc > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc > email > whatsapp,0,1
+instagram_influencer > whatsapp > meta_paid_social > whatsapp > google_cpc,1,0
+meta_paid_social > email > meta_paid_social > google_cpc,0,1
+meta_paid_social > email > counsellor_call > whatsapp,0,1
+meta_paid_social > email > sms > instagram_influencer,0,1
+meta_paid_social > counsellor_call > instagram_influencer > sms > whatsapp > meta_paid_social > counsellor_call,0,1
+meta_paid_social > counsellor_call > whatsapp > email > meta_paid_social,0,1
+direct > counsellor_call > sms > whatsapp > instagram_influencer,1,0
+google_organic > direct > meta_paid_social > counsellor_call > email > instagram_influencer,1,0
+direct > google_organic > counsellor_call > whatsapp > google_cpc,1,1
+meta_paid_social > counsellor_call > instagram_influencer > email,0,1
+google_cpc > whatsapp > counsellor_call > meta_paid_social,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > email > meta_paid_social > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > google_cpc > email > whatsapp > instagram_influencer > google_cpc,0,1
+google_cpc > whatsapp > sms > whatsapp > meta_paid_social > sms > google_cpc > whatsapp > instagram_influencer > counsellor_call,0,1
+google_organic > counsellor_call > instagram_influencer > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > meta_paid_social > counsellor_call > whatsapp > google_cpc,1,1
+google_cpc > instagram_influencer > email > meta_paid_social > whatsapp > email > google_cpc,0,1
+direct > instagram_influencer > email > sms,0,1
+direct > meta_paid_social > counsellor_call > instagram_influencer > google_cpc,0,2
+google_organic > email > instagram_influencer > google_cpc > meta_paid_social > email > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > instagram_influencer > whatsapp > meta_paid_social,0,1
+direct > counsellor_call > google_cpc > sms > whatsapp,0,1
+google_organic > google_cpc > sms > instagram_influencer > whatsapp > email > meta_paid_social,0,1
+google_cpc > whatsapp > meta_paid_social > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+google_cpc > meta_paid_social > counsellor_call > sms > whatsapp > google_cpc > whatsapp,0,1
+google_organic > meta_paid_social > instagram_influencer,0,1
+direct > instagram_influencer > counsellor_call > meta_paid_social > google_cpc,1,0
+meta_paid_social > google_cpc > sms > email,0,1
+google_cpc > instagram_influencer > google_cpc > whatsapp > email > google_cpc > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > email > counsellor_call > whatsapp > email > google_cpc,1,0
+direct > google_cpc > counsellor_call > google_cpc,1,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > instagram_influencer > email > sms > whatsapp > email,0,1
+google_cpc > whatsapp > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > google_cpc > email > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > meta_paid_social > counsellor_call > google_cpc,0,1
+google_organic > whatsapp > counsellor_call > email > whatsapp,0,1
+direct > email > google_cpc > email > instagram_influencer > meta_paid_social > whatsapp,0,1
+google_cpc > email > sms > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > email > instagram_influencer > counsellor_call,1,0
+meta_paid_social > counsellor_call > whatsapp > sms > email > whatsapp > google_cpc,1,0
+google_cpc > meta_paid_social > google_cpc > meta_paid_social > google_cpc,0,1
+direct > google_cpc > email > instagram_influencer,0,1
+meta_paid_social > counsellor_call > instagram_influencer > sms > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc > instagram_influencer > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > email > instagram_influencer > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > email > google_cpc > email > whatsapp,0,1
+instagram_influencer > counsellor_call > meta_paid_social > google_cpc > email,0,1
+google_cpc > counsellor_call > email > whatsapp > sms > google_cpc > email > meta_paid_social > counsellor_call,0,1
+meta_paid_social > google_cpc > email > google_cpc > whatsapp,0,1
+meta_paid_social > instagram_influencer > counsellor_call,0,3
+meta_paid_social > email > counsellor_call > meta_paid_social > whatsapp > email > whatsapp > email,0,1
+google_organic > sms > whatsapp > google_cpc,1,0
+direct > meta_paid_social > whatsapp > meta_paid_social > google_cpc > whatsapp,1,0
+meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc,1,1
+direct > google_cpc > whatsapp > meta_paid_social > email,1,0
+instagram_influencer > counsellor_call > meta_paid_social > whatsapp,0,2
+google_cpc > counsellor_call > instagram_influencer > meta_paid_social > google_cpc,0,1
+google_organic > meta_paid_social > sms,0,2
+google_cpc > whatsapp > google_cpc > email > google_cpc > whatsapp > instagram_influencer > counsellor_call,0,1
+google_organic > whatsapp > counsellor_call > sms > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > meta_paid_social,2,0
+direct > counsellor_call > meta_paid_social > whatsapp > google_cpc > email > whatsapp,1,0
+meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call,1,3
+direct > whatsapp > counsellor_call > whatsapp > google_cpc,1,1
+google_cpc > whatsapp > google_cpc > email > sms,0,1
+google_organic > meta_paid_social > counsellor_call > sms > google_cpc,1,0
+instagram_influencer > whatsapp > sms > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > email > google_cpc > email > google_cpc,1,0
+instagram_influencer > whatsapp > google_cpc > counsellor_call,0,2
+google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social,0,2
+instagram_influencer > meta_paid_social > counsellor_call > email > meta_paid_social,0,1
+google_organic > google_cpc > email > whatsapp > google_cpc,1,1
+google_organic > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp,2,0
+google_cpc > counsellor_call > sms > whatsapp > email,0,3
+meta_paid_social > direct > meta_paid_social,0,1
+google_organic > google_cpc > whatsapp > google_cpc,0,2
+direct > google_organic > direct > whatsapp,1,0
+google_cpc > meta_paid_social > counsellor_call > meta_paid_social > sms,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > google_organic > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > whatsapp > google_cpc > instagram_influencer > whatsapp > email > counsellor_call,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > sms > whatsapp > email,0,1
+google_organic > email > counsellor_call,0,2
+direct > google_organic > meta_paid_social > counsellor_call,1,1
+meta_paid_social > email > whatsapp > email > whatsapp,0,1
+google_cpc > instagram_influencer > whatsapp > google_cpc,1,1
+google_cpc > whatsapp > meta_paid_social > whatsapp > meta_paid_social > counsellor_call > whatsapp,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > email > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc,0,1
+google_cpc > instagram_influencer > google_cpc,0,2
+google_cpc > meta_paid_social > whatsapp > email > counsellor_call > whatsapp > google_cpc,0,1
+direct > email > counsellor_call > meta_paid_social > whatsapp,1,0
+meta_paid_social > email > counsellor_call > email > sms > google_cpc > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > google_cpc,1,0
+google_cpc > counsellor_call > email > google_cpc > whatsapp > email > whatsapp,0,1
+meta_paid_social > sms > whatsapp > counsellor_call > instagram_influencer > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp > email > whatsapp,0,1
+direct > meta_paid_social > counsellor_call > whatsapp > meta_paid_social,0,2
+instagram_influencer > whatsapp > counsellor_call > whatsapp > sms > counsellor_call > email,0,1
+google_organic > whatsapp > meta_paid_social > counsellor_call > email > whatsapp > email,1,0
+google_organic > meta_paid_social > instagram_influencer > counsellor_call > instagram_influencer,0,1
+direct > counsellor_call > email > google_cpc,1,0
+google_organic > counsellor_call > email > instagram_influencer > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > counsellor_call > email,0,1
+google_organic > whatsapp > email > google_cpc > whatsapp,1,0
+google_cpc > meta_paid_social > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp > instagram_influencer,0,1
+instagram_influencer > email > sms,0,1
+google_cpc > counsellor_call > email > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > email > counsellor_call > sms > whatsapp > email,0,1
+google_organic > direct > meta_paid_social,0,2
+google_organic > google_cpc > whatsapp > google_cpc > whatsapp > meta_paid_social > whatsapp,1,0
+direct > google_organic > google_cpc > counsellor_call > email > google_cpc,0,1
+direct > meta_paid_social > counsellor_call > email > meta_paid_social,0,1
+meta_paid_social > counsellor_call > email > sms,0,2
+direct > google_organic > google_cpc > sms > email,0,1
+google_organic > meta_paid_social > whatsapp > google_cpc > email,0,1
+google_cpc > whatsapp > google_cpc > instagram_influencer > counsellor_call > email > google_cpc,0,1
+meta_paid_social > direct > counsellor_call > google_cpc > whatsapp > google_cpc > email > whatsapp,1,0
+google_cpc > whatsapp > instagram_influencer > whatsapp,1,0
+google_cpc > email > google_cpc > email,1,2
+google_organic > counsellor_call > google_cpc > whatsapp > google_cpc,0,2
+google_organic > whatsapp > counsellor_call > google_cpc > email > whatsapp,0,1
+google_organic > direct > whatsapp > google_cpc > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > sms > google_cpc > email,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp,0,1
+meta_paid_social > google_organic > direct > google_cpc,0,1
+meta_paid_social > counsellor_call > instagram_influencer > whatsapp > counsellor_call,0,1
+meta_paid_social > direct > whatsapp,1,1
+google_cpc > counsellor_call > email > meta_paid_social > email > whatsapp,0,1
+meta_paid_social > google_cpc > counsellor_call > instagram_influencer > email,0,1
+instagram_influencer > email > google_cpc > whatsapp,1,0
+google_cpc > sms > google_cpc,0,1
+direct > meta_paid_social > whatsapp > counsellor_call > email > sms > email > google_cpc,1,0
+google_organic > whatsapp > email > whatsapp > email,1,1
+meta_paid_social > counsellor_call > meta_paid_social > email > instagram_influencer > whatsapp,1,0
+google_organic > google_cpc > counsellor_call > google_cpc > sms,0,2
+google_cpc > counsellor_call > google_cpc > email > google_cpc > email > whatsapp > google_cpc > email > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > meta_paid_social > email > whatsapp > google_cpc,1,1
+google_organic > direct > google_cpc > meta_paid_social > instagram_influencer,0,1
+google_cpc > counsellor_call > whatsapp > sms > whatsapp > counsellor_call > email,0,1
+google_cpc > email > counsellor_call > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > google_cpc,0,1
+direct > google_cpc > sms > whatsapp > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social > whatsapp,1,0
+google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call > google_cpc,1,0
+direct > google_cpc > counsellor_call > meta_paid_social > google_cpc,0,1
+direct > meta_paid_social > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > google_organic > meta_paid_social > counsellor_call > email > instagram_influencer,0,1
+meta_paid_social > counsellor_call > instagram_influencer > whatsapp > sms > counsellor_call,0,1
+direct > google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp,1,0
+meta_paid_social > email > whatsapp > email > sms > whatsapp > google_cpc,0,1
+google_cpc > email > counsellor_call > email > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_cpc > whatsapp > email > whatsapp > sms > email > sms > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > sms,0,1
+google_cpc > counsellor_call > google_cpc > email > meta_paid_social > whatsapp > email > whatsapp,1,0
+direct > google_cpc > counsellor_call > whatsapp > sms > instagram_influencer,0,1
+google_cpc > whatsapp > sms > email,1,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > counsellor_call > email > google_cpc,1,0
+direct > google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+google_cpc > counsellor_call > instagram_influencer > whatsapp > counsellor_call > email,0,1
+google_organic > whatsapp > instagram_influencer > counsellor_call > email > whatsapp > email > counsellor_call,1,0
+meta_paid_social > counsellor_call > google_cpc > email > meta_paid_social,0,1
+instagram_influencer > whatsapp > counsellor_call > google_cpc > counsellor_call > meta_paid_social > google_cpc,1,0
+direct > counsellor_call > email > sms > instagram_influencer,0,1
+google_organic > email > counsellor_call > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > google_cpc > email,0,1
+google_cpc > whatsapp > google_cpc > whatsapp > email > google_cpc,1,0
+google_organic > direct > meta_paid_social > counsellor_call > whatsapp > email,0,1
+google_organic > meta_paid_social > email > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > meta_paid_social > google_cpc,0,1
+google_cpc > meta_paid_social > google_cpc > meta_paid_social,1,0
+google_cpc > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp,0,3
+google_cpc > whatsapp > instagram_influencer > email > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > google_cpc > email > google_cpc > email > whatsapp,0,1
+direct > google_organic > instagram_influencer > counsellor_call,1,0
+google_organic > direct > google_organic > counsellor_call > email > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+instagram_influencer > google_cpc > email > google_cpc > email > google_cpc,1,0
+direct > whatsapp > google_cpc > email > meta_paid_social > email,1,0
+google_organic > google_cpc > counsellor_call > sms > whatsapp,1,1
+google_organic > counsellor_call > whatsapp > email > whatsapp > counsellor_call > whatsapp,0,2
+google_cpc > counsellor_call > whatsapp > sms > email > whatsapp,0,1
+instagram_influencer > email > whatsapp > google_cpc > email > meta_paid_social > email,0,1
+direct > meta_paid_social > counsellor_call > whatsapp > counsellor_call,0,1
+direct > counsellor_call > whatsapp > google_cpc > email,0,1
+meta_paid_social > counsellor_call > email > sms > google_cpc,1,0
+google_organic > meta_paid_social > counsellor_call > google_cpc > whatsapp > email,1,0
+google_cpc > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > direct > google_organic > google_cpc > meta_paid_social > google_cpc,0,1
+google_organic > google_cpc > email > counsellor_call,1,0
+direct > email > google_cpc > whatsapp > email,1,0
+google_organic > meta_paid_social > whatsapp > sms > email > whatsapp > counsellor_call > whatsapp > google_cpc,0,1
+google_organic > direct > counsellor_call > email,0,1
+meta_paid_social > counsellor_call > google_cpc > sms,0,1
+google_cpc > meta_paid_social > whatsapp > email > google_cpc > counsellor_call,0,1
+google_organic > direct > counsellor_call > email > whatsapp > email,0,1
+google_organic > instagram_influencer > whatsapp > counsellor_call,1,2
+meta_paid_social > counsellor_call > email > whatsapp > sms,0,1
+direct > meta_paid_social > google_cpc,0,1
+direct > google_organic > google_cpc > email > instagram_influencer > email,1,0
+direct > counsellor_call > meta_paid_social > whatsapp > google_cpc,1,0
+direct > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > whatsapp > email > google_cpc > counsellor_call > email > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > email > counsellor_call,0,3
+google_cpc > email > google_cpc > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > meta_paid_social > counsellor_call > email,0,1
+meta_paid_social > google_cpc > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > email,0,1
+google_cpc > counsellor_call > whatsapp > meta_paid_social > instagram_influencer > google_cpc,0,1
+meta_paid_social > google_cpc > counsellor_call > email > whatsapp > instagram_influencer,0,1
+google_organic > direct > email > counsellor_call,1,0
+instagram_influencer > counsellor_call > google_cpc > email > google_cpc,0,1
+google_cpc > sms > counsellor_call > email > whatsapp > google_cpc,0,1
+meta_paid_social > google_organic > google_cpc > whatsapp > meta_paid_social > email > whatsapp,0,1
+direct > meta_paid_social > sms > instagram_influencer > email > whatsapp,0,1
+direct > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > email > counsellor_call > email,1,0
+meta_paid_social > instagram_influencer > counsellor_call > google_cpc > whatsapp > meta_paid_social,0,1
+direct > meta_paid_social > google_organic > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > email > meta_paid_social > google_cpc > email,0,1
+meta_paid_social > whatsapp > sms > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > meta_paid_social > counsellor_call > google_cpc,0,1
+direct > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp,1,0
+direct > counsellor_call > whatsapp > google_cpc > meta_paid_social > email,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp,1,0
+meta_paid_social > counsellor_call > email > google_cpc > instagram_influencer > sms > whatsapp > counsellor_call > sms,0,1
+google_organic > direct > counsellor_call > email > whatsapp > meta_paid_social > whatsapp > sms,0,1
+meta_paid_social > google_cpc > counsellor_call > sms > email,0,1
+meta_paid_social > whatsapp > google_cpc > email > meta_paid_social > counsellor_call > whatsapp > google_cpc,0,1
+instagram_influencer > counsellor_call > instagram_influencer > whatsapp,0,2
+google_cpc > counsellor_call > sms > whatsapp > email > counsellor_call > email,0,1
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > google_cpc > sms,0,1
+google_organic > sms > email > meta_paid_social,0,1
+google_cpc > meta_paid_social > whatsapp > counsellor_call > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > email,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social > whatsapp > counsellor_call,0,1
+direct > google_cpc > counsellor_call > email > sms,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > meta_paid_social > email > google_cpc,0,1
+google_organic > meta_paid_social > counsellor_call > instagram_influencer > whatsapp,0,1
+meta_paid_social > google_organic > counsellor_call > meta_paid_social > google_cpc > email > google_cpc > whatsapp > counsellor_call,0,1
+direct > google_organic > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+meta_paid_social > whatsapp > instagram_influencer,0,2
+google_cpc > email > sms > email,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > email,0,1
+meta_paid_social > instagram_influencer > counsellor_call > whatsapp > sms > instagram_influencer,1,0
+direct > google_cpc > email > sms,0,1
+direct > google_organic > counsellor_call > email > google_cpc,1,0
+google_organic > google_cpc > whatsapp > email > whatsapp > google_cpc > meta_paid_social,0,1
+direct > google_organic > direct > counsellor_call > email,1,0
+direct > google_cpc > sms > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > sms > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > email > whatsapp > meta_paid_social > whatsapp,1,0
+google_organic > instagram_influencer > whatsapp > meta_paid_social > whatsapp,1,0
+google_organic > instagram_influencer > email > google_cpc > whatsapp > email,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > meta_paid_social > whatsapp > email,0,1
+google_organic > whatsapp > sms > google_cpc > whatsapp,0,1
+google_organic > direct > google_organic > counsellor_call > whatsapp > email > meta_paid_social > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > instagram_influencer > email,1,1
+google_organic > counsellor_call > sms > email,0,3
+instagram_influencer > counsellor_call > sms > whatsapp > email > counsellor_call > google_cpc > email,0,1
+meta_paid_social > google_organic > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > email > whatsapp > counsellor_call,0,1
+instagram_influencer > counsellor_call > google_cpc > instagram_influencer,1,0
+meta_paid_social > whatsapp > google_cpc > counsellor_call > email,1,0
+meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp > email > sms > meta_paid_social > whatsapp,1,0
+google_organic > meta_paid_social > counsellor_call > google_cpc > whatsapp,2,0
+direct > meta_paid_social > direct > counsellor_call > sms > google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > meta_paid_social > instagram_influencer > email,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > email > whatsapp > meta_paid_social,0,2
+google_organic > direct > email > counsellor_call > whatsapp > email > whatsapp > counsellor_call > email > whatsapp,0,1
+google_cpc > whatsapp > email > whatsapp > counsellor_call > whatsapp > meta_paid_social > counsellor_call > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > counsellor_call > email,0,1
+direct > google_cpc > email > google_cpc,0,1
+google_organic > instagram_influencer > email > whatsapp,0,1
+instagram_influencer > counsellor_call > instagram_influencer > email > google_cpc,0,1
+meta_paid_social > whatsapp > counsellor_call > meta_paid_social > whatsapp > counsellor_call > email > whatsapp,0,1
+google_organic > instagram_influencer > email > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc,0,1
+direct > google_cpc > instagram_influencer > email > counsellor_call,1,0
+google_organic > counsellor_call > meta_paid_social > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > sms > email > whatsapp > meta_paid_social > email,0,1
+google_organic > direct > counsellor_call > email > sms > google_cpc,1,0
+google_cpc > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc > counsellor_call > meta_paid_social,0,1
+direct > google_cpc > whatsapp > instagram_influencer > whatsapp > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+direct > meta_paid_social > google_cpc > whatsapp > sms > email > meta_paid_social,0,1
+google_organic > counsellor_call > instagram_influencer > email > meta_paid_social,1,0
+google_cpc > counsellor_call > meta_paid_social > google_cpc > email,0,1
+meta_paid_social > email > google_cpc > meta_paid_social,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+direct > google_organic > google_cpc > counsellor_call > email > instagram_influencer,0,1
+direct > google_organic > whatsapp > counsellor_call > google_cpc > counsellor_call > email > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > email > google_cpc > meta_paid_social > google_cpc > sms,0,1
+google_cpc > counsellor_call > email > meta_paid_social > email,0,1
+google_cpc > whatsapp > counsellor_call > meta_paid_social > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > email > whatsapp,0,1
+google_cpc > counsellor_call > sms > whatsapp > google_cpc > counsellor_call > email > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > email > meta_paid_social,0,1
+google_organic > direct,1,3
+meta_paid_social > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > email,1,0
+google_cpc > counsellor_call > email > meta_paid_social > whatsapp > email > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > email > meta_paid_social > email > instagram_influencer > meta_paid_social > email,0,1
+meta_paid_social > counsellor_call > whatsapp > sms > counsellor_call > sms > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > counsellor_call > instagram_influencer > whatsapp > email,0,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call,0,2
+google_cpc > email > google_cpc > whatsapp > google_cpc,1,1
+google_cpc > whatsapp > google_cpc > sms > whatsapp > google_cpc,1,0
+meta_paid_social > whatsapp > email > whatsapp > meta_paid_social > email,0,1
+instagram_influencer > counsellor_call > meta_paid_social > email > sms > google_cpc,0,1
+direct > instagram_influencer > counsellor_call > email,0,1
+meta_paid_social > google_cpc > email > sms > whatsapp,0,1
+direct > meta_paid_social > google_cpc > counsellor_call > whatsapp > email,1,0
+google_cpc > email > counsellor_call > sms > email > google_cpc > sms > whatsapp,0,1
+google_organic > direct > google_cpc > counsellor_call > meta_paid_social > whatsapp,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > email > whatsapp > counsellor_call,0,1
+google_cpc > instagram_influencer > counsellor_call > email > whatsapp,1,0
+google_cpc > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > google_cpc > email > counsellor_call > whatsapp > sms > whatsapp > email > google_cpc,0,1
+google_organic > counsellor_call > google_cpc > instagram_influencer > email > google_cpc,0,1
+google_cpc > counsellor_call > sms > whatsapp > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > email > instagram_influencer > whatsapp > email > whatsapp > google_cpc,1,0
+meta_paid_social > whatsapp > email > whatsapp > email > whatsapp,1,0
+google_cpc > instagram_influencer > counsellor_call > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > google_cpc > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > email > meta_paid_social > whatsapp,0,1
+google_cpc > whatsapp > sms > counsellor_call > sms > google_cpc > email > sms > instagram_influencer > google_cpc,1,0
+direct > meta_paid_social > counsellor_call > whatsapp > email > whatsapp > instagram_influencer > sms > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > sms > email > whatsapp,1,0
+google_organic > google_cpc > whatsapp > email > counsellor_call,1,0
+google_cpc > counsellor_call > sms > whatsapp > email > meta_paid_social,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > instagram_influencer,1,0
+google_cpc > meta_paid_social > instagram_influencer > google_cpc > email,0,1
+direct > meta_paid_social > google_cpc > sms > whatsapp > email > meta_paid_social,0,1
+meta_paid_social > google_organic > google_cpc > meta_paid_social,1,0
+google_cpc > sms > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > whatsapp > sms > google_cpc > email > whatsapp > instagram_influencer > google_cpc > whatsapp,0,1
+instagram_influencer > whatsapp > email > counsellor_call > whatsapp,0,1
+meta_paid_social > google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp,2,0
+direct > counsellor_call > meta_paid_social > google_cpc,0,1
+meta_paid_social > whatsapp > meta_paid_social > whatsapp > google_cpc,1,0
+google_organic > whatsapp > counsellor_call > email > sms,0,1
+google_organic > whatsapp > email > whatsapp > email > whatsapp > email,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > counsellor_call > email > sms > email,1,0
+direct > whatsapp > google_cpc > counsellor_call > email > counsellor_call > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > email > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_cpc > whatsapp > instagram_influencer,0,1
+google_organic > google_cpc > whatsapp > google_cpc > counsellor_call > whatsapp,0,1
+direct > google_organic > counsellor_call > whatsapp > meta_paid_social > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > email > whatsapp,0,1
+google_organic > sms,0,1
+direct > google_organic > counsellor_call > email > google_cpc > email > whatsapp,0,1
+instagram_influencer > sms > whatsapp > google_cpc > instagram_influencer > whatsapp > google_cpc,0,1
+google_organic > whatsapp > meta_paid_social > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > whatsapp > email > google_cpc > meta_paid_social,0,1
+meta_paid_social > direct > counsellor_call > whatsapp > instagram_influencer > sms > whatsapp,0,1
+google_organic > meta_paid_social > email > whatsapp > sms > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > email > counsellor_call,0,1
+google_organic > direct > meta_paid_social > google_cpc,0,1
+direct > google_cpc > meta_paid_social > instagram_influencer > whatsapp,1,0
+direct > google_organic > counsellor_call > email > meta_paid_social > whatsapp > meta_paid_social > google_cpc,0,1
+google_organic > counsellor_call > meta_paid_social > email > meta_paid_social > google_cpc > email,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc > email > whatsapp > email,0,1
+google_organic > meta_paid_social > counsellor_call > sms,1,0
+google_organic > whatsapp > counsellor_call > email > meta_paid_social,0,1
+direct > google_organic > google_cpc > whatsapp,0,1
+meta_paid_social > whatsapp > instagram_influencer > counsellor_call > meta_paid_social,0,1
+google_cpc > email > whatsapp > counsellor_call > email > sms > whatsapp > counsellor_call > whatsapp,1,0
+google_cpc > whatsapp > email > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > direct > whatsapp > counsellor_call > google_cpc,1,0
+google_cpc > whatsapp > google_cpc > counsellor_call > whatsapp > counsellor_call,0,1
+meta_paid_social > whatsapp > email > counsellor_call > email,0,1
+google_organic > counsellor_call > instagram_influencer > google_cpc > meta_paid_social > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc > email > counsellor_call,0,1
+direct > google_cpc > counsellor_call > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > email,0,2
+google_organic > direct > google_cpc > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > email > whatsapp > meta_paid_social > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > counsellor_call > meta_paid_social > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > email > whatsapp > sms > whatsapp > counsellor_call,0,1
+google_organic > whatsapp > email > whatsapp > counsellor_call > google_cpc,1,0
+google_cpc > counsellor_call > email > sms > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > counsellor_call,0,1
+google_cpc > whatsapp > email > counsellor_call > whatsapp,0,1
+google_organic > direct > meta_paid_social > email > google_cpc,1,0
+google_organic > counsellor_call > instagram_influencer,1,3
+meta_paid_social > email > meta_paid_social > email,0,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call > email > whatsapp > email > whatsapp > instagram_influencer,0,1
+meta_paid_social > direct > meta_paid_social > counsellor_call > google_cpc,0,1
+direct > instagram_influencer > meta_paid_social > whatsapp > counsellor_call > whatsapp > google_cpc,1,0
+direct > email > counsellor_call > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > meta_paid_social > whatsapp > counsellor_call > email,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > counsellor_call > email > whatsapp > email,0,1
+google_cpc > meta_paid_social > whatsapp > counsellor_call > google_cpc,0,1
+google_cpc > counsellor_call > email > google_cpc > meta_paid_social > sms,0,1
+direct > google_cpc > counsellor_call > sms > whatsapp > email > counsellor_call,0,1
+google_organic > counsellor_call > email > meta_paid_social,0,1
+meta_paid_social > google_organic > google_cpc > whatsapp > google_cpc > email > whatsapp > email,1,0
+google_organic > google_cpc > counsellor_call > email > google_cpc > whatsapp > email > whatsapp > meta_paid_social > whatsapp > email,0,1
+direct > google_cpc > whatsapp > meta_paid_social > email > whatsapp,1,0
+google_organic > whatsapp > counsellor_call > whatsapp > instagram_influencer > email,0,1
+meta_paid_social > google_organic > counsellor_call > email > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > sms > email,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > email > counsellor_call,0,1
+google_organic > meta_paid_social > email > counsellor_call > whatsapp > counsellor_call > email,1,0
+meta_paid_social > google_organic > counsellor_call > google_cpc > email,0,1
+direct > google_cpc > whatsapp > email > sms > meta_paid_social,0,1
+direct > counsellor_call > instagram_influencer,0,1
+google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp > google_cpc > meta_paid_social > whatsapp > sms > email,0,1
+google_organic > counsellor_call > whatsapp > sms > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc > sms,0,1
+meta_paid_social > direct > google_cpc > whatsapp > google_cpc > email,0,1
+instagram_influencer > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > email > whatsapp > email > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > sms > whatsapp > google_cpc,0,1
+meta_paid_social > google_organic > google_cpc > meta_paid_social > whatsapp,0,1
+direct > instagram_influencer > counsellor_call > whatsapp > counsellor_call > email > whatsapp > email > whatsapp > google_cpc,0,1
+google_organic > direct > meta_paid_social > whatsapp > google_cpc > sms,0,1
+direct > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > counsellor_call > meta_paid_social > email > whatsapp > counsellor_call,1,0
+google_cpc > sms > email > sms > email > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > meta_paid_social > whatsapp > google_cpc,2,1
+meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp,1,0
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > email,0,1
+google_cpc > email > whatsapp > google_cpc > counsellor_call > whatsapp,1,0
+google_organic > email > whatsapp > email > whatsapp,0,1
+direct > counsellor_call > whatsapp > email > meta_paid_social,0,1
+google_organic > counsellor_call > google_cpc > instagram_influencer > whatsapp,0,1
+direct > google_organic > counsellor_call > sms > email > google_cpc,1,0
+meta_paid_social > sms > whatsapp > meta_paid_social > whatsapp > google_cpc,1,0
+meta_paid_social > google_organic > counsellor_call > meta_paid_social > whatsapp > counsellor_call > email,0,1
+google_organic > meta_paid_social > sms > counsellor_call > email > whatsapp,0,1
+google_organic > google_cpc > email > sms > google_cpc,0,1
+instagram_influencer > counsellor_call > whatsapp > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > sms,0,2
+google_organic > meta_paid_social > whatsapp > counsellor_call > email > whatsapp > email > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > sms > google_cpc > sms > whatsapp,0,1
+direct > google_organic > google_cpc > whatsapp > google_cpc,1,0
+meta_paid_social > google_organic > counsellor_call > email > instagram_influencer > email,0,1
+direct > counsellor_call > email > whatsapp > google_cpc,1,0
+instagram_influencer > email > sms > meta_paid_social,0,1
+direct > email > counsellor_call > email > whatsapp,1,0
+google_cpc > counsellor_call > sms > whatsapp > meta_paid_social > whatsapp,0,1
+meta_paid_social > counsellor_call > email > whatsapp > meta_paid_social,0,2
+instagram_influencer > counsellor_call > meta_paid_social > whatsapp > instagram_influencer > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > meta_paid_social > whatsapp > counsellor_call,0,1
+instagram_influencer > counsellor_call > google_cpc > whatsapp > email,0,1
+google_organic > meta_paid_social > sms > email,0,1
+google_organic > counsellor_call > whatsapp > email > instagram_influencer > counsellor_call > whatsapp > instagram_influencer,0,1
+google_cpc > email > whatsapp > email > counsellor_call,1,0
+direct > meta_paid_social > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > whatsapp > counsellor_call > email > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > email,2,0
+meta_paid_social > google_cpc > email > google_cpc > meta_paid_social,1,0
+direct > google_organic > google_cpc > email > sms,0,1
+google_cpc > counsellor_call > whatsapp > instagram_influencer > meta_paid_social > counsellor_call,0,1
+google_organic > direct > sms > google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > instagram_influencer > whatsapp > google_cpc > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > whatsapp > email > meta_paid_social > sms > google_cpc,0,1
+google_organic > counsellor_call > whatsapp > meta_paid_social > instagram_influencer > counsellor_call > email,0,1
+meta_paid_social > whatsapp > email > counsellor_call > whatsapp > sms,0,1
+google_organic > counsellor_call > google_cpc > sms > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > sms > google_cpc,0,1
+meta_paid_social > google_cpc > whatsapp > sms > meta_paid_social > whatsapp > counsellor_call,0,1
+direct > google_organic > meta_paid_social > email > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > sms,0,1
+google_organic > meta_paid_social > google_cpc > whatsapp > google_cpc > whatsapp,0,2
+meta_paid_social > email > counsellor_call > google_cpc > whatsapp > meta_paid_social > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > counsellor_call > instagram_influencer,1,0
+direct > google_cpc > counsellor_call > email,0,1
+direct > google_cpc > email > counsellor_call > whatsapp > email,0,1
+meta_paid_social > instagram_influencer > counsellor_call > email > whatsapp,1,0
+google_organic > whatsapp > instagram_influencer > email > instagram_influencer > whatsapp > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+direct > instagram_influencer > email > google_cpc > email,0,1
+google_organic > direct > email > whatsapp > counsellor_call,0,1
+google_cpc > whatsapp > counsellor_call > sms,0,1
+google_organic > direct > google_cpc > counsellor_call > meta_paid_social > sms,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > instagram_influencer > sms,0,1
+google_organic > counsellor_call > email > google_cpc > whatsapp,0,1
+google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc > meta_paid_social,1,1
+google_organic > direct > meta_paid_social > google_cpc > whatsapp,0,1
+google_organic > direct > meta_paid_social > counsellor_call > whatsapp > instagram_influencer,1,0
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > whatsapp > counsellor_call > whatsapp,1,0
+google_cpc > whatsapp > counsellor_call > sms > counsellor_call > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > meta_paid_social > email > sms > whatsapp > meta_paid_social > whatsapp > google_cpc > whatsapp,1,0
+direct > instagram_influencer > counsellor_call > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > whatsapp > email > whatsapp,1,0
+meta_paid_social > counsellor_call > email > meta_paid_social > google_cpc,0,1
+google_organic > google_cpc > instagram_influencer > whatsapp > google_cpc,1,0
+meta_paid_social > google_organic > direct > counsellor_call > whatsapp > email > whatsapp > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > meta_paid_social > google_cpc > whatsapp > email,0,1
+google_organic > instagram_influencer > google_cpc > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > meta_paid_social > whatsapp > sms > whatsapp > meta_paid_social > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social > counsellor_call > sms,0,1
+instagram_influencer > counsellor_call > google_cpc > sms > whatsapp > email,0,1
+direct > whatsapp > counsellor_call > email,0,1
+meta_paid_social > counsellor_call > instagram_influencer > whatsapp > email,0,1
+google_organic > google_cpc > sms > email > google_cpc > whatsapp,0,1
+google_cpc > whatsapp > counsellor_call > whatsapp > email,1,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > instagram_influencer,0,1
+google_organic > whatsapp > google_cpc > email > counsellor_call > email > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > email > google_cpc,0,1
+meta_paid_social > whatsapp > counsellor_call > instagram_influencer > meta_paid_social > whatsapp > email > whatsapp,0,1
+meta_paid_social > direct > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > sms > whatsapp > email,0,1
+meta_paid_social > instagram_influencer > counsellor_call > whatsapp > google_cpc > counsellor_call,0,1
+direct > meta_paid_social > counsellor_call > meta_paid_social > email,1,0
+google_cpc > email > sms > email > whatsapp,0,1
+google_organic > meta_paid_social > email > google_cpc > sms > email,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social,0,1
+meta_paid_social > direct > counsellor_call > email > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > whatsapp > meta_paid_social,0,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > google_cpc > email,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > email,0,1
+meta_paid_social > whatsapp > sms > meta_paid_social > whatsapp > counsellor_call,0,1
+instagram_influencer > whatsapp > email > instagram_influencer > google_cpc > whatsapp,0,1
+google_organic > whatsapp > counsellor_call > email > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > meta_paid_social > counsellor_call > google_cpc,0,1
+meta_paid_social > instagram_influencer > counsellor_call > meta_paid_social,0,1
+google_cpc > counsellor_call > email > whatsapp > email > whatsapp > instagram_influencer,0,1
+meta_paid_social > counsellor_call > google_cpc > email > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > meta_paid_social,1,0
+google_organic > email > whatsapp > instagram_influencer > meta_paid_social > sms,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp > google_cpc > meta_paid_social > counsellor_call,0,1
+google_cpc > counsellor_call > instagram_influencer > google_cpc,1,1
+google_cpc > email > google_cpc > counsellor_call,1,0
+google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call > email > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > sms > whatsapp > sms > google_cpc > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > email,0,1
+direct > whatsapp > meta_paid_social > google_cpc,1,0
+meta_paid_social > counsellor_call > email > instagram_influencer > google_cpc,1,0
+google_cpc > counsellor_call > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > email > instagram_influencer > meta_paid_social > email,0,1
+direct > instagram_influencer > google_cpc > counsellor_call,1,0
+google_organic > meta_paid_social > counsellor_call > email > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > meta_paid_social,1,0
+google_cpc > whatsapp > instagram_influencer > meta_paid_social,0,1
+direct > counsellor_call > meta_paid_social > whatsapp > google_cpc > whatsapp > email,0,1
+meta_paid_social > counsellor_call > email > google_cpc > email > whatsapp,0,1
+google_cpc > email > meta_paid_social > whatsapp,1,0
+google_cpc > meta_paid_social > whatsapp > email > whatsapp > google_cpc,1,0
+meta_paid_social > google_organic > google_cpc > instagram_influencer > counsellor_call > google_cpc > meta_paid_social > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp > email > whatsapp > meta_paid_social > sms,0,1
+direct > email > sms,0,1
+direct > google_organic > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > email,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > email > counsellor_call,0,1
+google_cpc > counsellor_call > email > meta_paid_social > email > google_cpc,0,1
+google_organic > counsellor_call > email > google_cpc > whatsapp > google_cpc > email,0,1
+google_cpc > counsellor_call > sms > email > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > instagram_influencer > google_cpc,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > whatsapp,1,2
+google_organic > email > whatsapp > meta_paid_social > instagram_influencer,1,0
+meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp > google_cpc,0,1
+meta_paid_social > google_cpc > counsellor_call > meta_paid_social > google_cpc > meta_paid_social > email > instagram_influencer > email,0,1
+meta_paid_social > google_cpc > counsellor_call > instagram_influencer,1,0
+meta_paid_social > google_cpc > email > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > email > counsellor_call,0,2
+instagram_influencer > counsellor_call > whatsapp > email > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc > whatsapp > sms > whatsapp > google_cpc,0,1
+direct > meta_paid_social > instagram_influencer > whatsapp > sms > email,0,1
+meta_paid_social > google_organic > whatsapp > counsellor_call,0,1
+direct > meta_paid_social > google_cpc > meta_paid_social,1,0
+google_cpc > whatsapp > email > counsellor_call > whatsapp > google_cpc,1,0
+direct > google_cpc > whatsapp > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > whatsapp > google_cpc > counsellor_call > google_cpc,0,1
+google_cpc > whatsapp > sms > whatsapp,1,0
+google_organic > whatsapp > counsellor_call > email > counsellor_call > google_cpc,0,1
+direct > google_organic > google_cpc > instagram_influencer > google_cpc,0,1
+direct > counsellor_call > whatsapp > counsellor_call > email > whatsapp,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > email,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > email > whatsapp > email,0,1
+google_organic > google_cpc > sms,0,2
+google_cpc > counsellor_call > google_cpc > whatsapp > counsellor_call,1,2
+google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc > whatsapp > email,1,0
+google_organic > instagram_influencer > meta_paid_social,0,2
+direct > email > google_cpc > whatsapp,0,1
+google_organic > instagram_influencer > counsellor_call > whatsapp > instagram_influencer,0,1
+google_organic > counsellor_call > whatsapp > email > meta_paid_social > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > email,1,0
+google_organic > google_cpc > counsellor_call > google_cpc > meta_paid_social > whatsapp > sms > whatsapp,0,1
+meta_paid_social > google_organic > meta_paid_social > counsellor_call > whatsapp > meta_paid_social > email > google_cpc > whatsapp,1,0
+meta_paid_social > google_cpc > whatsapp > email > whatsapp > instagram_influencer > counsellor_call > email > whatsapp > counsellor_call,0,1
+direct > google_organic > counsellor_call > whatsapp > google_cpc > email,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > meta_paid_social > whatsapp > counsellor_call,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > counsellor_call > whatsapp,0,1
+google_organic > sms > email > google_cpc,0,1
+meta_paid_social > whatsapp > meta_paid_social > google_cpc > email > google_cpc > whatsapp > google_cpc,0,1
+google_cpc > whatsapp > instagram_influencer > google_cpc,0,1
+google_organic > instagram_influencer > meta_paid_social > whatsapp,0,1
+meta_paid_social > instagram_influencer > counsellor_call > whatsapp > google_cpc > sms,0,1
+google_cpc > whatsapp > counsellor_call > email > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > instagram_influencer > email > whatsapp > sms,0,1
+instagram_influencer > whatsapp > meta_paid_social > google_cpc,1,0
+direct > google_cpc > whatsapp > instagram_influencer,1,0
+google_organic > counsellor_call > google_cpc > email > meta_paid_social,1,0
+google_cpc > meta_paid_social > google_cpc > counsellor_call > whatsapp > counsellor_call > sms > whatsapp,0,1
+meta_paid_social > google_cpc > counsellor_call > meta_paid_social > whatsapp,0,1
+google_cpc > instagram_influencer > google_cpc > whatsapp,0,1
+meta_paid_social > email > whatsapp > email,0,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > google_cpc,1,0
+instagram_influencer > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > counsellor_call > instagram_influencer > google_cpc > whatsapp > counsellor_call > google_cpc,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > sms > whatsapp,1,0
+direct > whatsapp > email > meta_paid_social > sms > google_cpc > whatsapp > counsellor_call,0,1
+direct > google_organic > meta_paid_social > counsellor_call > whatsapp > counsellor_call > email,1,0
+google_cpc > whatsapp > google_cpc > email > google_cpc > email,0,1
+google_cpc > email > whatsapp > counsellor_call > sms,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > counsellor_call > google_cpc,0,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > whatsapp > email > counsellor_call > google_cpc,0,1
+meta_paid_social > instagram_influencer > counsellor_call > email > whatsapp > sms,0,1
+google_organic > whatsapp > email > whatsapp > google_cpc,1,0
+meta_paid_social > whatsapp > instagram_influencer > google_cpc,1,0
+google_organic > google_cpc > email > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > meta_paid_social > instagram_influencer > email > instagram_influencer,0,1
+google_organic > direct > google_cpc > counsellor_call > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > counsellor_call > google_cpc > meta_paid_social > email > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social,1,0
+google_organic > instagram_influencer > counsellor_call > instagram_influencer > google_cpc > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > email > meta_paid_social > google_cpc > whatsapp > google_cpc > meta_paid_social > email,0,1
+meta_paid_social > counsellor_call > meta_paid_social > whatsapp > counsellor_call,0,2
+meta_paid_social > whatsapp > counsellor_call > email > google_cpc > whatsapp > google_cpc > email > counsellor_call > whatsapp,0,1
+google_cpc > meta_paid_social > whatsapp > google_cpc > meta_paid_social > google_cpc,0,1
+google_cpc > whatsapp > google_cpc > whatsapp > email,0,1
+meta_paid_social > whatsapp > counsellor_call > email > google_cpc > email > whatsapp > counsellor_call,0,1
+direct > google_organic > meta_paid_social > email > instagram_influencer > meta_paid_social,0,1
+google_cpc > meta_paid_social > counsellor_call > whatsapp > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > google_cpc > email > whatsapp > google_cpc,0,1
+instagram_influencer > google_cpc > counsellor_call,1,0
+google_organic > google_cpc > instagram_influencer > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > email > google_cpc,0,1
+google_organic > direct > google_cpc > counsellor_call > google_cpc,1,0
+google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp > google_cpc,1,1
+meta_paid_social > sms > whatsapp > email > sms > whatsapp,0,1
+instagram_influencer > email > counsellor_call,0,1
+direct > whatsapp > sms,0,1
+google_organic > direct > meta_paid_social > counsellor_call > whatsapp,0,1
+google_organic > meta_paid_social > google_organic > email > whatsapp > counsellor_call > whatsapp,1,0
+meta_paid_social > google_organic > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > counsellor_call > instagram_influencer > email > whatsapp > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > instagram_influencer > whatsapp > google_cpc,1,0
+direct > google_organic > email > google_cpc,0,1
+google_cpc > counsellor_call > google_cpc > email > whatsapp > meta_paid_social,0,1
+meta_paid_social > counsellor_call > whatsapp > sms > google_cpc > meta_paid_social > whatsapp > meta_paid_social,1,0
+google_organic > google_cpc > whatsapp > counsellor_call > google_cpc > counsellor_call,0,1
+google_organic > google_cpc > instagram_influencer > whatsapp > instagram_influencer > email > instagram_influencer > google_cpc,0,1
+direct > google_cpc > sms > counsellor_call > email > whatsapp > email > whatsapp > instagram_influencer > whatsapp > counsellor_call,0,1
+direct > sms,0,2
+google_organic > google_cpc > counsellor_call > instagram_influencer > whatsapp > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > email > whatsapp > meta_paid_social > whatsapp,0,1
+instagram_influencer > email > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > instagram_influencer > sms > whatsapp,0,1
+direct > google_cpc > sms > whatsapp > sms > meta_paid_social > email > counsellor_call,0,1
+instagram_influencer > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > email > whatsapp,1,1
+google_organic > meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp > email > counsellor_call > whatsapp > google_cpc,1,0
+meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp > email > meta_paid_social > whatsapp > google_cpc,1,0
+google_organic > whatsapp > sms > meta_paid_social,0,1
+direct > email > counsellor_call > whatsapp > sms > whatsapp > email > google_cpc,1,0
+direct > email > counsellor_call > google_cpc > whatsapp > counsellor_call > google_cpc > email,0,1
+direct > whatsapp > instagram_influencer > counsellor_call > email,1,0
+google_organic > meta_paid_social > google_cpc > counsellor_call > sms > meta_paid_social > whatsapp,1,0
+meta_paid_social > counsellor_call > whatsapp > google_cpc > email > whatsapp > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > instagram_influencer > sms > instagram_influencer > email,0,1
+direct > google_organic > counsellor_call > whatsapp > meta_paid_social > sms > counsellor_call,0,1
+meta_paid_social > counsellor_call > sms > email > whatsapp > google_cpc,0,1
+google_organic > sms > whatsapp > google_cpc > email,1,0
+google_organic > counsellor_call > whatsapp > email > whatsapp > email > whatsapp,0,1
+direct > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call > whatsapp > email > counsellor_call,0,1
+meta_paid_social > whatsapp > google_cpc > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > counsellor_call > google_cpc > sms > whatsapp,0,1
+google_organic > instagram_influencer > google_cpc > email > sms,0,1
+direct > google_organic > whatsapp > email > sms > meta_paid_social > sms > instagram_influencer,0,1
+direct > instagram_influencer > whatsapp > email > meta_paid_social > google_cpc > sms > whatsapp > counsellor_call,0,1
+direct > google_organic > meta_paid_social,0,1
+google_cpc > whatsapp > meta_paid_social > google_cpc > meta_paid_social > email > instagram_influencer > sms,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > instagram_influencer > counsellor_call > whatsapp > instagram_influencer,0,1
+direct > meta_paid_social > direct > counsellor_call > google_cpc > instagram_influencer > google_cpc,0,1
+google_cpc > whatsapp > sms > google_cpc > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > email > whatsapp > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > email > whatsapp > google_cpc,1,0
+google_organic > google_cpc > email > whatsapp,1,2
+direct > meta_paid_social > google_cpc > email > google_cpc,0,1
+google_cpc > whatsapp > counsellor_call > instagram_influencer > google_cpc,0,1
+direct > google_cpc > counsellor_call > whatsapp > google_cpc,1,0
+meta_paid_social > google_organic > sms > instagram_influencer > whatsapp > email > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > whatsapp > email > instagram_influencer > whatsapp > email > whatsapp > email > google_cpc > whatsapp,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > meta_paid_social > whatsapp,0,1
+meta_paid_social > email > google_cpc > meta_paid_social > whatsapp,0,1
+meta_paid_social > direct > counsellor_call > email > meta_paid_social,0,1
+google_organic > counsellor_call > instagram_influencer > whatsapp > email > whatsapp > google_cpc > email > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > meta_paid_social > google_cpc > sms > meta_paid_social > whatsapp > counsellor_call,0,1
+google_cpc > sms > whatsapp > email > whatsapp,0,1
+google_organic > meta_paid_social > whatsapp > counsellor_call > meta_paid_social > sms,1,0
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer > google_cpc > meta_paid_social,0,1
+google_cpc > whatsapp > counsellor_call > sms > google_cpc > counsellor_call,0,1
+meta_paid_social > instagram_influencer > counsellor_call > sms > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > google_organic > meta_paid_social > whatsapp > email > meta_paid_social > whatsapp,0,1
+meta_paid_social > google_organic > google_cpc > instagram_influencer,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > counsellor_call > whatsapp,0,1
+google_cpc > meta_paid_social > whatsapp > email > counsellor_call,0,1
+direct > email > meta_paid_social > whatsapp > meta_paid_social,0,1
+direct > sms > email > instagram_influencer > email,0,1
+meta_paid_social > counsellor_call > sms > meta_paid_social > google_cpc,1,0
+google_organic > email > sms,0,1
+instagram_influencer > counsellor_call > google_cpc > sms,0,1
+google_organic > meta_paid_social > counsellor_call > whatsapp > email > google_cpc,0,1
+google_cpc > counsellor_call > whatsapp > email > whatsapp > google_cpc > whatsapp,1,0
+google_organic > direct > whatsapp > meta_paid_social > whatsapp > counsellor_call,0,1
+meta_paid_social > counsellor_call > meta_paid_social > google_cpc > meta_paid_social,0,1
+google_organic > counsellor_call > email > google_cpc > sms > whatsapp,0,1
+google_organic > google_cpc > counsellor_call > meta_paid_social > google_cpc > whatsapp,1,0
+direct > whatsapp > google_cpc > counsellor_call > sms > counsellor_call > google_cpc > meta_paid_social,0,1
+meta_paid_social > google_organic > google_cpc > whatsapp,1,0
+meta_paid_social > direct > google_cpc > counsellor_call,0,2
+meta_paid_social > counsellor_call > sms > whatsapp > google_cpc > email > counsellor_call > email > whatsapp,1,0
+google_cpc > email > whatsapp > meta_paid_social > whatsapp > google_cpc > instagram_influencer,0,1
+google_organic > direct > meta_paid_social > whatsapp > counsellor_call > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > meta_paid_social > whatsapp,0,1
+google_organic > counsellor_call > meta_paid_social > whatsapp > email,0,1
+instagram_influencer > counsellor_call > sms > email > meta_paid_social,0,1
+direct > counsellor_call > email > whatsapp > meta_paid_social,0,1
+direct > google_organic > whatsapp > instagram_influencer,0,1
+direct > google_cpc > whatsapp > email > google_cpc > email,0,1
+google_organic > google_cpc > counsellor_call > email > whatsapp > google_cpc > whatsapp > email,0,1
+google_cpc > whatsapp > email > instagram_influencer > counsellor_call > meta_paid_social,0,1
+google_cpc > whatsapp > counsellor_call > email > meta_paid_social > google_cpc > counsellor_call > google_cpc,1,0
+google_organic > google_cpc > counsellor_call > whatsapp > email > meta_paid_social > counsellor_call,0,1
+google_cpc > counsellor_call > whatsapp > google_cpc > sms > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > sms > instagram_influencer > counsellor_call > whatsapp > instagram_influencer,0,1
+direct > google_organic > counsellor_call > instagram_influencer,0,1
+meta_paid_social > google_cpc > counsellor_call > whatsapp > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > counsellor_call > google_cpc > whatsapp > counsellor_call > meta_paid_social > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp,0,1
+direct > counsellor_call > whatsapp > email > counsellor_call > whatsapp > google_cpc,1,0
+google_cpc > counsellor_call > google_cpc > email > instagram_influencer,1,0
+meta_paid_social > instagram_influencer > email > whatsapp,0,1
+meta_paid_social > whatsapp > sms > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > google_cpc > whatsapp > instagram_influencer > email > counsellor_call,0,1
+google_cpc > whatsapp > counsellor_call > email > google_cpc > sms > email > whatsapp > meta_paid_social > google_cpc,0,1
+google_organic > sms > counsellor_call > meta_paid_social > whatsapp > instagram_influencer,0,1
+google_organic > instagram_influencer > google_cpc > whatsapp,0,1
+google_organic > direct > google_cpc > whatsapp > meta_paid_social > email,0,1
+google_cpc > counsellor_call > email > google_cpc > instagram_influencer,1,0
+direct > counsellor_call > whatsapp > instagram_influencer > whatsapp,0,1
+google_organic > google_cpc > meta_paid_social > counsellor_call > whatsapp,0,1
+google_cpc > email > counsellor_call > meta_paid_social > whatsapp > email > meta_paid_social > counsellor_call > google_cpc > whatsapp,1,0
+direct > google_cpc > sms,0,1
+google_cpc > whatsapp > meta_paid_social,0,1
+meta_paid_social > google_cpc > whatsapp > counsellor_call > whatsapp > counsellor_call > google_cpc,1,0
+google_cpc > email > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > counsellor_call > email > counsellor_call > whatsapp,1,0
+meta_paid_social > counsellor_call > google_cpc > whatsapp > google_cpc > email > whatsapp,0,1
+meta_paid_social > instagram_influencer > whatsapp,0,1
+google_cpc > counsellor_call > email > whatsapp > google_cpc > email > counsellor_call,0,1
+google_cpc > counsellor_call > instagram_influencer > whatsapp > google_cpc > whatsapp > email,1,0
+direct > email > whatsapp > email > whatsapp,0,1
+direct > google_cpc > meta_paid_social > google_cpc > email > google_cpc,0,1
+google_cpc > counsellor_call > sms > whatsapp > counsellor_call,0,1
+google_organic > google_cpc > instagram_influencer > counsellor_call > google_cpc,1,0
+direct > whatsapp > email > whatsapp > google_cpc,1,0
+google_cpc > whatsapp > meta_paid_social > google_cpc > instagram_influencer > google_cpc > email,0,1
+direct > meta_paid_social > counsellor_call > email > meta_paid_social > instagram_influencer > whatsapp > counsellor_call > whatsapp,0,1
+meta_paid_social > email > google_cpc > whatsapp > google_cpc,0,1
+google_organic > direct > instagram_influencer > google_cpc > email,0,1
+meta_paid_social > sms > google_cpc > whatsapp > counsellor_call,0,1
+instagram_influencer > whatsapp > sms > email > google_cpc > email > google_cpc,0,1
+meta_paid_social > instagram_influencer > counsellor_call > sms > whatsapp > meta_paid_social,0,1
+meta_paid_social > counsellor_call > google_cpc > instagram_influencer > whatsapp,0,1
+google_organic > email > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+instagram_influencer > whatsapp > google_cpc > counsellor_call > whatsapp > counsellor_call,0,1
+direct > meta_paid_social > instagram_influencer,0,1
+google_cpc > counsellor_call > whatsapp > counsellor_call > sms,0,1
+instagram_influencer > google_cpc > whatsapp > email,0,1
+meta_paid_social > google_organic > instagram_influencer > counsellor_call,1,0
+google_cpc > counsellor_call > google_cpc > email > google_cpc,0,1
+google_organic > whatsapp > sms > email > google_cpc > whatsapp,1,0
+google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc,1,0
+google_organic > email > whatsapp > counsellor_call,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > sms > email > whatsapp > google_cpc > counsellor_call,0,1
+meta_paid_social > sms > counsellor_call > email > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > google_organic > email > sms > google_cpc,0,1
+google_cpc > email > instagram_influencer,0,1
+google_cpc > meta_paid_social > counsellor_call > whatsapp > email > whatsapp,0,1
+google_organic > counsellor_call > sms > email > google_cpc > whatsapp,0,1
+google_organic > counsellor_call > instagram_influencer > whatsapp > email > whatsapp > google_cpc,1,0
+direct > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp > email,1,0
+google_cpc > counsellor_call > google_cpc > meta_paid_social > email > sms,0,1
+direct > google_cpc > meta_paid_social > whatsapp,0,1
+direct > whatsapp > counsellor_call > google_cpc > sms > meta_paid_social > google_cpc,0,1
+instagram_influencer > counsellor_call > email > whatsapp > counsellor_call > whatsapp,0,1
+google_organic > counsellor_call > whatsapp > counsellor_call > google_cpc > sms,1,0
+meta_paid_social > google_organic > counsellor_call > meta_paid_social > email > google_cpc,0,1
+google_organic > google_cpc > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc > counsellor_call,1,0
+direct > counsellor_call > google_cpc > whatsapp > email > google_cpc > whatsapp > email > whatsapp > google_cpc,1,0
+meta_paid_social > direct > google_cpc > counsellor_call > whatsapp > email > google_cpc,1,0
+meta_paid_social > google_organic > google_cpc > counsellor_call > whatsapp > counsellor_call > whatsapp > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > sms > whatsapp,0,1
+google_organic > direct > meta_paid_social > counsellor_call,0,1
+google_organic > google_cpc > email > google_cpc > email,0,1
+meta_paid_social > google_cpc > instagram_influencer,0,2
+google_organic > instagram_influencer > counsellor_call > whatsapp > email > counsellor_call > google_cpc > whatsapp > google_cpc,0,1
+meta_paid_social > whatsapp > email > sms > whatsapp,0,1
+direct > instagram_influencer > sms,0,1
+google_organic > meta_paid_social > direct > counsellor_call > email > meta_paid_social > google_cpc,0,1
+google_organic > google_cpc > whatsapp > google_cpc > whatsapp > google_cpc > counsellor_call,0,1
+google_cpc > whatsapp > counsellor_call > email > whatsapp > email,1,0
+google_organic > instagram_influencer > counsellor_call > email > whatsapp > counsellor_call,0,1
+instagram_influencer > sms > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > google_cpc > whatsapp,1,1
+meta_paid_social > counsellor_call > email > whatsapp > counsellor_call > whatsapp > sms > counsellor_call,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > sms > whatsapp,0,1
+google_cpc > counsellor_call > google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > whatsapp > sms > email > whatsapp > counsellor_call,0,1
+meta_paid_social > google_cpc > meta_paid_social > email > google_cpc > whatsapp > google_cpc,1,0
+google_organic > counsellor_call > email > instagram_influencer > whatsapp > meta_paid_social,0,1
+google_cpc > counsellor_call > whatsapp > email > counsellor_call > whatsapp > counsellor_call > whatsapp > google_cpc > whatsapp > instagram_influencer > meta_paid_social > google_cpc,1,0
+meta_paid_social > counsellor_call > whatsapp > instagram_influencer,0,1
+google_cpc > whatsapp > counsellor_call > google_cpc > whatsapp > google_cpc > meta_paid_social > whatsapp,0,1
+meta_paid_social > counsellor_call > google_cpc > whatsapp > meta_paid_social > whatsapp > counsellor_call,0,1
+google_organic > meta_paid_social > counsellor_call > google_cpc > sms,0,1
+direct > counsellor_call > sms > google_cpc,0,1
+google_organic > instagram_influencer > counsellor_call > google_cpc > whatsapp > counsellor_call,0,1
+meta_paid_social > email > whatsapp > google_cpc > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > email > whatsapp > meta_paid_social,0,1
+google_organic > counsellor_call > whatsapp > google_cpc > whatsapp > sms,0,1
+direct > counsellor_call > whatsapp > sms > whatsapp > email,0,1
+google_organic > whatsapp > sms > email > google_cpc,0,1
+instagram_influencer > counsellor_call > google_cpc > instagram_influencer > whatsapp > email > whatsapp > counsellor_call,1,0
+direct > whatsapp > email,0,1
+direct > meta_paid_social > email > whatsapp > counsellor_call > google_cpc,1,0
+google_organic > meta_paid_social > google_cpc > counsellor_call > email > sms,0,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > email > sms,0,1
+direct > counsellor_call > google_cpc > whatsapp > email > whatsapp > counsellor_call > whatsapp > email > counsellor_call > instagram_influencer > whatsapp,0,1
+direct > counsellor_call > whatsapp > counsellor_call > sms,0,1
+meta_paid_social > counsellor_call > google_cpc > meta_paid_social > email > meta_paid_social > whatsapp,0,1
+meta_paid_social > counsellor_call > whatsapp > meta_paid_social > whatsapp > google_cpc,0,1
+google_cpc > counsellor_call > sms > whatsapp > meta_paid_social > whatsapp > meta_paid_social,0,1
+google_cpc > email > google_cpc > whatsapp > email > google_cpc > email > counsellor_call > meta_paid_social > whatsapp,0,1
+meta_paid_social > whatsapp > counsellor_call > whatsapp > meta_paid_social > google_cpc > meta_paid_social > email > whatsapp,0,1
+google_cpc > whatsapp > email > counsellor_call > google_cpc > whatsapp,0,1
+direct > counsellor_call > sms > whatsapp > counsellor_call > meta_paid_social,0,1
+google_organic > google_cpc > email > whatsapp > email,0,1
+meta_paid_social > direct > google_cpc > meta_paid_social,0,1
+direct > counsellor_call > meta_paid_social > instagram_influencer,0,1
+google_organic > meta_paid_social > email > google_cpc,0,1
+direct > instagram_influencer > email > google_cpc,1,0
+google_organic > instagram_influencer > counsellor_call > google_cpc > whatsapp > sms,0,1
+google_cpc > counsellor_call > meta_paid_social > whatsapp > sms > counsellor_call > whatsapp,0,1
+direct > google_cpc > counsellor_call > email > google_cpc > whatsapp > google_cpc > counsellor_call > whatsapp,0,1
+instagram_influencer > email > whatsapp > counsellor_call > sms,0,1
+google_organic > whatsapp > google_cpc > whatsapp > google_cpc,1,0

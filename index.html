@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lead Attribution Lab</title>
+  <meta name="description" content="Markov-chain lead attribution compared with first touch, last touch, U-shaped and linear, running in the browser on a CRM-shaped touch log." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var t = q || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323251d'/%3E%3Ccircle cx='9' cy='22' r='3.5' fill='%23f7a501'/%3E%3Ccircle cx='16' cy='10' r='3.5' fill='%23fff'/%3E%3Ccircle cx='23' cy='22' r='3.5' fill='%23fff'/%3E%3Cpath d='M9 22 16 10 23 22' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="loading" id="loading">Running the models…</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 12 8 4 13 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="3" cy="12" r="2" fill="#f7a501"/><circle cx="8" cy="4" r="2" fill="#fff"/><circle cx="13" cy="12" r="2" fill="#fff"/></svg>
+      </div>
+      <span class="brand-title">Lead Attribution Lab</span>
+      <span class="brand-sub">Markov vs first touch, last touch, U-shaped and linear</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge badge-grey" id="dataset-badge">Sample data</span>
+    <button class="btn btn-tertiary theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 1.5v10a5 5 0 0 1 0-10Z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" data-tab="leads" aria-selected="false">Lead explorer</button>
+    <button class="tab" role="tab" data-tab="try" aria-selected="false">Try your URLs</button>
+    <button class="tab" role="tab" data-tab="stability" aria-selected="false">Stability check</button>
+    <button class="tab" role="tab" data-tab="validation" aria-selected="false">Validation</button>
+    <button class="tab" role="tab" data-tab="method" aria-selected="false">Method</button>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card tight" aria-labelledby="settings-title">
+        <div class="eyebrow" id="settings-title" style="margin-bottom:8px">Model settings</div>
+
+        <div class="setting">
+          <span class="label">Conversion event</span>
+          <div class="segmented" data-setting="conversionEvent">
+            <button data-value="qualified">Qualified lead</button>
+            <button data-value="enrolled">Enrolment</button>
+          </div>
+          <span class="hint">Lead submits are touches, not the conversion. Leads that never convert are the failed journeys.</span>
+        </div>
+
+        <div class="setting">
+          <label for="s-lookback">Lookback window</label>
+          <select id="s-lookback" data-setting="lookbackDays" data-type="number">
+            <option value="30">30 days</option><option value="60">60 days</option>
+            <option value="90">90 days</option><option value="120">120 days</option><option value="180">180 days</option>
+          </select>
+        </div>
+
+        <div class="setting">
+          <label for="s-reeng">Re-engagement window</label>
+          <select id="s-reeng" data-setting="reengagementDays" data-type="number">
+            <option value="30">30 days</option><option value="45">45 days</option><option value="60">60 days</option>
+          </select>
+          <span class="hint">A re-submit within this many days of the previous one is a re-engagement, not a new acquisition.</span>
+        </div>
+
+        <div class="setting">
+          <span class="label">Markov order</span>
+          <div class="segmented" data-setting="markovOrder" data-type="number">
+            <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button>
+          </div>
+          <span class="hint">Order 1 looks at the current channel only. Higher orders need far more journeys.</span>
+        </div>
+
+        <div class="setting">
+          <div class="setting-row"><label for="s-collapse">Merge repeated touches</label>
+            <span class="switch"><input type="checkbox" id="s-collapse" data-setting="collapseRepeats" /><span></span></span></div>
+          <span class="hint">Five WhatsApp clicks in a row count as one step.</span>
+        </div>
+        <div class="setting">
+          <div class="setting-row"><label for="s-calls">Include counsellor calls</label>
+            <span class="switch"><input type="checkbox" id="s-calls" data-setting="includeCalls" /><span></span></span></div>
+        </div>
+        <div class="setting">
+          <div class="setting-row"><label for="s-brand">Split brand search</label>
+            <span class="switch"><input type="checkbox" id="s-brand" data-setting="splitBrand" /><span></span></span></div>
+          <span class="hint">Google Ads campaigns whose name contains “brand” become their own channel.</span>
+        </div>
+
+        <div class="setting">
+          <span class="label">Lead-level split</span>
+          <div class="segmented" data-setting="splitRule">
+            <button data-value="step">Per step</button><button data-value="touch">Per touch</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-row"><label for="s-reconcile">Reconcile to channel totals</label>
+            <span class="switch"><input type="checkbox" id="s-reconcile" data-setting="reconcile" /><span></span></span></div>
+          <span class="hint">Rescales lead-level Markov credit so it adds up to the channel-level numbers.</span>
+        </div>
+      </section>
+
+      <section class="card tight" aria-labelledby="data-title">
+        <div class="eyebrow" id="data-title" style="margin-bottom:8px">Data</div>
+        <div class="setting">
+          <span class="label">Synthetic sample</span>
+          <div class="setting-row" style="gap:8px">
+            <select id="d-size" aria-label="Number of leads">
+              <option value="1000">1,000 leads</option><option value="2500">2,500 leads</option>
+              <option value="5000" selected>5,000 leads</option><option value="10000">10,000 leads</option><option value="20000">20,000 leads</option>
+            </select>
+            <input type="number" id="d-seed" value="42" min="1" aria-label="Random seed" style="width:84px" />
+          </div>
+          <button class="btn btn-secondary" id="d-generate">Generate sample</button>
+        </div>
+        <div class="setting">
+          <span class="label">Your export</span>
+          <div class="drop">
+            <label class="small" for="d-touches">touches.csv</label>
+            <input type="file" id="d-touches" accept=".csv,text/csv" />
+            <label class="small" for="d-leads">leads.csv</label>
+            <input type="file" id="d-leads" accept=".csv,text/csv" />
+          </div>
+          <button class="btn btn-secondary" id="d-load">Load files</button>
+          <span class="hint">Files are read in your browser and never uploaded. Column format is on the Method tab.</span>
+        </div>
+        <div class="setting">
+          <span class="label">Download</span>
+          <div class="download-grid">
+            <button class="btn btn-tertiary" data-download="channel">Channel-level JSON</button>
+            <button class="btn btn-tertiary" data-download="lead">Lead-level JSON</button>
+            <button class="btn btn-tertiary" data-download="touches">touches.csv</button>
+            <button class="btn btn-tertiary" data-download="leads">leads.csv</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <div id="error" class="callout warn hidden" role="alert"></div>
+
+      <!-- Overview -->
+      <section data-panel="overview" class="stack">
+        <div class="kpis" id="kpis"></div>
+
+        <section class="card">
+          <div class="card-head"><div><h2>What the models disagree on</h2><p>Generated from the current run.</p></div></div>
+          <ul class="insights" id="insights"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h2>Credit by channel</h2><p id="credit-sub">Share of conversions each model gives each channel.</p></div>
+            <div class="segmented view-toggle" id="credit-view">
+              <button data-value="chart" aria-pressed="true">Chart</button><button data-value="table" aria-pressed="false">Table</button>
+            </div>
+          </div>
+          <div class="legend" id="credit-legend"></div>
+          <div id="credit-chart"></div>
+          <div id="credit-table" class="hidden"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head"><div><h2>Markov removal effects</h2><p>How much conversions fall if a channel disappears.</p></div></div>
+            <div id="re-chart"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h2>Most common journeys</h2><p>After merging repeats, by volume.</p></div></div>
+            <div id="paths-table"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head"><div><h2>Lead level vs channel level</h2><p>Summing per-lead Markov credit does not give back the channel totals on its own. This shows the gap and the factor used to close it.</p></div></div>
+          <div id="gap-table"></div>
+        </section>
+      </section>
+
+      <!-- Lead explorer -->
+      <section data-panel="leads" class="stack hidden">
+        <div class="explorer">
+          <section class="card tight">
+            <div class="segmented" id="lead-filter" style="margin-bottom:10px">
+              <button data-value="multi" aria-pressed="true">Multi</button>
+              <button data-value="converted" aria-pressed="false">Converted</button>
+              <button data-value="lost" aria-pressed="false">Lost</button>
+            </div>
+            <input type="text" id="lead-search" placeholder="Search lead ID" aria-label="Search lead ID" style="margin-bottom:10px" />
+            <div class="small muted" id="lead-count" style="margin-bottom:6px"></div>
+            <div class="lead-list table-wrap" id="lead-list"></div>
+          </section>
+          <section class="card" id="lead-detail"></section>
+        </div>
+      </section>
+
+      <!-- Try your URLs -->
+      <section data-panel="try" class="stack hidden">
+        <section class="card">
+          <div class="card-head"><div><h2>Paste a lead's URL dump</h2><p>One touch per line: <code>timestamp, url</code>, with an optional third field for the touch type (<code>lead_submit</code>, <code>click</code>, <code>visit</code>, <code>call</code>). Nothing leaves your browser.</p></div></div>
+          <textarea id="try-input" spellcheck="false" aria-label="Touches, one per line"></textarea>
+          <div class="grid-2" style="margin-top:12px; align-items:end">
+            <div class="setting" style="padding:0;border:0">
+              <label for="try-conv">Converted at (IST)</label>
+              <input type="datetime-local" id="try-conv" value="2026-11-27T11:00" />
+            </div>
+            <div class="btn-row" style="justify-content:flex-end">
+              <button class="btn btn-secondary" id="try-reset">Reset example</button>
+              <button class="btn btn-primary" id="try-run">Attribute this lead</button>
+            </div>
+          </div>
+        </section>
+        <section class="card" id="try-output"></section>
+      </section>
+
+      <!-- Stability -->
+      <section data-panel="stability" class="stack hidden">
+        <section class="card">
+          <div class="card-head"><div><h2>Is there enough data for Markov?</h2><p>Markov is run separately on two halves of the journeys. If channel shares move by more than 5 points between halves, treat Markov as directional and lead with U-shaped.</p></div></div>
+          <div id="stability"></div>
+        </section>
+      </section>
+
+      <!-- Validation -->
+      <section data-panel="validation" class="stack hidden">
+        <section class="card">
+          <div class="card-head">
+            <div><h2>Checked against ChannelAttribution</h2><p>The models here run in your browser. The same path table was run through the open-source <code>ChannelAttribution</code> Python package, and the results are compared below.</p></div>
+            <div class="segmented" id="val-order"><button data-value="1" aria-pressed="true">Order 1</button><button data-value="2" aria-pressed="false">Order 2</button><button data-value="3" aria-pressed="false">Order 3</button></div>
+          </div>
+          <div id="validation"></div>
+        </section>
+      </section>
+
+      <!-- Method -->
+      <section data-panel="method" class="stack hidden">
+        <section class="card"><div class="prose" id="method"></div></section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

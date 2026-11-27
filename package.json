@@ -1,0 +1,12 @@
+{
+  "name": "lead-attribution-lab",
+  "private": true,
+  "type": "module",
+  "description": "Markov-chain lead attribution compared with first touch, last touch, U-shaped and linear.",
+  "scripts": {
+    "test": "node --test test/",
+    "export": "node scripts/export-paths.mjs",
+    "validate": "node scripts/export-paths.mjs && python scripts/reference_channelattribution.py",
+    "serve": "python3 -m http.server 8765"
+  }
+}

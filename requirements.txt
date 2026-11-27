@@ -1,0 +1,3 @@
+ChannelAttribution==2.2.5
+pandas
+matplotlib

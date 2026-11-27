@@ -1,0 +1,118 @@
+{
+  "order_1": {
+    "removal_effects": {
+      "direct": 0.15214963498903655,
+      "instagram_influencer": 0.1567857905682648,
+      "google_cpc": 0.7091460653007946,
+      "counsellor_call": 0.49515908438381384,
+      "whatsapp": 0.488783686430053,
+      "email": 0.29524236984963437,
+      "google_organic": 0.3189974170932831,
+      "meta_paid_social": 0.37541618024109447,
+      "sms": 0.09952819392359147
+    },
+    "markov": {
+      "direct": 65.85651427291285,
+      "instagram_influencer": 67.86322987296599,
+      "google_cpc": 306.9470917523198,
+      "counsellor_call": 214.32487373653467,
+      "whatsapp": 211.56534370961342,
+      "email": 127.7928359497682,
+      "google_organic": 138.07498094451498,
+      "meta_paid_social": 162.49530295693165,
+      "sms": 43.079826804438554
+    }
+  },
+  "first": {
+    "google_organic": 409,
+    "google_cpc": 371,
+    "counsellor_call": 0,
+    "whatsapp": 0,
+    "email": 0,
+    "instagram_influencer": 102,
+    "meta_paid_social": 291,
+    "direct": 165,
+    "sms": 0
+  },
+  "last": {
+    "google_organic": 20,
+    "google_cpc": 516,
+    "counsellor_call": 189,
+    "whatsapp": 324,
+    "email": 138,
+    "instagram_influencer": 42,
+    "meta_paid_social": 75,
+    "direct": 5,
+    "sms": 29
+  },
+  "linear": {
+    "google_organic": 133.89213564213566,
+    "google_cpc": 326.3629481629485,
+    "counsellor_call": 250.81998279498066,
+    "whatsapp": 216.0989260739242,
+    "email": 111.26819291819322,
+    "instagram_influencer": 71.29759407259417,
+    "meta_paid_social": 150.02721167721123,
+    "direct": 56.239682539682626,
+    "sms": 21.993326118326117
+  },
+  "ushaped": {
+    "google_organic": 184.42047619047716,
+    "google_cpc": 399.002784992782,
+    "counsellor_call": 160.5900216450215,
+    "whatsapp": 177.7912193362198,
+    "email": 83.07548340548337,
+    "instagram_influencer": 71.17349927849926,
+    "meta_paid_social": 170.48278499278567,
+    "direct": 74.88095238095244,
+    "sms": 16.582777777777782
+  },
+  "order_2": {
+    "removal_effects": {
+      "direct": 0.15799069597576532,
+      "instagram_influencer": 0.17173873952508423,
+      "google_cpc": 0.7099191617685706,
+      "counsellor_call": 0.6527984567290922,
+      "whatsapp": 0.5572957814935946,
+      "email": 0.33703151942955667,
+      "google_organic": 0.340128877571117,
+      "meta_paid_social": 0.3974991547178517,
+      "sms": 0.09531757167451971
+    },
+    "markov": {
+      "direct": 61.81545674999915,
+      "instagram_influencer": 67.19451775211277,
+      "google_cpc": 277.7630478128422,
+      "counsellor_call": 255.41399459746202,
+      "whatsapp": 218.04760758290848,
+      "email": 131.86698864773666,
+      "google_organic": 133.07886132831683,
+      "meta_paid_social": 155.52556215330358,
+      "sms": 37.29396337531815
+    }
+  },
+  "order_3": {
+    "removal_effects": {
+      "direct": 0.15467998322833243,
+      "instagram_influencer": 0.17410771755848953,
+      "google_cpc": 0.7128711172839521,
+      "counsellor_call": 0.6826642774898457,
+      "whatsapp": 0.5699343149845952,
+      "email": 0.3455769919979128,
+      "google_organic": 0.3414519915628371,
+      "meta_paid_social": 0.3830786564377925,
+      "sms": 0.08747459654609924
+    },
+    "markov": {
+      "direct": 59.95696171286291,
+      "instagram_influencer": 67.48752836466704,
+      "google_cpc": 276.32267209459354,
+      "counsellor_call": 264.6139150906033,
+      "whatsapp": 220.91759508362162,
+      "email": 133.95234500044862,
+      "google_organic": 132.35341482222196,
+      "meta_paid_social": 148.4887175294744,
+      "sms": 33.906850301506495
+    }
+  }
+}

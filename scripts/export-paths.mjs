@@ -1,0 +1,28 @@
+// Builds the default demo dataset and writes:
+//   data/sample-touches.csv, data/sample-leads.csv  – the raw export shape
+//   data/paths.csv                                  – path table for ChannelAttribution
+//   data/js-results.json                            – this repo's model output
+// Usage: node scripts/export-paths.mjs
+import { writeFileSync } from "node:fs";
+import { generateDataset } from "../src/synth.js";
+import { prepareTouches, buildJourneys, pathTable, DEFAULT_SETTINGS } from "../src/pipeline.js";
+import { runAllModels } from "../src/models.js";
+import { toCsv } from "../src/csv.js";
+
+const ds = generateDataset({});
+writeFileSync("data/sample-touches.csv", toCsv(ds.touches, ["lead_id", "timestamp", "url", "touch_type", "referrer"]));
+writeFileSync("data/sample-leads.csv", toCsv(ds.leads, ["lead_id", "university", "created_at", "qualified_at", "enrolled_at"]));
+
+const byLead = prepareTouches(ds.touches, DEFAULT_SETTINGS);
+const { journeys } = buildJourneys(byLead, ds.leads, DEFAULT_SETTINGS);
+const paths = pathTable(journeys);
+writeFileSync("data/paths.csv", toCsv(paths.map((p) => ({ path: p.path, total_conversions: p.conversions, total_null: p.nulls })), ["path", "total_conversions", "total_null"]));
+
+const out = {};
+for (const order of [1, 2, 3]) {
+  const r = runAllModels(paths, order);
+  out[`order_${order}`] = { removal_effects: r.markov.removalEffects, markov: r.credit.markov };
+  if (order === 1) Object.assign(out, { first: r.credit.first, last: r.credit.last, linear: r.credit.linear, ushaped: r.credit.ushaped });
+}
+writeFileSync("data/js-results.json", JSON.stringify(out, null, 2));
+console.log(`touches=${ds.touches.length} leads=${ds.leads.length} paths=${paths.length}`);
