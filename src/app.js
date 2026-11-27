@@ -356,7 +356,7 @@ function renderStability() {
     { name: "Earlier vs later half", sub: `${fmtDate(sorted[0]?.anchorMs ?? null)} – ${fmtDate(sorted[mid]?.anchorMs ?? null)} vs ${fmtDate(sorted[mid]?.anchorMs ?? null)} – ${fmtDate(sorted[sorted.length - 1]?.anchorMs ?? null)}`, a: sorted.slice(0, mid), b: sorted.slice(mid) },
     { name: "Random halves", sub: "Leads split by a hash of their ID", a: r.journeys.filter((j) => hash(j.lead_id) % 2 === 0), b: r.journeys.filter((j) => hash(j.lead_id) % 2 === 1) },
   ];
-  $("#stability").innerHTML = splits
+  $("#stability-body").innerHTML = splits
     .map((sp) => {
       const ma = markovModel(pathTable(sp.a), order);
       const mb = markovModel(pathTable(sp.b), order);
@@ -390,7 +390,7 @@ function isDefaultRun() {
 
 function renderValidation() {
   if (!reference || !jsReference) {
-    $("#validation").innerHTML = `<p class="muted">Reference results not found. Run <code>python scripts/reference_channelattribution.py</code>.</p>`;
+    $("#validation-body").innerHTML = `<p class="muted">Reference results not found. Run <code>python scripts/reference_channelattribution.py</code>.</p>`;
     return;
   }
   const order = state.valOrder;
@@ -410,7 +410,7 @@ function renderValidation() {
     const d = Math.max(...Object.keys(reference[k]).map((c) => Math.abs((reference[k][c] ?? 0) - (jsReference[k][c] ?? 0))));
     return `<tr><td>${MODELS.find((m) => m.id === k).label}</td><td class="num">${d < 1e-6 ? `<span class="badge badge-green">✓ Exact match</span>` : d.toFixed(4)}</td></tr>`;
   });
-  $("#validation").innerHTML = `
+  $("#validation-body").innerHTML = `
     <div class="callout ${worst < 0.01 ? "ok" : "warn"}" style="margin-bottom:16px">
       ${worst < 0.01 ? "✓" : "!"} Markov order ${order}: the largest difference in any channel's share is <b>${(worst * 100).toFixed(2)} points</b>.
       ChannelAttribution estimates by simulation (1M paths here), while this demo solves the chain exactly, so small differences are simulation noise.
@@ -431,7 +431,7 @@ python scripts/reference_channelattribution.py</pre>
 // ---------------------------------------------------------------- render: method
 
 function renderMethod() {
-  $("#method").innerHTML = `
+  $("#method-body").innerHTML = `
     <h2>How this works</h2>
     <p>Every lead's touch log becomes one journey that ends in a conversion or a drop-off. Five models then split the conversions across channels, all on the same journeys.</p>
     <h3>1. From URL to channel</h3>
