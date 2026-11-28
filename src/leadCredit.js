@@ -20,8 +20,8 @@ export function channelSharesForLead(steps, model, removalEffects) {
     const distinct = [...new Set(steps.map((s) => s.channel))];
     const weights = distinct.map((c) => Math.max(0, removalEffects?.[c] ?? 0));
     const sum = weights.reduce((a, b) => a + b, 0);
-    if (sum === 0) return channelSharesForLead(steps, "linear");
-    distinct.forEach((c, i) => (shares[c] = weights[i] / sum));
+    // No removal effect for any channel on this path: split it equally.
+    distinct.forEach((c, i) => (shares[c] = sum === 0 ? 1 / distinct.length : weights[i] / sum));
     return shares;
   }
   const w = positionWeights(model, steps.length);

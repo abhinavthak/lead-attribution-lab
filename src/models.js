@@ -1,6 +1,6 @@
 // Attribution models.
 //
-// Heuristics (first touch, last touch, linear, U-shaped) work per journey.
+// First touch and last touch are the two reference points shown beside Markov.
 // The Markov model follows ChannelAttribution's definition: build a k-order
 // transition graph from all journeys (converting and not), compute the
 // probability of reaching "conversion" from "start", then remove each channel
@@ -14,8 +14,6 @@ export const MODELS = [
   { id: "markov", label: "Markov" },
   { id: "first", label: "First touch" },
   { id: "last", label: "Last touch" },
-  { id: "ushaped", label: "U-shaped" },
-  { id: "linear", label: "Linear" },
 ];
 
 // Weight per position for a path of n steps.
@@ -23,13 +21,6 @@ export function positionWeights(model, n) {
   if (n === 0) return [];
   if (model === "first") return Array.from({ length: n }, (_, i) => (i === 0 ? 1 : 0));
   if (model === "last") return Array.from({ length: n }, (_, i) => (i === n - 1 ? 1 : 0));
-  if (model === "linear") return Array.from({ length: n }, () => 1 / n);
-  if (model === "ushaped") {
-    if (n === 1) return [1];
-    if (n === 2) return [0.5, 0.5];
-    const middle = 0.2 / (n - 2);
-    return Array.from({ length: n }, (_, i) => (i === 0 || i === n - 1 ? 0.4 : middle));
-  }
   throw new Error(`Unknown heuristic model: ${model}`);
 }
 
@@ -182,8 +173,6 @@ export function runAllModels(paths, order = 1) {
     markov: markov.attributed,
     first: heuristicModel(paths, "first"),
     last: heuristicModel(paths, "last"),
-    ushaped: heuristicModel(paths, "ushaped"),
-    linear: heuristicModel(paths, "linear"),
   };
   return { markov, credit };
 }

@@ -97,16 +97,5 @@
     "sms": 15.0,
     "email": 86.0,
     "google_organic": 0.0
-  },
-  "linear": {
-    "direct": 15.861857994946222,
-    "instagram_influencer": 24.90089910089909,
-    "google_cpc": 157.9384626596315,
-    "counsellor_call": 207.89286691121094,
-    "whatsapp": 177.00717235550846,
-    "meta_paid_social": 56.41217013980194,
-    "sms": 17.673951822171624,
-    "email": 95.50084745405975,
-    "google_organic": 38.811771561771636
   }
 }

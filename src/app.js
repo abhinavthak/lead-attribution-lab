@@ -8,14 +8,14 @@ import { groupedBarChart } from "./charts.js";
 
 // ---------------------------------------------------------------- state
 
-const MODEL_COLORS = { markov: "--series-1", first: "--series-2", last: "--series-3", ushaped: "--series-4", linear: "--series-5" };
+const MODEL_COLORS = { markov: "--series-1", first: "--series-2", last: "--series-3" };
 const GROUP_COLORS = { Paid: "var(--purple-ink)", Organic: "var(--green)", Owned: "var(--blue-ink)", Other: "var(--ash)" };
 const OWNED = ["whatsapp", "email", "sms", "counsellor_call"];
 
 const state = {
   settings: { ...DEFAULT_SETTINGS },
   data: null, // { touches, leads, meta, label, isSample }
-  visible: { markov: true, first: true, last: true, ushaped: true, linear: false },
+  visible: { markov: true, first: true, last: true },
   creditView: "chart",
   leadFilter: "multi",
   leadSearch: "",
@@ -414,7 +414,7 @@ function renderValidation() {
     worst = Math.max(worst, Math.abs(a - b));
     return `<tr><td><div class="cell-channel">${channelChip(c)}</div></td><td class="num">${(ref.removal_effects[c] ?? 0).toFixed(4)}</td><td class="num">${pct(a, 2)}</td><td class="num">${pct(b, 2)}</td><td class="num">${(Math.abs(a - b) * 100).toFixed(2)} pts</td></tr>`;
   });
-  const heur = ["first", "last", "linear"].map((k) => {
+  const heur = ["first", "last"].map((k) => {
     const d = Math.max(...Object.keys(reference[k]).map((c) => Math.abs((reference[k][c] ?? 0) - (jsReference[k][c] ?? 0))));
     return `<tr><td>${MODELS.find((m) => m.id === k).label}</td><td class="num">${d < 1e-6 ? `<span class="badge badge-green">✓ Exact match</span>` : d.toFixed(4)}</td></tr>`;
   });
@@ -426,8 +426,7 @@ function renderValidation() {
     </div>
     <div class="table-wrap" style="margin-bottom:20px"><table><thead><tr><th>Channel</th><th class="num">Removal effect (CA)</th><th class="num">This demo</th><th class="num">ChannelAttribution</th><th class="num">Difference</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
     <h3 style="margin-bottom:8px">Heuristic models</h3>
-    <div class="table-wrap" style="margin-bottom:20px"><table><thead><tr><th>Model</th><th class="num">vs ChannelAttribution heuristic_models</th></tr></thead><tbody>${heur.join("")}
-      <tr><td>U-shaped</td><td class="num"><span class="badge badge-grey">Not in ChannelAttribution · covered by unit tests</span></td></tr></tbody></table></div>
+    <div class="table-wrap" style="margin-bottom:20px"><table><thead><tr><th>Model</th><th class="num">vs ChannelAttribution heuristic_models</th></tr></thead><tbody>${heur.join("")}</tbody></table></div>
     <h3 style="margin-bottom:8px">Reproduce it</h3>
     <pre class="code">pip install ChannelAttribution pandas matplotlib
 node scripts/export-paths.mjs          # builds data/paths.csv from the sample
@@ -441,7 +440,7 @@ python scripts/reference_channelattribution.py</pre>
 function renderMethod() {
   $("#method-body").innerHTML = `
     <h2>How this works</h2>
-    <p>Every lead's touch log becomes one journey that ends in a conversion or a drop-off. Five models then split the conversions across channels, all on the same journeys.</p>
+    <p>Every lead's touch log becomes one journey that ends in a conversion or a drop-off. Markov splits the conversions across channels, with first touch and last touch shown beside it as reference points, all on the same journeys.</p>
     <h3>1. From URL to channel</h3>
     <p>Parameter names are lower-cased first (<code>utm_Medium</code> → <code>utm_medium</code>), and unfilled placeholders like <code>{gender}</code> are dropped. Then the first matching rule wins:</p>
     <ol>
@@ -466,8 +465,6 @@ function renderMethod() {
     <h3>3. The models</h3>
     <ul>
       <li><b>First touch / last touch</b> – all credit to the first or last step.</li>
-      <li><b>U-shaped</b> – 40% first, 40% last, 20% shared by the middle steps (50/50 with two steps).</li>
-      <li><b>Linear</b> – equal credit to every step.</li>
       <li><b>Markov</b> – builds a transition graph from all journeys, converting and not, and computes the probability of reaching a conversion from the start. Each channel is then removed in turn (its traffic goes to “no conversion”); the drop in that probability is its <b>removal effect</b>. Credit is proportional to removal effect. Same definition as the ChannelAttribution package; see the Validation tab.</li>
     </ul>
     <h3>4. Lead-level credit</h3>
@@ -520,7 +517,7 @@ function channelLevelJson() {
       credit_share: round(r.markov.shares[c] ?? 0),
       attributed_conversions: round(r.markov.attributed[c] ?? 0, 1),
     })),
-    comparison: { first_touch: totals("first"), last_touch: totals("last"), u_shaped: totals("ushaped"), linear: totals("linear") },
+    comparison: { first_touch: totals("first"), last_touch: totals("last") },
   };
 }
 

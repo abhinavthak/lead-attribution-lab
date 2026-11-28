@@ -45,28 +45,6 @@
     "sms": 15,
     "direct": 0
   },
-  "linear": {
-    "google_cpc": 157.93846265963148,
-    "counsellor_call": 207.89286691121006,
-    "whatsapp": 177.00717235550817,
-    "google_organic": 38.81177156177164,
-    "instagram_influencer": 24.900899100899103,
-    "email": 95.50084745405964,
-    "meta_paid_social": 56.41217013980198,
-    "sms": 17.673951822171624,
-    "direct": 15.861857994946222
-  },
-  "ushaped": {
-    "google_cpc": 219.72734912146933,
-    "counsellor_call": 142.96495148642325,
-    "whatsapp": 122.80305909776548,
-    "google_organic": 91.75183261183284,
-    "instagram_influencer": 25.532822732822705,
-    "email": 58.037345399698395,
-    "meta_paid_social": 84.7336800127979,
-    "sms": 10.442213505448795,
-    "direct": 36.00674603174597
-  },
   "order_2": {
     "removal_effects": {
       "direct": 0.15563411423902773,

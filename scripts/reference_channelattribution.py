@@ -47,7 +47,7 @@ for order in (1, 2, 3):
         failures.append(f"markov order {order}: {worst:.3f} pp")
 
 h = ca.heuristic_models(paths, "path", "total_conversions", flg_pro=False)
-for col, key in (("first_touch", "first"), ("last_touch", "last"), ("linear_touch", "linear")):
+for col, key in (("first_touch", "first"), ("last_touch", "last")):
     ref = dict(zip(h["channel_name"], h[col]))
     reference[key] = ref
     worst = max(abs(ref.get(c, 0) - js[key].get(c, 0)) for c in set(ref) | set(js[key]))
