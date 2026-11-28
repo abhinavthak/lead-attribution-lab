@@ -267,7 +267,6 @@ export function generateDataset({
       lead_id: leadId,
       university: uni.toLowerCase(),
       created_at: toIST(createdMs),
-      qualified_at: qualifiedMs === null ? "" : toIST(qualifiedMs),
       enrolled_at: enrolledMs === null ? "" : toIST(enrolledMs),
     });
   }

@@ -120,8 +120,8 @@ test("pipeline: lookback, conversion cut-off, re-engagement labels", () => {
     { lead_id: "L1", timestamp: "2026-10-01T10:00:00+05:30", url: "https://x.example/a?gclid=3", touch_type: "lead_submit" },
     { lead_id: "L1", timestamp: "2026-10-20T10:00:00+05:30", url: "https://x.example/a?gclid=4", touch_type: "lead_submit" },
   ];
-  const leads = [{ lead_id: "L1", qualified_at: "2026-10-05T10:00:00+05:30" }];
-  const settings = { ...DEFAULT_SETTINGS, conversionEvent: "qualified", lookbackDays: 90, minLeadAgeDays: 0 };
+  const leads = [{ lead_id: "L1", enrolled_at: "2026-10-05T10:00:00+05:30" }];
+  const settings = { ...DEFAULT_SETTINGS, lookbackDays: 90, minLeadAgeDays: 0 };
   const byLead = prepareTouches(touches, settings);
   assert.deepEqual(byLead.get("L1").map((t) => t.label), ["new_lead", "click", "reacquired", "reengagement", "reengagement"]);
   const { journeys } = buildJourneys(byLead, leads, settings);
@@ -135,15 +135,15 @@ test("CSV round trip with commas and quotes", () => {
   assert.deepEqual(parseCsv(toCsv(rows, ["a", "b"])), rows);
 });
 
-test("enrolment is the default conversion; recent leads are left out", () => {
-  assert.equal(DEFAULT_SETTINGS.conversionEvent, "enrolled");
+test("enrolment is the only conversion; recent leads are left out", () => {
+  assert.equal("conversionEvent" in DEFAULT_SETTINGS, false);
   const touches = [
     { lead_id: "OLD", timestamp: "2026-08-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
     { lead_id: "NEW", timestamp: "2026-11-20T10:00:00+05:30", url: "https://x.example/a?gclid=2", touch_type: "lead_submit" },
   ];
   const leads = [
-    { lead_id: "OLD", created_at: "2026-08-01T10:00:00+05:30", qualified_at: "2026-08-10T10:00:00+05:30", enrolled_at: "2026-09-01T10:00:00+05:30" },
-    { lead_id: "NEW", created_at: "2026-11-20T10:00:00+05:30", qualified_at: "", enrolled_at: "" },
+    { lead_id: "OLD", created_at: "2026-08-01T10:00:00+05:30", enrolled_at: "2026-09-01T10:00:00+05:30" },
+    { lead_id: "NEW", created_at: "2026-11-20T10:00:00+05:30", enrolled_at: "" },
   ];
   const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
   const { journeys, immature } = buildJourneys(byLead, leads, DEFAULT_SETTINGS);

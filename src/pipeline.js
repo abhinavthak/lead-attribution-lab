@@ -1,7 +1,7 @@
 // Touch log → journeys.
 //
-// For each lead: parse every touch, keep the ones inside the lookback window
-// that end at the conversion (or at the last touch for leads that never
+// The conversion is enrolment. For each lead: parse every touch, keep the
+// ones inside the lookback window that end at the enrolment (or at the last touch for leads that never
 // converted), label lead submits as new / re-engagement / re-acquired, and
 // merge consecutive touches from the same channel into one step.
 
@@ -10,7 +10,6 @@ import { parseTouch } from "./parse.js";
 const DAY = 24 * 60 * 60 * 1000;
 
 export const DEFAULT_SETTINGS = {
-  conversionEvent: "enrolled", // "enrolled" | "qualified"
   lookbackDays: 120,
   // Leads younger than this at export time are left out: they haven't had
   // time to enrol yet, so counting them as failed journeys would bias Markov.
@@ -72,7 +71,7 @@ export function dataEndMs(byLead, leads) {
   let end = -Infinity;
   for (const list of byLead.values()) for (const t of list) end = Math.max(end, t.ms);
   for (const lead of leads) {
-    for (const k of ["created_at", "qualified_at", "enrolled_at"]) {
+    for (const k of ["created_at", "enrolled_at"]) {
       const ms = toMs(lead[k]);
       if (ms !== null) end = Math.max(end, ms);
     }
@@ -84,7 +83,6 @@ export function buildJourneys(byLead, leads, settings) {
   const journeys = [];
   let dropped = 0;
   let immature = 0;
-  const convKey = settings.conversionEvent === "enrolled" ? "enrolled_at" : "qualified_at";
   const minAge = settings.minLeadAgeDays ?? 0;
   const end = minAge > 0 ? dataEndMs(byLead, leads) : Infinity;
   const cutoff = end - minAge * DAY;
@@ -96,7 +94,7 @@ export function buildJourneys(byLead, leads, settings) {
       immature++;
       continue;
     }
-    const convMs = toMs(lead[convKey]);
+    const convMs = toMs(lead.enrolled_at);
     const converted = convMs !== null;
 
     let eligible = all.filter((t) => settings.includeCalls || t.channel !== "counsellor_call");

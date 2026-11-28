@@ -41,14 +41,11 @@ const groupOf = (c) => CHANNELS[c]?.group ?? "Other";
 function channelChip(c) {
   return `<span class="chip"><span class="dot" style="background:${GROUP_COLORS[groupOf(c)]}"></span>${esc(channelLabel(c))}</span>`;
 }
-// "Enrolled" / "Qualified", following the conversion event setting.
-const eventWord = () => (state.settings.conversionEvent === "enrolled" ? "Enrolled" : "Qualified");
-const notWord = () => (state.settings.conversionEvent === "enrolled" ? "Not enrolled" : "Not qualified");
 
 function pathChips(channels, converted) {
   const end = converted === null ? "" : converted
-    ? `<span class="arrow">→</span><span class="end badge-green">${eventWord()}</span>`
-    : `<span class="arrow">→</span><span class="end badge-grey">${notWord()}</span>`;
+    ? `<span class="arrow">→</span><span class="end badge-green">Enrolled</span>`
+    : `<span class="arrow">→</span><span class="end badge-grey">Not enrolled</span>`;
   return `<div class="path">${channels.map(channelChip).join('<span class="arrow">→</span>')}${end}</div>`;
 }
 
@@ -93,12 +90,11 @@ function renderKpis() {
   const conv = r.journeys.filter((j) => j.converted);
   const multi = conv.filter((j) => new Set(j.steps.map((s) => s.channel)).size > 1).length;
   const existing = r.reeng.paidSubmits ? (r.reeng.paidReengagement + r.reeng.paidReacquired) / r.reeng.paidSubmits : 0;
-  const event = state.settings.conversionEvent === "enrolled" ? "Enrolled" : "Qualified";
   const leadsNote = r.immature > 0 ? `${fmtInt(r.immature)} newer leads left out` : `${fmtInt(r.paths.length)} distinct paths`;
   $("#kpis").innerHTML = [
     ["Leads modelled", fmtInt(r.journeys.length), leadsNote],
     [event, fmtInt(conv.length), `${pct(r.markov.observedConversionRate)} of leads`],
-    ["Multi-channel journeys", pct(conv.length ? multi / conv.length : 0, 0), `of ${eventWord().toLowerCase()} leads`],
+    ["Multi-channel journeys", pct(conv.length ? multi / conv.length : 0, 0), "of enrolled leads"],
     ["Paid submits from existing leads", pct(existing, 0), `${fmtInt(r.reeng.paidReengagement)} re-engagements`],
   ]
     .map(([l, v, n]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`)
@@ -210,9 +206,6 @@ function leadMatches(j) {
 }
 
 function renderLeadList() {
-  const f = document.querySelectorAll("#lead-filter button");
-  f[1].textContent = eventWord();
-  f[2].textContent = notWord();
   const all = state.result.journeys.filter(leadMatches);
   const shown = all.slice(0, 250);
   $("#lead-count").textContent = `${fmtInt(all.length)} leads${all.length > shown.length ? ` · showing first ${shown.length}` : ""}`;
@@ -257,7 +250,7 @@ function timeline(allTouches, journey) {
     .map((t) => {
       const out = !inSet.has(t);
       let reason = "";
-      if (out && journey) reason = journey.converted && t.ms > journey.conversionMs ? `after ${state.settings.conversionEvent === "enrolled" ? "enrolment" : "qualification"}` : "outside lookback / excluded";
+      if (out && journey) reason = journey.converted && t.ms > journey.conversionMs ? "after enrolment" : "outside lookback / excluded";
       const labelBadge = {
         new_lead: `<span class="badge badge-purple">New lead</span>`,
         reengagement: `<span class="badge badge-blue">Re-engagement</span>`,
@@ -274,8 +267,8 @@ function timeline(allTouches, journey) {
 
 function leadDetailHtml(journey, allTouches, credits, extra = "", reconciled = false) {
   const head = `<div class="card-head"><div><h2 class="mono" style="font-size:18px">${esc(journey.lead_id)}</h2>
-    <p>${journey.converted ? `${eventWord()} ${fmtDateTime(journey.conversionMs)}` : notWord()} · source of record: ${esc(channelLabel(journey.sourceOfRecord ?? "—"))}</p></div>
-    ${journey.converted ? `<span class="badge badge-green">${eventWord()}</span>` : `<span class="badge badge-grey">${notWord()}</span>`}</div>`;
+    <p>${journey.converted ? `Enrolled ${fmtDateTime(journey.conversionMs)}` : "Not enrolled"} · source of record: ${esc(channelLabel(journey.sourceOfRecord ?? "—"))}</p></div>
+    ${journey.converted ? `<span class="badge badge-green">Enrolled</span>` : `<span class="badge badge-grey">Not enrolled</span>`}</div>`;
   const path = `<div class="eyebrow" style="margin-bottom:8px">Path the model sees</div>${pathChips(journey.steps.map((s) => s.channel), journey.converted)}`;
   const credit = journey.converted
     ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per touch</div>${creditTable(journey, credits, reconciled)}`
@@ -331,7 +324,7 @@ function runTry() {
   const convRaw = $("#try-conv").value;
   const conv = convRaw ? normaliseTs(convRaw) : "";
   const byLead = prepareTouches(touches, state.settings);
-  const { journeys } = buildJourneys(byLead, [{ lead_id: "PASTED", qualified_at: conv, enrolled_at: conv }], { ...state.settings, minLeadAgeDays: 0 });
+  const { journeys } = buildJourneys(byLead, [{ lead_id: "PASTED", enrolled_at: conv }], { ...state.settings, minLeadAgeDays: 0 });
   const j = journeys[0];
   if (!j) {
     $("#try-output").innerHTML = `<div class="callout warn">No touches fall inside the ${state.settings.lookbackDays}-day lookback before the conversion time.</div>`;
@@ -457,7 +450,7 @@ function renderMethod() {
     <p>The internal <code>source</code> param holds the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down; the model only sees the channel.</p>
     <h3>2. From touches to journeys</h3>
     <ul>
-      <li>The conversion is <b>enrolment</b> (qualified lead can be selected instead). Lead submits, counsellor calls and nurture clicks are touches, so a re-submit through paid stays inside the same journey.</li>
+      <li>The conversion is <b>enrolment</b>. Lead submits, counsellor calls and nurture clicks are touches, so a re-submit through paid stays inside the same journey.</li>
       <li>Leads created within the minimum lead age (default 60 days) of the export date are left out. They haven't had time to enrol yet, and counting them as failed journeys would make every channel look weaker.</li>
       <li>Only touches in the lookback window before the conversion count. For leads that never converted, the window ends at their last touch.</li>
       <li>Consecutive touches from the same channel are merged into one step.</li>
@@ -481,9 +474,9 @@ L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_mediu
 L-10001,2026-09-21T10:05:00+05:30,,call,</pre>
     <p><code>touch_type</code> is one of <code>lead_submit</code>, <code>click</code>, <code>visit</code>, <code>call</code>. <code>referrer</code> is optional.</p>
     <p><code>leads.csv</code> – one row per lead, including leads that never enrolled (blank dates):</p>
-    <pre class="code">lead_id,university,created_at,qualified_at,enrolled_at
-L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-02T11:00:00+05:30,2026-10-27T16:30:00+05:30</pre>
-    <p><code>created_at</code> drives the minimum-lead-age filter. <code>qualified_at</code> is only needed if you switch the conversion to qualified lead.</p>
+    <pre class="code">lead_id,university,created_at,enrolled_at
+L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30</pre>
+    <p><code>created_at</code> drives the minimum-lead-age filter.</p>
     <h3>About the sample data</h3>
     <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp clicks, counsellor calls and influencer touches raise the chance of qualifying; follow-up calls and WhatsApp after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
 }
@@ -507,7 +500,7 @@ function channelLevelJson() {
   return {
     model: "markov",
     markov_order: state.settings.markovOrder,
-    conversion_event: state.settings.conversionEvent === "enrolled" ? "enrolment" : "qualified_lead",
+    conversion_event: "enrolment",
     date_range: { from: iso(r.range.from), to: iso(r.range.to) },
     settings: state.settings,
     total_journeys: r.markov.totalJourneys,
@@ -525,11 +518,10 @@ function channelLevelJson() {
 
 function leadLevelJson() {
   const r = state.result;
-  const event = state.settings.conversionEvent === "enrolled" ? "enrolment" : "qualified_lead";
   return r.leadLevel.rows.map(({ journey: j, credits }) => ({
     lead_id: j.lead_id,
     converted: true,
-    conversion_event: event,
+    conversion_event: "enrolment",
     conversion_timestamp: new Date(j.conversionMs + 330 * 60000).toISOString().slice(0, 19) + "+05:30",
     first_touch: j.steps[0].channel,
     last_touch: j.steps[j.steps.length - 1].channel,
@@ -547,7 +539,7 @@ function onDownload(kind) {
   if (kind === "channel") download("channel-level.json", JSON.stringify(channelLevelJson(), null, 2), "application/json");
   if (kind === "lead") download("lead-level.json", JSON.stringify(leadLevelJson(), null, 2), "application/json");
   if (kind === "touches") download("touches.csv", toCsv(state.data.touches, ["lead_id", "timestamp", "url", "touch_type", "referrer"]), "text/csv");
-  if (kind === "leads") download("leads.csv", toCsv(state.data.leads, ["lead_id", "university", "created_at", "qualified_at", "enrolled_at"]), "text/csv");
+  if (kind === "leads") download("leads.csv", toCsv(state.data.leads, ["lead_id", "university", "created_at", "enrolled_at"]), "text/csv");
 }
 
 // ---------------------------------------------------------------- wiring

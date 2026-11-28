@@ -13,7 +13,7 @@ import { toCsv } from "../src/csv.js";
 const ds = generateDataset({});
 const exampleIds = new Set(ds.leads.slice(0, 200).map((l) => l.lead_id));
 writeFileSync("data/example-touches.csv", toCsv(ds.touches.filter((t) => exampleIds.has(t.lead_id)), ["lead_id", "timestamp", "url", "touch_type", "referrer"]));
-writeFileSync("data/example-leads.csv", toCsv(ds.leads.slice(0, 200), ["lead_id", "university", "created_at", "qualified_at", "enrolled_at"]));
+writeFileSync("data/example-leads.csv", toCsv(ds.leads.slice(0, 200), ["lead_id", "university", "created_at", "enrolled_at"]));
 
 const byLead = prepareTouches(ds.touches, DEFAULT_SETTINGS);
 const { journeys } = buildJourneys(byLead, ds.leads, DEFAULT_SETTINGS);

@@ -22,7 +22,7 @@ Everything runs in the browser. Nothing is uploaded.
 
 **The conversion is enrolment.** Lead submits, counsellor calls and nurture clicks are touches, and leads that never enrol are the failed journeys Markov learns from. Leads created within 60 days of the export date are left out by default, because they haven't had time to enrol yet.
 
-Settings: conversion event (enrolment, or qualified lead), minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+Settings: minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
 
 ## Are these real models?
 
@@ -60,11 +60,11 @@ L-10001,2026-09-21T10:05:00+05:30,,call,
 
 `touch_type` is `lead_submit`, `click`, `visit` or `call`. `referrer` is optional.
 
-`leads.csv`, one row per lead, **including leads that never enrolled** (leave the dates blank). `created_at` is used for the minimum-lead-age filter; `qualified_at` is only needed if you switch the conversion to qualified lead. See `data/example-*.csv` for 200 sample leads.
+`leads.csv`, one row per lead, **including leads that never enrolled** (leave the dates blank). `created_at` is used for the minimum-lead-age filter. See `data/example-*.csv` for 200 sample leads.
 
 ```
-lead_id,university,created_at,qualified_at,enrolled_at
-L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-02T11:00:00+05:30,2026-10-27T16:30:00+05:30
+lead_id,university,created_at,enrolled_at
+L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30
 ```
 
 ## How a URL becomes a channel
