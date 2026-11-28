@@ -23,6 +23,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Pages serves files with max-age=600, so browsers keep old JS/CSS for
+      # up to 10 minutes after a deploy. Tag every script, stylesheet and
+      # module import with the commit so a new deploy is fetched immediately.
+      - name: Version asset URLs
+        run: |
+          v="${GITHUB_SHA::7}"
+          perl -pi -e "s#(src/app\.js|assets/styles\.css)\"#\1?v=$v\"#g" index.html
+          perl -pi -e "s#(from \"\./[A-Za-z]+\.js)\"#\1?v=$v\"#g" src/*.js
+          perl -pi -e "s#fetch\(\"(data/[a-z-]+\.json)\"\)#fetch(\"\1?v=$v\")#g" src/app.js
+          grep -c "?v=$v" index.html src/*.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
