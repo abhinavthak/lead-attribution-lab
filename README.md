@@ -13,23 +13,32 @@ Everything runs in the browser. Nothing is uploaded.
 
 ## What's in the demo
 
-- **Overview**: credit by channel under each model, Markov removal effects, the most common journeys, and auto-generated notes on where the models disagree.
-- **Lead explorer**: any lead's timeline, its merged path, and the credit each touch gets under every model.
-- **Try your URLs**: paste a lead's URL dump (`timestamp, url` per line) to see how each URL is mapped and credited.
-- **Stability check**: Markov on two halves of the data. If channel shares move by more than 5 points, there isn't enough data yet.
+- **How it works**: a short, executive-friendly walkthrough with live headline numbers, how a journey is built, one lead credited four ways, why Markov, what changes from today, and the caveats.
+- **Overview**: credit by channel under each model, Markov removal effects, enquiries by lead type, leads by priority, the most common journeys, and notes on where the models disagree.
+- **Lead explorer**: any lead's original source, journey first-touch and last-touch, lead type and priority, its timeline (including earlier journeys and failed captures) and the credit each enquiry gets.
+- **Try your URLs**: paste a lead's enquiry URLs (`timestamp, url` per line) to see how each is mapped, typed and credited.
+- **Stability check**: Markov on two halves of the data. If channel shares move by more than 5 points, there isn't enough data yet, so lead with U-shaped.
 - **Validation**: the in-browser Markov and heuristic models compared with the reference [`ChannelAttribution`](https://pypi.org/project/ChannelAttribution/) Python package.
-- **Downloads**: channel-level and lead-level JSON, plus the sample CSVs.
+- **Downloads**: channel-level and lead-level JSON, plus the sample touch history and leads CSVs.
 
-**The conversion is enrolment, and every touch is an enquiry.** A lead lands on a page and submits the enquiry form, and the landing URL is recorded. There is no click or visit data, so WhatsApp, email and SMS only count when a message leads to a new enquiry. Counsellor calls are not modelled. Leads that never enrol are the failed journeys Markov learns from. Leads created within 60 days of the export date are left out by default, because they haven't had time to enrol yet.
+## Journey rules (from the AR report PRD)
 
-Settings: minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+- **An enquiry is a lead form submission.** Other rows in the touch history (calls, WhatsApp chats, chatbot…) are logged only and ignored. **The conversion is enrolment.**
+- **Lead type** comes from the gap since the last non-duplicate enquiry: Duplicate ≤ 72 hours, Re-inquired 3–15 days, Reinitiated 16–45, Re-enabled 46–90, **Reset 91+ days**.
+- **A Reset starts a new journey.** An enrolment is credited only to the journey it happened in, from the latest New/Reset enquiry up to enrolment. First touch in the models is the PRD's `ft_*` (journey first-touch), not the original source.
+- **Duplicates stay in the journey** (they update last-touch) but don't restart the gap clock.
+- **Unknown** enquiries (nothing captured) count for lead type and priority but are left out of the path.
+- Journeys that started within 60 days of the export date are left out by default, because they haven't had time to enrol.
+- Each lead also shows its PRD **priority** (P0–P4 / Dormant) as of the latest date in the data.
+
+Settings: minimum journey age, Markov order 1–3, merging repeated enquiries, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
 
 ## Are these real models?
 
 Yes. `src/models.js` implements ChannelAttribution's definitions:
 
 - Markov builds a k-order transition graph with `(start)`, `(conversion)` and `(null)` states. It computes P(conversion | start), then removes each channel in turn and measures the drop. That drop is the removal effect, and credit is proportional to it. ChannelAttribution estimates these probabilities by simulation; this code solves the absorbing chain exactly.
-- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if first or last touch differs at all. (ChannelAttribution has no U-shaped model; unit tests cover it.) Current result: at most **0.20 points** for Markov orders 1–3, and an exact match for first and last touch. CI runs this check on every push.
+- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if first or last touch differs at all. (ChannelAttribution has no U-shaped model; unit tests cover it.) Current result: at most **0.33 points** for Markov orders 1–3, and an exact match for first and last touch. CI runs this check on every push.
 
 ## Run it locally
 
@@ -49,35 +58,40 @@ No build step: plain HTML, CSS and ES modules.
 
 Load two CSVs from the sidebar.
 
-`enquiries.csv`, one row per enquiry form submission:
+**Touch history** (the AR report PRD's DB table), one row per touch. Only `Enquiry` rows are used:
 
 ```
-lead_id,timestamp,url,referrer
-L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&gclid=…,
-L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&utm_medium=reengagement,
-L-10001,2026-10-02T09:12:00+05:30,https://…/online-mba,https://www.google.com/
+lead_id,touch_ts,touch_type,source,medium,campaign,content,term,reference_url,referrer_domain,click_id,ip_state
+L-10001,2026-09-14T11:22:00+05:30,Enquiry,google,cpc,22500000001,,online mba,https://…/online-mba-lp?…&gclid=…,,Cj0KCQ…,Maharashtra
+L-10001,2026-09-16T10:05:00+05:30,Call,,,,,,,,,Maharashtra
+L-10001,2026-10-02T09:12:00+05:30,Enquiry,no utm parameters available,no utm parameters available,…,,https://…/online-mba,google.com,,Maharashtra
 ```
 
-`referrer` is optional but worth capturing as a hidden form field: without it, an organic-search enquiry with no UTMs looks the same as a direct one. If the export has a `touch_type` column, rows marked `call` are ignored.
+The UTM columns are used first; `reference_url` fills the gaps (for example, when the capture missed `utm_Medium`). A simpler file also works: `lead_id,timestamp,url,referrer`, one row per enquiry.
 
-`leads.csv`, one row per lead, **including leads that never enrolled** (leave the dates blank). `created_at` is used for the minimum-lead-age filter. See `data/example-enquiries.csv` and `data/example-leads.csv` for 200 sample leads.
+`leads.csv`, one row per lead, **including leads that never enrolled** (leave the date blank):
 
 ```
 lead_id,university,created_at,enrolled_at
 L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30
 ```
 
+See `data/example-touch-history.csv` and `data/example-leads.csv` for 200 sample leads.
+
 ## How a URL becomes a channel
 
 Parameter names are lower-cased first, so `utm_Medium` works, and unfilled placeholders such as `{gender}` are dropped. Then the first matching rule wins:
 
-1. `gclid` / `gbraid` / `wbraid` → Google Ads (works even when `utm_source` is missing)
-2. `utm_source` = whatsapp / email / sms → that owned channel
-3. `utm_source` + `utm_medium` → Google Ads, Meta Ads, influencer, organic
-4. Internal `media` param: `IGAW-Search` → Google Ads, `Instagram` → influencer
-5. `fbclid` → Meta Ads
-6. Search-engine or social referrer → organic search or organic social
-7. No parameters and no referrer → direct. Anything else → **Unmapped**, flagged for review
+1. `gclid` / `gbraid` / `wbraid` (or a Google `click_id`) → Google Ads, even when `utm_source` is missing
+2. `source = direct` → Direct
+3. Aggregator / API partner (internshala, OPJ_WP_Leads, Blackboard…) → Aggregator / API
+4. `utm_source` = whatsapp / email / sms → that owned channel
+5. `utm_source` + `utm_medium` → Google Ads, Meta Ads, influencer, organic
+6. Internal `media` param: `IGAW-Search` → Google Ads, `Instagram` → influencer. OTP statuses in `media` are ignored
+7. `fbclid` (or a Meta `click_id`) → Meta Ads
+8. Search-engine or social referrer → organic search or organic social; any other referrer → Referral sites
+9. `no utm parameters available` with no referrer → Aggregator / API
+10. Landing URL with no parameters and no referrer → Direct. Nothing captured at all → **Unknown** (left out of the path). Anything else → **Unmapped**, flagged for review
 
 The internal `source` param is the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down. Add rules in `src/parse.js`.
 
@@ -87,20 +101,21 @@ The internal `source` param is the university, not the traffic source. Campaign,
 index.html                 the app shell
 assets/styles.css          design tokens (PostHog DESIGN.md via getdesign.md) + components
 src/parse.js               URL → source / medium / channel + tags
-src/pipeline.js            touches → journeys (lookback, labels, merging) → path table
+src/pipeline.js            enquiries → lead types, journeys (PRD rules), merging → path table
 src/models.js              Markov (k-order, removal effects) + heuristics
 src/leadCredit.js          lead-level credit and reconciliation
 src/synth.js               seeded synthetic data generator
 src/charts.js              SVG bar charts
+src/explainer.js           "How it works" executive tab
 src/app.js                 UI
 scripts/                   export + ChannelAttribution comparison
 test/                      node:test unit tests
-data/                      example export (200 leads) + reference results
+data/                      example touch history (200 leads) + reference results
 ```
 
 ## Caveats
 
-- **The sample data is synthetic**: 10,000 leads, April–November 2026. It has a known pattern: WhatsApp and email re-enquiries and influencer enquiries raise the chance of qualifying; WhatsApp and email re-enquiries after qualification raise the chance of enrolling; brand search mostly follows intent. Domains, IDs and campaign names are made up.
+- **The sample data is synthetic**, in the touch-history format: 10,000 leads, April–November 2026, with duplicates, returns at every gap, Resets, aggregator leads, ~1% failed captures and logged-only call rows. It has a known pattern: WhatsApp and email re-enquiries and influencer enquiries raise the chance of qualifying; WhatsApp and email re-enquiries after qualification raise the chance of enrolling; brand search mostly follows intent. Domains, IDs and campaign names are made up.
 - **Markov shows dependence, not causation.** It still credits brand search that only shows up because the lead already intended to convert. Use holdout tests before moving budget.
 - **Data quality matters more than the model.** Untagged WhatsApp links or overwritten sources give a confident but wrong answer from every model.
 

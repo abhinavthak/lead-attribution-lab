@@ -1,19 +1,19 @@
 // Builds the default demo dataset and writes:
-//   data/example-enquiries.csv, data/example-leads.csv – first 200 leads, to show the
+//   data/example-touch-history.csv, data/example-leads.csv – first 200 leads, to show the
 //                                                     upload format (the app generates the full sample itself)
 //   data/paths.csv                                  – path table for ChannelAttribution
 //   data/js-results.json                            – this repo's model output
 // Usage: node scripts/export-paths.mjs
 import { writeFileSync } from "node:fs";
-import { generateDataset } from "../src/synth.js";
+import { generateDataset, TOUCH_COLUMNS, LEAD_COLUMNS } from "../src/synth.js";
 import { prepareTouches, buildJourneys, pathTable, DEFAULT_SETTINGS } from "../src/pipeline.js";
 import { runAllModels } from "../src/models.js";
 import { toCsv } from "../src/csv.js";
 
 const ds = generateDataset({});
 const exampleIds = new Set(ds.leads.slice(0, 200).map((l) => l.lead_id));
-writeFileSync("data/example-enquiries.csv", toCsv(ds.touches.filter((t) => exampleIds.has(t.lead_id)), ["lead_id", "timestamp", "url", "referrer"]));
-writeFileSync("data/example-leads.csv", toCsv(ds.leads.slice(0, 200), ["lead_id", "university", "created_at", "enrolled_at"]));
+writeFileSync("data/example-touch-history.csv", toCsv(ds.touches.filter((t) => exampleIds.has(t.lead_id)), TOUCH_COLUMNS));
+writeFileSync("data/example-leads.csv", toCsv(ds.leads.slice(0, 200), LEAD_COLUMNS));
 
 const byLead = prepareTouches(ds.touches, DEFAULT_SETTINGS);
 const { journeys } = buildJourneys(byLead, ds.leads, DEFAULT_SETTINGS);

@@ -1,8 +1,9 @@
 import { CHANNELS, channelLabel } from "./parse.js";
-import { DEFAULT_SETTINGS, prepareTouches, buildJourneys, pathTable, reengagementStats, toMs } from "./pipeline.js";
+import { DEFAULT_SETTINGS, LEAD_TYPES, PRIORITIES, prepareTouches, buildJourneys, pathTable, leadTypeStats, priorityStats, toMs } from "./pipeline.js";
 import { MODELS, runAllModels, markovModel } from "./models.js";
 import { touchCredits, leadLevelMarkov } from "./leadCredit.js";
-import { generateDataset, SAMPLE_JOURNEY, DEFAULT_SAMPLE } from "./synth.js";
+import { generateDataset, SAMPLE_JOURNEY, DEFAULT_SAMPLE, TOUCH_COLUMNS, LEAD_COLUMNS } from "./synth.js";
+import { renderExplainer } from "./explainer.js";
 import { parseCsv, toCsv } from "./csv.js";
 import { groupedBarChart } from "./charts.js";
 
@@ -11,6 +12,10 @@ import { groupedBarChart } from "./charts.js";
 const MODEL_COLORS = { markov: "--series-1", first: "--series-2", last: "--series-3", ushaped: "--series-4" };
 const GROUP_COLORS = { Paid: "var(--purple-ink)", Organic: "var(--green)", Owned: "var(--blue-ink)", Other: "var(--ash)" };
 const OWNED = ["whatsapp", "email", "sms"];
+const TYPE_LABEL = Object.fromEntries(LEAD_TYPES.map((t) => [t.id, t.label]));
+const TYPE_BADGE = { new: "badge-purple", duplicate: "badge-grey", reinquired: "badge-blue", reinitiated: "badge-blue", reenabled: "badge-blue", reset: "badge-red" };
+const typeBadge = (id) => `<span class="badge ${TYPE_BADGE[id] ?? "badge-grey"}">${esc(TYPE_LABEL[id] ?? id)}</span>`;
+const priorityBadge = (p) => `<span class="pill pill-${p.toLowerCase()}">${p}</span>`;
 
 const state = {
   settings: { ...DEFAULT_SETTINGS },
@@ -53,10 +58,10 @@ function pathChips(channels, converted) {
 
 function compute() {
   const s = state.settings;
-  const key = `${state.data.version}|${s.splitBrand}|${s.reengagementDays}`;
+  const key = `${state.data.version}|${s.splitBrand}`;
   if (prepCache.key !== key) prepCache = { key, byLead: prepareTouches(state.data.touches, s) };
   const byLead = prepCache.byLead;
-  const { journeys, dropped, immature, cutoffMs } = buildJourneys(byLead, state.data.leads, s);
+  const { journeys, dropped, immature, unknownTouches, endMs, cutoffMs } = buildJourneys(byLead, state.data.leads, s);
   const paths = pathTable(journeys);
   const { markov, credit } = runAllModels(paths, s.markovOrder);
   const leadLevel = leadLevelMarkov(journeys, markov, { splitRule: s.splitRule, reconcile: s.reconcile });
@@ -71,8 +76,9 @@ function compute() {
     maxMs = Math.max(maxMs, j.anchorMs);
   }
   state.result = {
-    byLead, journeys, dropped, immature, cutoffMs, paths, markov, credit, leadLevel, channels, leadCreditById, journeyById,
-    reeng: reengagementStats(byLead),
+    byLead, journeys, dropped, immature, unknownTouches, endMs, cutoffMs, paths, markov, credit, leadLevel, channels, leadCreditById, journeyById,
+    types: leadTypeStats(byLead),
+    priorities: priorityStats(byLead, endMs),
     unmapped: [...byLead.values()].flat().filter((t) => t.channel === "unmapped").length,
     range: { from: minMs, to: maxMs },
   };
@@ -89,13 +95,13 @@ function renderKpis() {
   const r = state.result;
   const conv = r.journeys.filter((j) => j.converted);
   const multi = conv.filter((j) => new Set(j.steps.map((s) => s.channel)).size > 1).length;
-  const existing = r.reeng.paidSubmits ? (r.reeng.paidReengagement + r.reeng.paidReacquired) / r.reeng.paidSubmits : 0;
-  const leadsNote = r.immature > 0 ? `${fmtInt(r.immature)} newer leads left out` : `${fmtInt(r.paths.length)} distinct paths`;
+  const existing = r.types.paidTotal ? (r.types.paidTotal - r.types.paid.new) / r.types.paidTotal : 0;
+  const leadsNote = r.immature > 0 ? `${fmtInt(r.immature)} newer journeys left out` : `${fmtInt(r.paths.length)} distinct paths`;
   $("#kpis").innerHTML = [
     ["Leads modelled", fmtInt(r.journeys.length), leadsNote],
     ["Enrolled", fmtInt(conv.length), `${pct(r.markov.observedConversionRate)} of leads`],
     ["Multi-channel journeys", pct(conv.length ? multi / conv.length : 0, 0), "of enrolled leads"],
-    ["Paid submits from existing leads", pct(existing, 0), `${fmtInt(r.reeng.paidReengagement)} re-engagements`],
+    ["Paid enquiries from existing leads", pct(existing, 0), `${fmtInt(r.types.paid.reset)} came back after 91+ days`],
   ]
     .map(([l, v, n]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`)
     .join("");
@@ -118,11 +124,13 @@ function renderInsights() {
   if (under && under.d > 0.01) {
     items.push(["badge-purple", "Acquisition", `<b>${esc(channelLabel(under.c))}</b> brings leads in (${pct(share("first", under.c))} on first touch), but conversions depend on it less: ${pct(share("markov", under.c))} on Markov.`]);
   }
-  if (r.reeng.paidSubmits > 0) {
-    const ex = (r.reeng.paidReengagement + r.reeng.paidReacquired) / r.reeng.paidSubmits;
-    items.push(["badge-grey", "Re-engagement", `${pct(ex, 0)} of paid lead submits came from leads that already existed. With a ${state.settings.reengagementDays}-day window, ${fmtInt(r.reeng.paidReengagement)} of them count as re-engagements, not new paid acquisitions.`]);
+  if (r.types.paidTotal > 0) {
+    const p = r.types.paid;
+    const ex = (r.types.paidTotal - p.new) / r.types.paidTotal;
+    items.push(["badge-grey", "Re-engagement", `${pct(ex, 0)} of paid enquiries came from leads we already had: ${fmtInt(p.duplicate)} duplicates, ${fmtInt(p.reinquired + p.reinitiated + p.reenabled)} returns within 90 days and ${fmtInt(p.reset)} Resets. Only ${fmtInt(p.new)} were new leads.`]);
   }
-  if (r.unmapped > 0) items.push(["badge-red", "Data", `${fmtInt(r.unmapped)} touches matched no mapping rule and sit in “Unmapped”. Review them before trusting the split.`]);
+  if (r.unmapped > 0) items.push(["badge-red", "Data", `${fmtInt(r.unmapped)} enquiries matched no mapping rule and sit in “Unmapped”. Review them before trusting the split.`]);
+  if (r.unknownTouches > 0) items.push(["badge-grey", "Data", `${fmtInt(r.unknownTouches)} enquiries had nothing captured (Unknown). They count for lead type and priority but are left out of the paths.`]);
   $("#insights").innerHTML = items.map(([cls, tag, text]) => `<li><span class="badge ${cls}">${tag}</span><span>${text}</span></li>`).join("");
 }
 
@@ -175,6 +183,17 @@ function renderPaths() {
       return `<tr><td class="small">${p.path.split(" > ").map((c) => esc(channelLabel(c))).join(" → ")}</td><td class="num">${fmtInt(n)}</td><td class="num">${pct(n ? p.conversions / n : 0)}</td></tr>`;
     })
     .join("")}</tbody></table></div>`;
+}
+
+function renderLifecycle() {
+  const r = state.result;
+  const t = r.types;
+  const typeRows = LEAD_TYPES.map((lt) => `<tr><td>${typeBadge(lt.id)}</td><td class="muted small">${lt.rule}</td><td class="num">${fmtInt(t.all[lt.id])}</td><td class="num">${pct(t.total ? t.all[lt.id] / t.total : 0)}</td><td class="num">${fmtInt(t.paid[lt.id])}</td></tr>`).join("");
+  $("#types-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Lead type</th><th>Gap</th><th class="num">Enquiries</th><th class="num">Share</th><th class="num">Paid</th></tr></thead><tbody>${typeRows}</tbody></table></div>`;
+  const totalLeads = Object.values(r.priorities).reduce((a, b) => a + b, 0);
+  const prRows = PRIORITIES.map((p) => `<tr><td>${priorityBadge(p.id)}</td><td class="muted small">${p.rule} since last enquiry</td><td class="num">${fmtInt(r.priorities[p.id])}</td><td class="num">${pct(totalLeads ? r.priorities[p.id] / totalLeads : 0)}</td></tr>`).join("");
+  $("#priority-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Priority</th><th>Rule</th><th class="num">Leads</th><th class="num">Share</th></tr></thead><tbody>${prRows}</tbody></table></div>
+    <p class="small muted" style="margin-top:8px">As of ${fmtDate(r.endMs)}, the latest date in the data.</p>`;
 }
 
 function renderGap() {
@@ -250,12 +269,13 @@ function timeline(allTouches, journey) {
     .map((t) => {
       const out = !inSet.has(t);
       let reason = "";
-      if (out && journey) reason = journey.converted && t.ms > journey.conversionMs ? "after enrolment" : "outside lookback / excluded";
-      const labelBadge = {
-        new_lead: `<span class="badge badge-purple">New lead</span>`,
-        reengagement: `<span class="badge badge-blue">Re-engagement</span>`,
-        reacquired: `<span class="badge badge-red">Re-acquired</span>`,
-      }[t.label] ?? `<span class="badge badge-grey">${esc(t.label)}</span>`;
+      if (out && journey) {
+        if (t.channel === "unknown") reason = "capture failed · not in the path";
+        else if (journey.converted && t.ms > journey.conversionMs) reason = "after enrolment";
+        else if (t.journey < journey.journeyNo) reason = "earlier journey (before the Reset)";
+        else reason = "not in this journey";
+      }
+      const labelBadge = typeBadge(t.label);
       const tags = [t.tags.campaign, t.tags.program, t.tags.keyword ? `“${t.tags.keyword}”` : null].filter(Boolean).map(esc).join(" · ");
       return `<li class="${out ? "out" : ""}"><div class="when">${fmtDate(t.ms)}<br>${timeFmt.format(t.ms)}</div>
         <div class="rail"><span class="node" style="background:${GROUP_COLORS[groupOf(t.channel)]}"></span></div>
@@ -265,10 +285,24 @@ function timeline(allTouches, journey) {
     .join("")}</ol>`;
 }
 
+function statusGrid(st) {
+  if (!st) return "";
+  const cell = (label, value) => `<div class="st"><div class="st-l">${label}</div><div class="st-v">${value}</div></div>`;
+  const ch = (c) => (c ? channelChip(c) : `<span class="muted">—</span>`);
+  return `<div class="status-grid">
+    ${cell("Original source", ch(st.original))}
+    ${cell("First-touch (journey)", ch(st.firstTouch))}
+    ${cell("Last-touch", ch(st.lastTouch))}
+    ${cell("Lead type", typeBadge(st.leadType))}
+    ${cell("Priority", `${priorityBadge(st.priority)} <span class="small muted">${st.daysSinceLastEnquiry} days since last enquiry</span>`)}
+    ${cell("Enquiries", fmtInt(st.enquiryCount))}
+  </div>`;
+}
+
 function leadDetailHtml(journey, allTouches, credits, extra = "", reconciled = false) {
   const head = `<div class="card-head"><div><h2 class="mono" style="font-size:18px">${esc(journey.lead_id)}</h2>
-    <p>${journey.converted ? `Enrolled ${fmtDateTime(journey.conversionMs)}` : "Not enrolled"} · source of record: ${esc(channelLabel(journey.sourceOfRecord ?? "—"))}</p></div>
-    ${journey.converted ? `<span class="badge badge-green">Enrolled</span>` : `<span class="badge badge-grey">Not enrolled</span>`}</div>`;
+    <p>${journey.converted ? `Enrolled ${fmtDateTime(journey.conversionMs)}` : "Not enrolled"} · journey started ${fmtDate(journey.startMs)}${journey.journeyNo > 0 ? " (after a Reset)" : ""}</p></div>
+    ${journey.converted ? `<span class="badge badge-green">Enrolled</span>` : `<span class="badge badge-grey">Not enrolled</span>`}</div>${statusGrid(journey.status)}`;
   const path = `<div class="eyebrow" style="margin-bottom:8px">Path the model sees</div>${pathChips(journey.steps.map((s) => s.channel), journey.converted)}`;
   const credit = journey.converted
     ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per touch</div>${creditTable(journey, credits, reconciled)}`
@@ -325,7 +359,7 @@ function runTry() {
   const { journeys } = buildJourneys(byLead, [{ lead_id: "PASTED", enrolled_at: conv }], { ...state.settings, minLeadAgeDays: 0 });
   const j = journeys[0];
   if (!j) {
-    $("#try-output").innerHTML = `<div class="callout warn">No touches fall inside the ${state.settings.lookbackDays}-day lookback before the conversion time.</div>`;
+    $("#try-output").innerHTML = `<div class="callout warn">No enquiries with a known channel before the enrolment time.</div>`;
     return;
   }
   const missing = [...new Set(j.steps.map((s) => s.channel))].filter((c) => !(c in state.result.markov.removalEffects));
@@ -431,51 +465,67 @@ python scripts/reference_channelattribution.py</pre>
 
 function renderMethod() {
   $("#method-body").innerHTML = `
-    <h2>How this works</h2>
-    <p>Every lead's touch log becomes one journey that ends in a conversion or a drop-off. Four models then split the conversions across channels, all on the same journeys.</p>
-    <h3>1. From URL to channel</h3>
-    <p>Parameter names are lower-cased first (<code>utm_Medium</code> → <code>utm_medium</code>), and unfilled placeholders like <code>{gender}</code> are dropped. Then the first matching rule wins:</p>
+    <h2>Method</h2>
+    <p>Every lead's enquiries become journeys, and a journey either ends in enrolment or doesn't. Markov splits enrolments across channels, with first touch, last touch and U-shaped beside it, all on the same journeys. The rules for enquiries, lead types and first/last touch follow the AR report PRD.</p>
+    <h3>1. What counts</h3>
+    <ul>
+      <li>An <b>enquiry</b> is a lead form submission. Other rows in the touch history (calls, WhatsApp chats, chatbot, brochure downloads…) are logged only and ignored, as the PRD says.</li>
+      <li>The <b>conversion</b> is enrolment.</li>
+      <li>Each university has its own lead ID, so each university is tracked separately.</li>
+    </ul>
+    <h3>2. From enquiry to channel</h3>
+    <p>When the touch-history columns are present (<code>source</code>, <code>medium</code>, <code>campaign</code>, <code>click_id</code>, <code>referrer_domain</code>), they are used first, and <code>reference_url</code> fills the gaps. Parameter names are lower-cased (<code>utm_Medium</code> → <code>utm_medium</code>) and placeholders like <code>{gender}</code> are dropped. Then the first matching rule wins:</p>
     <ol>
-      <li><code>gclid</code>, <code>gbraid</code> or <code>wbraid</code> present → Google Ads (even with no <code>utm_source</code>)</li>
+      <li><code>gclid</code>, <code>gbraid</code> or <code>wbraid</code> (or a Google <code>click_id</code>) → Google Ads, even with no <code>utm_source</code></li>
+      <li><code>source</code> = direct → Direct</li>
+      <li>Aggregator or API partner (internshala, OPJ_WP_Leads, Blackboard…) → Aggregator / API</li>
       <li><code>utm_source</code> = whatsapp / email / sms → that owned channel</li>
       <li><code>utm_source</code> + <code>utm_medium</code> → Google Ads, Meta Ads, influencer or organic</li>
-      <li>Internal <code>media</code> param: <code>IGAW-Search</code> → Google Ads, <code>Instagram</code> → influencer</li>
+      <li>Internal <code>media</code> param: <code>IGAW-Search</code> → Google Ads, <code>Instagram</code> → influencer. OTP statuses written into <code>media</code> (PRD §1.1) are ignored.</li>
       <li><code>fbclid</code> → Meta Ads</li>
-      <li>Referrer is a search engine or social site → organic search or organic social</li>
-      <li>No parameters and no referrer → direct. Anything else → Unmapped, for review</li>
+      <li>Referrer is a search engine or social site → organic search or organic social; any other referrer (for example chatgpt.com) → Referral sites</li>
+      <li><code>no utm parameters available</code> with no referrer → Aggregator / API</li>
+      <li>A landing URL with no parameters and no referrer → Direct</li>
+      <li>Nothing captured at all → <b>Unknown</b> (capture failed). Unknown enquiries count for lead type and priority but are left out of the path, because the PRD keeps the previous channel.</li>
     </ol>
-    <p>The internal <code>source</code> param holds the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down; the model only sees the channel.</p>
-    <h3>2. From touches to journeys</h3>
+    <h3>3. Lead types and journeys (PRD §5)</h3>
+    <div class="table-wrap" style="margin:4px 0 8px"><table><thead><tr><th>Gap since last non-duplicate enquiry</th><th>Lead type</th><th>Effect on the journey</th></tr></thead><tbody>
+      <tr><td>First enquiry</td><td>${typeBadge("new")}</td><td>Starts the first journey</td></tr>
+      <tr><td>Up to 72 hours</td><td>${typeBadge("duplicate")}</td><td>Stays in the journey; the gap clock doesn't restart</td></tr>
+      <tr><td>3–15 days</td><td>${typeBadge("reinquired")}</td><td rowspan="3">Stays in the journey</td></tr>
+      <tr><td>16–45 days</td><td>${typeBadge("reinitiated")}</td></tr>
+      <tr><td>46–90 days</td><td>${typeBadge("reenabled")}</td></tr>
+      <tr><td>91+ days</td><td>${typeBadge("reset")}</td><td>Starts a new journey; first-touch resets</td></tr>
+    </tbody></table></div>
     <ul>
-      <li>The conversion is <b>enrolment</b>. Every touch is an <b>enquiry</b>: the lead submits the enquiry form and the landing URL is recorded. There is no click or visit data, so WhatsApp, email and SMS only appear when a message leads to a new enquiry. A re-enquiry through paid stays inside the same journey.</li>
-      <li>Leads created within the minimum lead age (default 60 days) of the export date are left out. They haven't had time to enrol yet, and counting them as failed journeys would make every channel look weaker.</li>
-      <li>Only touches in the lookback window before the conversion count. For leads that never converted, the window ends at their last touch.</li>
-      <li>Consecutive touches from the same channel are merged into one step.</li>
-      <li>Each lead submit is labelled <i>new lead</i>, <i>re-engagement</i> (within the window of the previous submit) or <i>re-acquired</i>.</li>
+      <li>The gap is elapsed time up to 72 hours, then calendar days in IST.</li>
+      <li>An enrolment is credited to the journey it happened in: from the latest New or Reset enquiry up to enrolment. Enquiries after enrolment don't count.</li>
+      <li>Journeys that started within the minimum journey age (default 60 days) of the export date are left out, because they haven't had time to enrol.</li>
+      <li>Back-to-back enquiries from the same channel are merged into one step.</li>
+      <li>Priority is shown per lead as of the latest date in the data: P0 0–7 days, P1 8–15, P2 16–30, P3 31–45, P4 46–90, Dormant 91+.</li>
     </ul>
-    <h3>3. The models</h3>
+    <h3>4. The models</h3>
     <ul>
-      <li><b>First touch / last touch</b> – all credit to the first or last step.</li>
-      <li><b>U-shaped</b> – 40% first, 40% last, 20% shared by the middle steps (50/50 with two steps).</li>
-      <li><b>Markov</b> – builds a transition graph from all journeys, converting and not, and computes the probability of reaching a conversion from the start. Each channel is then removed in turn (its traffic goes to “no conversion”); the drop in that probability is its <b>removal effect</b>. Credit is proportional to removal effect. Same definition as the ChannelAttribution package; see the Validation tab.</li>
+      <li><b>First touch / last touch</b> – all credit to the first or last step of the journey. First touch here is the PRD's <code>ft_*</code> (it resets on a Reset), not the original source.</li>
+      <li><b>U-shaped</b> – 40% first, 40% last, 20% shared by the middle steps (50/50 with two steps). The fallback when there isn't enough data for Markov.</li>
+      <li><b>Markov</b> – builds a transition graph from all journeys, enrolled and not, and computes the probability of reaching enrolment from the start. Each channel is then removed in turn; the drop in that probability is its <b>removal effect</b>. Credit is proportional to the removal effect. This is the same definition as the ChannelAttribution package (see Validation).</li>
     </ul>
-    <h3>4. Lead-level credit</h3>
-    <p>Within a lead, each channel's share is its removal effect divided by the sum over the lead's channels. That share is split across the channel's steps, then across the touches merged into each step (“per step”), or across all of the channel's touches (“per touch”). Optionally, every channel is rescaled so lead-level credit adds up to the channel-level totals.</p>
+    <h3>5. Lead-level credit</h3>
+    <p>Within a lead, each channel's share is its removal effect divided by the sum over the lead's channels. That share is split across the channel's steps, then across the enquiries merged into each step (“per step”), or across all of the channel's enquiries (“per touch”). Optionally, every channel is rescaled so lead-level credit adds up to the channel-level totals.</p>
     <h3>What Markov can't tell you</h3>
-    <p>Markov measures how much conversions depend on a channel being in the path, not what the channel caused. In the sample data, brand search appears just before enrolment because the lead already intended to enrol, and Markov still credits it. Use holdout tests to prove incrementality before moving budget.</p>
+    <p>Markov measures how much enrolments depend on a channel being in the journey, not what the channel caused. A brand search right before enrolment gets credit even when the lead had already decided. Use holdout tests before moving budget.</p>
     <h3>Upload format</h3>
-    <p><code>enquiries.csv</code> – one row per enquiry form submission:</p>
-    <pre class="code">lead_id,timestamp,url,referrer
-L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&amp;gclid=…,
-L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_medium=reengagement,
-L-10001,2026-10-02T09:12:00+05:30,https://…/online-mba,https://www.google.com/</pre>
-    <p><code>referrer</code> is optional but worth capturing as a hidden form field: without it, an organic-search enquiry with no UTMs looks the same as a direct one. Counsellor calls are not modelled; if the export has a <code>touch_type</code> column, rows marked <code>call</code> are ignored.</p>
-    <p><code>leads.csv</code> – one row per lead, including leads that never enrolled (blank dates):</p>
+    <p><b>Touch history</b> (the PRD's DB table), one row per touch:</p>
+    <pre class="code">lead_id,touch_ts,touch_type,source,medium,campaign,content,term,reference_url,referrer_domain,click_id,ip_state
+L-10001,2026-09-14T11:22:00+05:30,Enquiry,google,cpc,22500000001,,online mba,https://…/online-mba-lp?…&amp;gclid=…,,Cj0KCQ…,Maharashtra
+L-10001,2026-09-16T10:05:00+05:30,Call,,,,,,,,,Maharashtra
+L-10001,2026-10-02T09:12:00+05:30,Enquiry,no utm parameters available,no utm parameters available,…,,https://…/online-mba,google.com,,Maharashtra</pre>
+    <p>A simpler file also works: <code>lead_id,timestamp,url,referrer</code>, one row per enquiry.</p>
+    <p><code>leads.csv</code> – one row per lead, including leads that never enrolled (blank date):</p>
     <pre class="code">lead_id,university,created_at,enrolled_at
 L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30</pre>
-    <p><code>created_at</code> drives the minimum-lead-age filter.</p>
     <h3>About the sample data</h3>
-    <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp and email re-enquiries and influencer enquiries raise the chance of qualifying; WhatsApp and email re-enquiries after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
+    <p>The sample is synthetic and follows the touch-history format: 10,000 leads from April to November 2026. It includes duplicates, returns at every gap, Resets after 91+ days, aggregator leads with no UTMs, about 1% failed captures and logged-only call rows. WhatsApp and email re-enquiries and influencer enquiries raise the chance of qualifying and enrolling, while brand search mostly follows intent. Domains, IDs and campaign names are made up.</p>`;
 }
 
 // ---------------------------------------------------------------- downloads
@@ -509,6 +559,7 @@ function channelLevelJson() {
       credit_share: round(r.markov.shares[c] ?? 0),
       attributed_conversions: round(r.markov.attributed[c] ?? 0, 1),
     })),
+    journey_rules: "AR report PRD: duplicate ≤72h, re-inquired 3–15d, reinitiated 16–45d, re-enabled 46–90d, reset 91+d starts a new journey",
     comparison: { first_touch: totals("first"), last_touch: totals("last"), u_shaped: totals("ushaped") },
   };
 }
@@ -520,8 +571,13 @@ function leadLevelJson() {
     converted: true,
     conversion_event: "enrolment",
     conversion_timestamp: new Date(j.conversionMs + 330 * 60000).toISOString().slice(0, 19) + "+05:30",
+    journey_start: new Date(j.startMs + 330 * 60000).toISOString().slice(0, 19) + "+05:30",
+    journey_after_reset: j.journeyNo > 0,
+    original_source: j.status?.original ?? null,
     first_touch: j.steps[0].channel,
     last_touch: j.steps[j.steps.length - 1].channel,
+    lead_type: j.status?.leadType ?? null,
+    priority: j.status?.priority ?? null,
     path_collapsed: j.steps.map((s) => s.channel),
     touches: j.touches.map((t, i) => ({
       seq: i + 1, timestamp: t.timestamp, channel: t.channel, utm_source: t.source, utm_medium: t.medium,
@@ -535,14 +591,25 @@ function leadLevelJson() {
 function onDownload(kind) {
   if (kind === "channel") download("channel-level.json", JSON.stringify(channelLevelJson(), null, 2), "application/json");
   if (kind === "lead") download("lead-level.json", JSON.stringify(leadLevelJson(), null, 2), "application/json");
-  if (kind === "touches") download("enquiries.csv", toCsv(state.data.touches, ["lead_id", "timestamp", "url", "referrer"]), "text/csv");
-  if (kind === "leads") download("leads.csv", toCsv(state.data.leads, ["lead_id", "university", "created_at", "enrolled_at"]), "text/csv");
+  if (kind === "touches") {
+    const cols = state.data.isSample ? TOUCH_COLUMNS : Object.keys(state.data.touches[0] ?? {});
+    download("touch-history.csv", toCsv(state.data.touches, cols), "text/csv");
+  }
+  if (kind === "leads") download("leads.csv", toCsv(state.data.leads, LEAD_COLUMNS), "text/csv");
 }
 
 // ---------------------------------------------------------------- wiring
 
+function validationGap() {
+  if (!reference || !jsReference) return null;
+  let worst = 0;
+  for (const o of [1, 2, 3]) worst = Math.max(worst, reference[`order_${o}`]?.max_share_diff_pp ?? 0);
+  return worst / 100;
+}
+
 const renderers = {
-  overview: () => { renderKpis(); renderInsights(); renderCredit(); renderRemoval(); renderPaths(); renderGap(); },
+  explain: () => renderExplainer($("#explain-body"), state.result, { isSample: state.data.isSample, validationGap: validationGap() }),
+  overview: () => { renderKpis(); renderInsights(); renderCredit(); renderRemoval(); renderLifecycle(); renderPaths(); renderGap(); },
   leads: renderLeadList,
   try: runTry,
   stability: renderStability,
@@ -550,12 +617,14 @@ const renderers = {
   method: renderMethod,
 };
 const TABS = Object.keys(renderers);
-let activeTab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+let activeTab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "explain";
 
 function showTab(name) {
   activeTab = name;
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
   document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== name));
+  // The executive explainer reads best without the settings sidebar.
+  document.querySelector(".layout").classList.toggle("no-sidebar", name === "explain");
 }
 
 function renderActive() {
@@ -600,6 +669,17 @@ function wire() {
       renderActive();
     }),
   );
+
+  // Buttons inside the explainer that jump to another tab.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-goto]");
+    if (!a) return;
+    e.preventDefault();
+    showTab(a.dataset.goto);
+    history.replaceState(null, "", `#${activeTab}`);
+    window.scrollTo({ top: 0 });
+    renderActive();
+  });
 
   $("#theme-toggle").addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -693,15 +773,16 @@ function wire() {
     const tf = $("#d-touches").files[0];
     const lf = $("#d-leads").files[0];
     if (!tf || !lf) {
-      $("#error").textContent = "Choose both enquiries.csv and leads.csv.";
+      $("#error").textContent = "Choose both the touch-history (or enquiries) CSV and leads.csv.";
       $("#error").classList.remove("hidden");
       return;
     }
     const touches = parseCsv(await tf.text());
     const leads = parseCsv(await lf.text());
-    const missing = ["lead_id", "timestamp", "url"].filter((c) => !(touches[0] && c in touches[0]));
-    if (missing.length || !(leads[0] && "lead_id" in leads[0])) {
-      $("#error").textContent = `Unexpected columns. enquiries.csv needs lead_id, timestamp, url (missing: ${missing.join(", ") || "none"}); leads.csv needs lead_id, created_at and enrolled_at.`;
+    const row = touches[0] ?? {};
+    const ok = "lead_id" in row && ("timestamp" in row || "touch_ts" in row) && ("url" in row || "reference_url" in row || "source" in row);
+    if (!ok || !(leads[0] && "lead_id" in leads[0] && "enrolled_at" in leads[0])) {
+      $("#error").textContent = "Unexpected columns. The touch file needs lead_id, touch_ts (or timestamp) and reference_url / source (or url). leads.csv needs lead_id and enrolled_at.";
       $("#error").classList.remove("hidden");
       return;
     }

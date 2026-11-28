@@ -1,346 +1,423 @@
 path,total_conversions,total_null
-google_cpc > email > whatsapp,5,22
-google_organic,17,667
-meta_paid_social,29,899
-google_cpc > whatsapp,67,347
-instagram_influencer,24,327
-google_cpc,86,1782
-meta_paid_social > email > whatsapp,4,26
-direct > whatsapp,10,66
-direct,14,283
-direct > whatsapp > google_cpc > email,1,2
-google_cpc > whatsapp > email,7,35
-google_organic > email,4,53
-meta_paid_social > whatsapp,40,174
-google_cpc > meta_paid_social,5,110
-instagram_influencer > email,4,30
-meta_paid_social > whatsapp > google_cpc,27,13
-google_cpc > email > google_cpc,12,15
-google_cpc > email,13,154
-meta_paid_social > google_cpc > whatsapp,5,29
-direct > google_cpc,10,68
-google_cpc > meta_paid_social > email > whatsapp,0,2
-google_cpc > whatsapp > sms,2,12
-meta_paid_social > instagram_influencer > sms,0,1
-google_cpc > instagram_influencer > whatsapp,0,11
-meta_paid_social > google_cpc,27,135
-google_organic > google_cpc,20,136
-direct > sms,0,10
-direct > email > google_cpc,4,6
-google_organic > sms,1,31
-google_cpc > sms,4,74
-direct > whatsapp > google_cpc > whatsapp > google_cpc,2,0
-google_organic > whatsapp > email > whatsapp,2,4
-google_cpc > whatsapp > google_cpc,34,36
-instagram_influencer > google_cpc,28,72
-google_cpc > meta_paid_social > whatsapp,0,14
-google_organic > instagram_influencer > google_cpc > email,0,1
-google_organic > whatsapp,15,125
-direct > meta_paid_social,1,27
-google_cpc > email > meta_paid_social > google_cpc,1,0
-google_cpc > whatsapp > google_cpc > whatsapp,3,14
-meta_paid_social > sms,0,35
-instagram_influencer > whatsapp,13,63
-instagram_influencer > whatsapp > email,1,6
-instagram_influencer > google_cpc > instagram_influencer,0,3
-google_cpc > email > instagram_influencer,0,3
-instagram_influencer > google_cpc > email,1,6
-meta_paid_social > sms > instagram_influencer,0,2
-google_cpc > whatsapp > google_cpc > whatsapp > email,0,1
-meta_paid_social > google_cpc > whatsapp > sms,0,2
-google_organic > meta_paid_social > google_cpc > whatsapp,0,2
-meta_paid_social > email,9,69
-google_cpc > instagram_influencer,0,79
-google_cpc > instagram_influencer > google_cpc,3,9
-google_cpc > instagram_influencer > whatsapp > google_cpc,2,2
-direct > whatsapp > google_cpc > whatsapp,1,2
-meta_paid_social > whatsapp > email,4,9
-google_organic > instagram_influencer,0,34
-google_organic > google_cpc > whatsapp > google_cpc,2,1
-google_cpc > meta_paid_social > google_cpc,5,11
-google_cpc > whatsapp > email > google_cpc,2,0
-instagram_influencer > meta_paid_social,0,26
-google_organic > whatsapp > google_cpc > whatsapp,4,7
-google_cpc > instagram_influencer > meta_paid_social > whatsapp,0,1
-direct > whatsapp > email > whatsapp,0,4
-direct > whatsapp > google_cpc,5,7
-google_cpc > whatsapp > meta_paid_social,0,21
-meta_paid_social > google_cpc > sms,1,4
-google_cpc > instagram_influencer > google_cpc > whatsapp,0,4
-instagram_influencer > google_cpc > meta_paid_social > whatsapp,1,2
-google_cpc > instagram_influencer > whatsapp > google_cpc > whatsapp > email > sms,1,0
-instagram_influencer > google_cpc > meta_paid_social,1,3
-meta_paid_social > instagram_influencer,0,33
-meta_paid_social > instagram_influencer > google_cpc,0,5
-google_cpc > sms > instagram_influencer > whatsapp,0,1
-instagram_influencer > email > google_cpc > whatsapp,0,2
-google_cpc > meta_paid_social > email,0,9
-meta_paid_social > google_cpc > whatsapp > google_cpc,2,2
-direct > email,0,32
-direct > meta_paid_social > whatsapp,0,2
-meta_paid_social > instagram_influencer > meta_paid_social > email,0,1
-instagram_influencer > sms,0,13
-google_cpc > meta_paid_social > whatsapp > sms,0,1
-google_organic > google_cpc > whatsapp,5,20
-direct > google_cpc > whatsapp,0,10
-meta_paid_social > instagram_influencer > whatsapp,0,5
-google_cpc > sms > whatsapp,0,7
-google_organic > meta_paid_social,0,40
-meta_paid_social > google_cpc > email,1,13
-google_organic > sms > email,0,5
-google_cpc > email > sms > whatsapp > google_cpc,1,0
-meta_paid_social > whatsapp > email > google_cpc,2,3
-direct > email > whatsapp,2,8
-google_cpc > meta_paid_social > whatsapp > google_cpc,1,3
-meta_paid_social > email > whatsapp > email,0,1
-google_cpc > meta_paid_social > whatsapp > email,0,3
-google_cpc > email > google_cpc > email,1,1
-direct > sms > google_cpc,0,1
-google_organic > google_cpc > sms,0,3
-meta_paid_social > whatsapp > email > whatsapp,0,1
-google_organic > google_cpc > email,0,8
-google_cpc > instagram_influencer > whatsapp > email,0,1
-meta_paid_social > email > google_cpc > email,1,1
-google_organic > email > whatsapp > google_cpc > email,1,0
-instagram_influencer > google_cpc > meta_paid_social > google_cpc,1,0
-google_cpc > email > whatsapp > email,1,3
-instagram_influencer > google_cpc > whatsapp,4,12
-google_organic > whatsapp > google_cpc,12,14
-meta_paid_social > email > meta_paid_social > whatsapp,0,1
-meta_paid_social > whatsapp > google_cpc > whatsapp,2,4
-direct > whatsapp > meta_paid_social > whatsapp,1,0
-google_organic > google_cpc > instagram_influencer > google_cpc,1,1
-direct > meta_paid_social > google_cpc,0,4
-meta_paid_social > whatsapp > meta_paid_social > whatsapp > google_cpc,2,0
-google_cpc > whatsapp > google_cpc > email,2,4
-direct > whatsapp > meta_paid_social,0,2
-meta_paid_social > instagram_influencer > whatsapp > google_cpc,0,2
-direct > google_cpc > email,0,6
-google_cpc > sms > meta_paid_social,0,2
-google_organic > whatsapp > meta_paid_social,0,2
-direct > instagram_influencer > email > google_cpc,1,1
-google_cpc > email > meta_paid_social,0,10
-instagram_influencer > google_cpc > whatsapp > meta_paid_social,1,0
-google_cpc > meta_paid_social > whatsapp > google_cpc > email,0,1
-google_organic > instagram_influencer > google_cpc,3,3
-google_organic > whatsapp > email,1,8
-google_cpc > sms > whatsapp > google_cpc,0,1
-google_cpc > email > google_cpc > sms > google_cpc,1,0
-google_organic > google_cpc > meta_paid_social,0,4
-google_organic > whatsapp > sms,0,2
-google_cpc > email > whatsapp > google_cpc,4,0
-google_cpc > email > whatsapp > meta_paid_social,0,2
-google_cpc > instagram_influencer > email,2,6
-instagram_influencer > google_cpc > instagram_influencer > whatsapp,1,0
-direct > instagram_influencer,0,14
-google_organic > meta_paid_social > whatsapp,1,6
-google_cpc > sms > email,0,6
-google_cpc > email > whatsapp > google_cpc > email,0,1
-meta_paid_social > whatsapp > google_cpc > whatsapp > google_cpc,2,0
-google_cpc > email > whatsapp > email > whatsapp,0,1
-meta_paid_social > google_cpc > email > whatsapp,0,2
-google_organic > sms > google_cpc,1,6
-direct > meta_paid_social > email,0,1
-meta_paid_social > whatsapp > google_cpc > meta_paid_social,0,1
-google_organic > google_cpc > whatsapp > meta_paid_social,0,1
-instagram_influencer > google_cpc > sms,0,2
-google_cpc > whatsapp > instagram_influencer > whatsapp,0,1
-google_organic > whatsapp > google_cpc > whatsapp > google_cpc,2,0
-google_cpc > email > whatsapp > google_cpc > whatsapp,0,1
-google_cpc > whatsapp > instagram_influencer > email > whatsapp,1,0
-direct > instagram_influencer > email,0,3
-google_organic > whatsapp > google_cpc > sms > google_cpc,0,1
-direct > sms > whatsapp,2,1
-meta_paid_social > email > sms,0,2
-google_cpc > meta_paid_social > email > google_cpc,0,1
-meta_paid_social > google_cpc > email > google_cpc,1,0
-instagram_influencer > meta_paid_social > whatsapp,0,4
-google_cpc > email > sms,1,3
-google_organic > email > whatsapp,2,10
-meta_paid_social > google_cpc > whatsapp > email,1,1
-google_cpc > email > instagram_influencer > whatsapp,2,0
-whatsapp,1,2
-meta_paid_social > instagram_influencer > email > instagram_influencer,0,1
-google_cpc > whatsapp > instagram_influencer,0,4
-direct > google_cpc > email > google_cpc,0,1
-instagram_influencer > meta_paid_social > google_cpc,0,6
-meta_paid_social > whatsapp > email > google_cpc > meta_paid_social,0,1
-instagram_influencer > email > google_cpc,2,4
-instagram_influencer > email > whatsapp,1,7
-instagram_influencer > whatsapp > google_cpc,6,5
-google_cpc > sms > google_cpc > email > whatsapp,0,1
-direct > google_cpc > meta_paid_social,0,2
-google_organic > email > google_cpc,2,5
-google_cpc > meta_paid_social > instagram_influencer,0,1
-instagram_influencer > whatsapp > email > google_cpc > whatsapp,1,1
-google_cpc > whatsapp > google_cpc > sms,0,2
-google_cpc > whatsapp > sms > whatsapp,0,1
-instagram_influencer > whatsapp > google_cpc > email > whatsapp,0,1
-google_organic > meta_paid_social > google_cpc,1,4
-google_cpc > whatsapp > meta_paid_social > email,0,1
-meta_paid_social > email > google_cpc,4,5
-google_organic > whatsapp > google_cpc > whatsapp > email,0,1
-google_cpc > sms > instagram_influencer,1,2
-google_organic > meta_paid_social > email,0,4
-direct > meta_paid_social > instagram_influencer,0,1
-instagram_influencer > whatsapp > email > whatsapp,1,2
-direct > instagram_influencer > email > whatsapp > google_cpc,1,0
-google_organic > google_cpc > meta_paid_social > email > whatsapp,1,0
-google_cpc > whatsapp > email > whatsapp > email,1,0
-google_organic > whatsapp > sms > whatsapp,0,1
-google_cpc > whatsapp > email > whatsapp,1,5
-google_cpc > email > google_cpc > instagram_influencer,1,0
-instagram_influencer > whatsapp > email > whatsapp > email,0,1
-google_organic > google_cpc > instagram_influencer,0,2
-direct > whatsapp > sms,0,2
-meta_paid_social > whatsapp > email > google_cpc > whatsapp > email > whatsapp,0,1
-meta_paid_social > google_cpc > whatsapp > meta_paid_social,1,0
-google_cpc > whatsapp > instagram_influencer > email,1,1
-meta_paid_social > whatsapp > meta_paid_social,0,7
-google_organic > whatsapp > google_cpc > sms,0,1
-instagram_influencer > whatsapp > instagram_influencer,0,2
-google_organic > whatsapp > instagram_influencer,1,2
-meta_paid_social > email > whatsapp > google_cpc,4,2
-google_cpc > sms > google_cpc,1,4
-google_organic > instagram_influencer > whatsapp,0,2
-meta_paid_social > whatsapp > google_cpc > email,0,2
-google_cpc > whatsapp > meta_paid_social > email > whatsapp,0,1
-meta_paid_social > google_cpc > meta_paid_social,0,2
-meta_paid_social > email > instagram_influencer > google_cpc,1,0
-google_organic > google_cpc > sms > email,0,1
-meta_paid_social > whatsapp > sms,0,2
-meta_paid_social > email > instagram_influencer,0,2
-meta_paid_social > email > google_cpc > whatsapp > google_cpc > whatsapp,0,1
-meta_paid_social > sms > meta_paid_social,0,1
-google_cpc > instagram_influencer > meta_paid_social,0,1
-direct > email > instagram_influencer > meta_paid_social,0,1
-google_cpc > whatsapp > google_cpc > meta_paid_social > google_cpc > whatsapp,0,1
-direct > whatsapp > instagram_influencer > google_cpc,1,0
-google_cpc > meta_paid_social > sms,0,2
-meta_paid_social > instagram_influencer > google_cpc > email,1,1
-google_cpc > email > google_cpc > whatsapp,1,5
-direct > whatsapp > email,0,7
-google_cpc > sms > google_cpc > meta_paid_social > email,0,1
-meta_paid_social > email > sms > google_cpc,1,1
-meta_paid_social > whatsapp > meta_paid_social > whatsapp,2,0
-google_organic > whatsapp > google_cpc > whatsapp > google_cpc > whatsapp > sms,1,0
-google_organic > google_cpc > email > whatsapp > google_cpc,1,0
-instagram_influencer > meta_paid_social > google_cpc > email,0,1
-google_organic > email > instagram_influencer,0,1
-meta_paid_social > email > whatsapp > google_cpc > whatsapp,0,1
-google_cpc > instagram_influencer > whatsapp > sms > instagram_influencer,0,1
-google_organic > email > google_cpc > whatsapp,0,1
+google_organic > whatsapp,11,118
+google_organic,20,540
+instagram_influencer,22,230
+google_cpc,103,1529
+instagram_influencer > whatsapp,10,49
+google_cpc > whatsapp,51,277
+meta_paid_social > email,6,61
+aggregator,6,222
+google_organic > whatsapp > meta_paid_social > email,1,0
+google_organic > meta_paid_social > google_cpc > whatsapp,1,3
+meta_paid_social,25,698
+meta_paid_social > whatsapp,28,145
+google_cpc > sms,1,67
+google_organic > google_cpc,19,116
+google_cpc > instagram_influencer > google_cpc,0,8
+direct > google_cpc,11,64
+google_organic > google_cpc > email,0,16
+meta_paid_social > google_cpc,28,163
+meta_paid_social > email > instagram_influencer,0,1
+google_organic > meta_paid_social > email,1,4
+direct > whatsapp,6,50
+google_cpc > meta_paid_social > email > whatsapp,1,0
+meta_paid_social > whatsapp > email,2,8
+direct,5,251
+aggregator > email,2,24
 google_cpc > email > sms > whatsapp,0,1
-instagram_influencer > google_cpc > whatsapp > google_cpc,1,0
-google_organic > meta_paid_social > instagram_influencer > google_cpc,0,1
-meta_paid_social > sms > whatsapp,1,4
-google_organic > meta_paid_social > google_cpc > whatsapp > sms,0,1
-google_cpc > whatsapp > email > instagram_influencer > whatsapp,0,1
-google_cpc > whatsapp > google_cpc > sms > google_cpc,2,0
-meta_paid_social > whatsapp > meta_paid_social > google_cpc,0,1
-direct > google_cpc > whatsapp > sms,0,1
-meta_paid_social > sms > email > google_cpc,2,0
-direct > instagram_influencer > google_cpc,1,1
-meta_paid_social > sms > email,0,3
-google_cpc > whatsapp > google_cpc > whatsapp > email > meta_paid_social > google_cpc,1,0
-google_organic > sms > google_cpc > whatsapp,0,2
-google_cpc > instagram_influencer > sms,0,2
-google_cpc > whatsapp > meta_paid_social > google_cpc > email > google_cpc,1,0
-google_organic > email > whatsapp > google_cpc,2,0
-google_cpc > sms > google_cpc > whatsapp > google_cpc > whatsapp,0,1
-instagram_influencer > whatsapp > sms,0,1
-meta_paid_social > whatsapp > sms > email,0,1
-instagram_influencer > whatsapp > meta_paid_social,0,1
-google_organic > email > whatsapp > meta_paid_social,0,1
-google_organic > whatsapp > meta_paid_social > google_cpc,0,1
-meta_paid_social > whatsapp > instagram_influencer > google_cpc,0,1
-direct > whatsapp > sms > whatsapp,0,1
-meta_paid_social > email > sms > whatsapp > google_cpc,1,0
-meta_paid_social > google_cpc > meta_paid_social > google_cpc,0,1
-meta_paid_social > sms > google_cpc,1,1
-instagram_influencer > whatsapp > instagram_influencer > whatsapp,0,1
-google_organic > email > whatsapp > email > whatsapp,0,1
-meta_paid_social > email > instagram_influencer > whatsapp > email,0,1
-meta_paid_social > whatsapp > google_cpc > whatsapp > email,0,1
-google_cpc > sms > whatsapp > google_cpc > whatsapp,0,1
-google_cpc > email > meta_paid_social > whatsapp,0,2
-meta_paid_social > instagram_influencer > meta_paid_social,0,1
-google_organic > email > google_cpc > email > whatsapp,2,0
-direct > email > google_cpc > email,0,1
-meta_paid_social > whatsapp > google_cpc > sms,0,2
-meta_paid_social > google_cpc > instagram_influencer,1,1
-google_cpc > whatsapp > google_cpc > meta_paid_social,0,1
-google_cpc > email > instagram_influencer > google_cpc > sms,0,1
-meta_paid_social > whatsapp > instagram_influencer,0,1
-google_cpc > email > whatsapp > sms > google_cpc,1,0
-meta_paid_social > instagram_influencer > email,0,1
-google_cpc > whatsapp > meta_paid_social > sms,0,1
-google_cpc > meta_paid_social > email > sms > google_cpc,0,1
-email,0,1
-google_organic > email > whatsapp > email,1,0
-instagram_influencer > google_cpc > email > google_cpc,1,0
-instagram_influencer > email > instagram_influencer,0,1
-meta_paid_social > email > whatsapp > meta_paid_social,0,1
-direct > whatsapp > email > google_cpc,0,1
-instagram_influencer > google_cpc > email > sms,0,1
-direct > google_cpc > email > whatsapp,0,1
-google_organic > email > google_cpc > email,1,0
-meta_paid_social > whatsapp > google_cpc > email > whatsapp,0,1
-meta_paid_social > email > meta_paid_social,0,3
-google_organic > email > sms,0,1
-google_organic > google_cpc > whatsapp > sms > google_cpc > whatsapp > google_cpc,0,1
-direct > email > whatsapp > sms,0,1
-google_organic > meta_paid_social > sms,0,1
-google_organic > meta_paid_social > email > whatsapp,1,0
+google_cpc > email,16,153
+instagram_influencer > meta_paid_social,2,27
+google_cpc > meta_paid_social,3,125
+google_cpc > meta_paid_social > email,0,6
+aggregator > email > whatsapp > email,0,2
+aggregator > whatsapp,8,58
+direct > meta_paid_social,0,24
+google_cpc > whatsapp > google_cpc,39,25
+google_organic > meta_paid_social > google_cpc,0,9
+google_organic > whatsapp > google_cpc,16,9
+google_cpc > meta_paid_social > google_cpc > whatsapp,2,2
+google_cpc > email > whatsapp,7,32
+meta_paid_social > email > meta_paid_social,0,1
+instagram_influencer > google_cpc,10,60
+direct > email,1,28
+instagram_influencer > google_cpc > whatsapp > email,0,1
+google_organic > meta_paid_social,3,59
 google_cpc > meta_paid_social > instagram_influencer > google_cpc,0,1
-meta_paid_social > google_cpc > whatsapp > instagram_influencer > google_cpc,0,1
-google_cpc > sms > email > google_cpc,0,1
-google_cpc > whatsapp > email > whatsapp > email > whatsapp,0,1
-google_cpc > email > google_cpc > whatsapp > google_cpc,1,0
-instagram_influencer > email > whatsapp > google_cpc > email,0,1
-meta_paid_social > whatsapp > google_cpc > sms > whatsapp,1,0
-direct > google_cpc > whatsapp > google_cpc,1,0
-instagram_influencer > whatsapp > google_cpc > email,0,2
-google_organic > meta_paid_social > instagram_influencer,0,1
-meta_paid_social > email > google_cpc > whatsapp,1,2
-meta_paid_social > email > google_cpc > whatsapp > email,0,1
-google_cpc > meta_paid_social > google_cpc > whatsapp > email,1,0
-google_organic > instagram_influencer > whatsapp > google_cpc,0,1
-direct > google_cpc > sms,0,1
-google_organic > google_cpc > whatsapp > google_cpc > email,0,1
-direct > email > instagram_influencer,0,1
-instagram_influencer > meta_paid_social > whatsapp > google_cpc,0,1
-email > instagram_influencer > google_cpc,1,0
-direct > google_cpc > email > google_cpc > email,0,1
-direct > instagram_influencer > whatsapp,1,1
-direct > instagram_influencer > google_cpc > email,1,0
-instagram_influencer > google_cpc > whatsapp > email > whatsapp > google_cpc,1,0
-direct > email > meta_paid_social,0,1
-google_cpc > sms > google_cpc > whatsapp,1,2
-google_organic > google_cpc > email > whatsapp,0,1
-direct > google_cpc > whatsapp > email > google_cpc,1,0
-google_organic > email > whatsapp > email > google_cpc,1,0
-google_organic > google_cpc > sms > google_cpc,0,1
-google_organic > whatsapp > email > sms > whatsapp,1,0
-google_cpc > whatsapp > meta_paid_social > whatsapp,0,1
-google_cpc > email > google_cpc > email > whatsapp > email,0,1
-google_organic > whatsapp > instagram_influencer > whatsapp > email,0,1
-google_cpc > email > whatsapp > google_cpc > whatsapp > email > sms,1,0
-meta_paid_social > whatsapp > instagram_influencer > email,0,1
-instagram_influencer > sms > google_cpc,0,1
-google_organic > whatsapp > instagram_influencer > whatsapp,0,1
-google_organic > instagram_influencer > email,1,0
-google_cpc > sms > email > whatsapp,1,0
-direct > whatsapp > email > google_cpc > whatsapp,0,1
-google_cpc > sms > whatsapp > email > whatsapp,0,1
-direct > sms > meta_paid_social > whatsapp,0,1
-meta_paid_social > google_cpc > email > sms > meta_paid_social,0,1
-google_cpc > whatsapp > google_cpc > email > whatsapp,1,0
-google_cpc > instagram_influencer > meta_paid_social > email,0,1
-meta_paid_social > instagram_influencer > whatsapp > instagram_influencer,0,1
-meta_paid_social > google_cpc > meta_paid_social > whatsapp,0,1
-direct > google_cpc > meta_paid_social > whatsapp,0,1
-meta_paid_social > instagram_influencer > sms > email,0,1
-google_organic > instagram_influencer > meta_paid_social,0,1
+google_organic > instagram_influencer > meta_paid_social,0,3
+direct > google_cpc > whatsapp,3,11
+direct > whatsapp > google_cpc > sms,0,1
+google_cpc > whatsapp > email > whatsapp > google_cpc,2,0
+instagram_influencer > sms,1,10
+google_cpc > instagram_influencer,4,68
+google_cpc > whatsapp > email > whatsapp,2,4
+instagram_influencer > email,3,19
+google_cpc > whatsapp > email,6,20
+aggregator > google_cpc > whatsapp,5,14
+meta_paid_social > whatsapp > google_cpc,17,19
+meta_paid_social > google_cpc > meta_paid_social,0,9
+meta_paid_social > sms,0,29
+google_cpc > meta_paid_social > whatsapp,3,17
+direct > whatsapp > sms,1,1
+google_organic > whatsapp > email,1,11
+google_organic > whatsapp > email > whatsapp,2,4
+google_cpc > sms > whatsapp,1,7
+aggregator > meta_paid_social,1,18
+meta_paid_social > google_cpc > whatsapp,8,26
+aggregator > google_cpc > meta_paid_social,0,4
+google_organic > google_cpc > whatsapp > meta_paid_social > email,0,1
+google_cpc > whatsapp > google_cpc > whatsapp,2,13
+direct > email > whatsapp,2,4
+aggregator > google_cpc,3,58
+google_cpc > whatsapp > google_cpc > meta_paid_social,0,4
+google_organic > google_cpc > email > whatsapp,1,3
+direct > instagram_influencer,1,11
+google_organic > sms,0,28
+google_cpc > meta_paid_social > google_cpc,2,15
+google_organic > email,4,41
+instagram_influencer > meta_paid_social > whatsapp,0,1
+google_cpc > email > whatsapp > email,0,3
+google_cpc > whatsapp > google_cpc > email > google_cpc,0,1
+google_cpc > instagram_influencer > sms,0,3
+google_organic > meta_paid_social > instagram_influencer,0,3
+google_organic > instagram_influencer,0,26
+meta_paid_social > instagram_influencer,3,38
+google_cpc > instagram_influencer > whatsapp,2,4
+google_organic > email > whatsapp,3,7
+direct > meta_paid_social > email,0,2
+google_cpc > sms > instagram_influencer > whatsapp,0,1
+google_cpc > email > sms > google_cpc,0,1
+google_cpc > meta_paid_social > instagram_influencer,0,7
+aggregator > whatsapp > meta_paid_social,0,2
+google_cpc > sms > email > instagram_influencer,0,1
+google_cpc > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+meta_paid_social > google_cpc > email,2,13
 direct > email > sms,0,1
-meta_paid_social > google_cpc > whatsapp > email > sms,0,1
+google_cpc > whatsapp > sms,0,8
+instagram_influencer > whatsapp > google_cpc,11,5
+instagram_influencer > google_cpc > whatsapp,2,11
+instagram_influencer > whatsapp > google_cpc > whatsapp,1,3
+google_organic > whatsapp > sms > google_cpc > whatsapp > google_cpc > whatsapp > email,0,1
+whatsapp,4,10
+aggregator > meta_paid_social > whatsapp,0,6
+google_organic > google_cpc > email > instagram_influencer > email,0,1
+google_cpc > sms > google_cpc > whatsapp,1,1
+google_cpc > whatsapp > email > meta_paid_social,0,1
+aggregator > email > whatsapp > google_cpc,0,1
+aggregator > sms,0,10
+google_organic > google_cpc > whatsapp,3,24
+aggregator > email > google_cpc,1,2
+aggregator > email > instagram_influencer > google_cpc > sms > whatsapp,1,0
+google_cpc > instagram_influencer > meta_paid_social > instagram_influencer,0,1
+google_organic > instagram_influencer > google_cpc,1,4
+instagram_influencer > whatsapp > email > google_cpc,0,2
+google_organic > meta_paid_social > whatsapp,1,8
+google_cpc > whatsapp > meta_paid_social > email,0,1
+instagram_influencer > whatsapp > email > whatsapp,1,0
+meta_paid_social > email > google_cpc,4,4
+meta_paid_social > sms > google_cpc,2,2
+google_organic > whatsapp > meta_paid_social,1,3
+meta_paid_social > google_cpc > whatsapp > google_cpc,5,2
+instagram_influencer > google_cpc > instagram_influencer > google_cpc > whatsapp,0,1
+aggregator > google_cpc > email,0,3
+instagram_influencer > meta_paid_social > google_cpc,2,1
+google_cpc > instagram_influencer > meta_paid_social,0,4
+google_cpc > sms > email,0,6
+direct > whatsapp > email,1,2
+google_cpc > email > google_cpc > whatsapp,0,7
+google_organic > google_cpc > meta_paid_social,0,4
+google_organic > google_cpc > whatsapp > google_cpc,3,1
+aggregator > google_cpc > whatsapp > meta_paid_social,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp,1,2
+google_organic > email > whatsapp > email,1,2
+google_cpc > whatsapp > google_cpc > whatsapp > email,0,2
+direct > sms > google_cpc,0,1
+meta_paid_social > google_cpc > instagram_influencer > google_cpc,1,0
+google_cpc > sms > google_cpc,1,9
+meta_paid_social > whatsapp > meta_paid_social,0,5
+instagram_influencer > whatsapp > email > google_cpc > whatsapp,0,1
+meta_paid_social > email > whatsapp,2,9
+google_organic > email > whatsapp > google_cpc,2,0
+instagram_influencer > google_cpc > email > whatsapp > google_cpc,1,0
+google_organic > whatsapp > google_cpc > whatsapp > email > whatsapp,0,1
+google_organic > whatsapp > google_cpc > whatsapp > google_cpc > email,0,1
+aggregator > meta_paid_social > sms,0,1
+instagram_influencer > whatsapp > google_cpc > sms,0,1
+google_cpc > whatsapp > instagram_influencer > whatsapp,0,3
+google_cpc > meta_paid_social > whatsapp > google_cpc,4,1
+whatsapp > email,0,2
+aggregator > whatsapp > google_cpc > email,0,1
+google_organic > google_cpc > sms,0,4
+instagram_influencer > whatsapp > email,1,4
+meta_paid_social > whatsapp > instagram_influencer,1,1
+meta_paid_social > google_cpc > email > whatsapp,2,4
+google_organic > whatsapp > instagram_influencer > google_cpc,0,1
+aggregator > sms > google_cpc,0,1
+aggregator > email > whatsapp,0,5
+meta_paid_social > google_cpc > meta_paid_social > whatsapp > email,0,1
+google_organic > sms > google_cpc,1,2
+meta_paid_social > google_cpc > sms,0,6
+aggregator > instagram_influencer > google_cpc,0,1
+google_cpc > email > google_cpc > instagram_influencer,0,1
+google_cpc > email > google_cpc,8,15
+google_cpc > email > google_cpc > email > google_cpc,0,1
+google_organic > instagram_influencer > email,0,3
+meta_paid_social > whatsapp > google_cpc > email,1,0
+google_cpc > whatsapp > email > whatsapp > email > whatsapp,0,1
+direct > google_cpc > email > whatsapp,0,1
+google_organic > whatsapp > google_cpc > whatsapp,2,4
+aggregator > whatsapp > google_cpc,2,7
+aggregator > google_cpc > whatsapp > google_cpc,0,1
+aggregator > instagram_influencer > meta_paid_social,1,2
+direct > email > meta_paid_social > google_cpc,0,1
+meta_paid_social > google_cpc > whatsapp > meta_paid_social,1,0
+google_cpc > instagram_influencer > whatsapp > sms,0,1
+google_cpc > email > instagram_influencer > sms > google_cpc,0,1
+aggregator > sms > whatsapp,0,2
+aggregator > whatsapp > instagram_influencer > whatsapp,0,1
+meta_paid_social > sms > meta_paid_social,0,1
+direct > google_cpc > email,1,5
+aggregator > google_cpc > meta_paid_social > whatsapp > meta_paid_social > whatsapp,0,1
+google_cpc > email > meta_paid_social,0,3
+aggregator > instagram_influencer,2,11
+meta_paid_social > email > google_cpc > whatsapp > email,1,0
+direct > whatsapp > google_cpc,2,3
+meta_paid_social > google_cpc > meta_paid_social > email,0,3
+google_cpc > whatsapp > sms > email,0,1
+meta_paid_social > instagram_influencer > google_cpc,1,3
+meta_paid_social > instagram_influencer > whatsapp,0,9
+meta_paid_social > instagram_influencer > meta_paid_social,0,2
+meta_paid_social > whatsapp > email > whatsapp > email,0,1
+google_organic > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+direct > sms,0,7
+google_organic > instagram_influencer > whatsapp,1,2
+google_organic > meta_paid_social > email > whatsapp,0,2
+google_organic > whatsapp > email > google_cpc,0,1
+google_cpc > meta_paid_social > google_cpc > meta_paid_social,0,1
+direct > meta_paid_social > google_cpc,0,3
+meta_paid_social > google_cpc > meta_paid_social > whatsapp,0,1
+google_organic > meta_paid_social > google_cpc > sms,1,1
+instagram_influencer > google_cpc > email,0,5
+aggregator > meta_paid_social > google_cpc,1,4
+aggregator > google_cpc > instagram_influencer,0,3
+google_cpc > whatsapp > google_cpc > email > whatsapp,1,0
+aggregator > whatsapp > google_cpc > whatsapp,1,1
+google_cpc > whatsapp > meta_paid_social,1,9
+google_cpc > whatsapp > meta_paid_social > google_cpc,0,1
+instagram_influencer > email > google_cpc > whatsapp,3,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > sms > google_cpc,1,0
+instagram_influencer > google_cpc > meta_paid_social,0,3
+aggregator > instagram_influencer > google_cpc > instagram_influencer,0,1
+email,0,3
+meta_paid_social > instagram_influencer > email > google_cpc > whatsapp,0,1
+instagram_influencer > email > google_cpc,2,2
+google_organic > google_cpc > email > whatsapp > google_cpc > email,0,1
+aggregator > google_cpc > email > whatsapp,2,1
+google_organic > whatsapp > google_cpc > sms,0,1
+google_organic > google_cpc > email > sms,0,1
+google_cpc > email > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+aggregator > sms > email,0,1
+instagram_influencer > email > meta_paid_social,0,1
+google_cpc > whatsapp > meta_paid_social > google_cpc > whatsapp > email,0,1
+google_organic > google_cpc > meta_paid_social > whatsapp,0,1
+google_cpc > sms > whatsapp > meta_paid_social > sms > email,0,1
+direct > email > google_cpc > whatsapp,1,1
+aggregator > whatsapp > google_cpc > sms > meta_paid_social,0,1
+google_organic > whatsapp > google_cpc > email > whatsapp > google_cpc,1,0
+meta_paid_social > whatsapp > sms,0,4
+instagram_influencer > meta_paid_social > instagram_influencer > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > email,1,2
+google_cpc > email > instagram_influencer,0,3
+google_organic > instagram_influencer > whatsapp > meta_paid_social,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > sms,0,1
+instagram_influencer > sms > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > instagram_influencer,0,3
+aggregator > instagram_influencer > email > whatsapp,0,1
+instagram_influencer > email > whatsapp,1,3
+google_organic > email > whatsapp > google_cpc > email,1,0
+meta_paid_social > google_cpc > email > meta_paid_social,0,1
+meta_paid_social > google_cpc > meta_paid_social > google_cpc,0,1
+direct > google_cpc > whatsapp > google_cpc,3,1
+google_organic > whatsapp > instagram_influencer > whatsapp,1,0
+aggregator > email > meta_paid_social,0,2
+google_cpc > whatsapp > email > whatsapp > email,1,0
+whatsapp > google_cpc,0,1
+meta_paid_social > whatsapp > meta_paid_social > google_cpc > email,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > meta_paid_social,1,1
+aggregator > whatsapp > sms,1,0
+direct > whatsapp > google_cpc > whatsapp,0,5
+google_cpc > sms > whatsapp > google_cpc,1,0
+google_cpc > whatsapp > instagram_influencer,0,3
+instagram_influencer > google_cpc > email > sms,0,1
+meta_paid_social > email > whatsapp > instagram_influencer > whatsapp > meta_paid_social,0,1
+google_cpc > meta_paid_social > email > whatsapp > google_cpc,1,0
+google_cpc > google_organic > whatsapp,0,1
+google_cpc > email > sms,1,4
+direct > whatsapp > instagram_influencer,0,1
+instagram_influencer > meta_paid_social > email,0,1
+meta_paid_social > sms > whatsapp,0,3
+direct > google_cpc > sms > google_cpc,0,2
+meta_paid_social > google_cpc > email > whatsapp > google_cpc,0,1
+instagram_influencer > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+google_organic > meta_paid_social > whatsapp > google_cpc,0,1
+google_cpc > whatsapp > email > google_cpc,1,2
+google_organic > email > google_cpc,6,3
+meta_paid_social > email > whatsapp > google_cpc > meta_paid_social > whatsapp,1,0
+meta_paid_social > instagram_influencer > email > whatsapp,0,1
+meta_paid_social > whatsapp > sms > meta_paid_social > google_cpc > whatsapp,0,1
+instagram_influencer > sms > whatsapp > email,0,1
+google_organic > google_cpc > whatsapp > email > whatsapp,0,2
+direct > google_cpc > sms,1,3
+google_cpc > sms > email > whatsapp,1,2
+direct > email > google_cpc,2,1
+aggregator > email > meta_paid_social > whatsapp > sms > whatsapp > email,0,1
+instagram_influencer > meta_paid_social > whatsapp > google_cpc,0,1
+direct > meta_paid_social > google_cpc > email > google_cpc > whatsapp,0,1
+instagram_influencer > whatsapp > google_cpc > email,2,0
+google_organic > whatsapp > sms,0,1
+google_organic > sms > email,0,2
+google_organic > email > instagram_influencer > sms,0,1
+meta_paid_social > email > meta_paid_social > whatsapp,0,1
+instagram_influencer > email > whatsapp > email,0,1
+direct > google_cpc > whatsapp > email,0,2
+google_organic > google_cpc > whatsapp > email,1,3
+google_cpc > whatsapp > google_cpc > meta_paid_social > google_cpc > email,0,1
+direct > google_cpc > email > whatsapp > sms > instagram_influencer,0,1
+direct > whatsapp > sms > meta_paid_social,0,1
+aggregator > email > sms,0,1
+google_organic > google_cpc > whatsapp > google_cpc > whatsapp,0,2
+email > whatsapp,0,1
+meta_paid_social > sms > email,0,3
+meta_paid_social > whatsapp > email > whatsapp,1,1
+google_organic > email > instagram_influencer,0,2
+google_cpc > meta_paid_social > instagram_influencer > google_cpc > whatsapp,1,0
+google_organic > email > sms,0,2
+google_organic > meta_paid_social > sms,0,4
+google_cpc > email > google_cpc > email > whatsapp,0,1
+meta_paid_social > email > google_cpc > whatsapp > email > sms,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > google_cpc,0,1
+meta_paid_social > google_cpc > instagram_influencer > google_cpc > whatsapp,1,0
+meta_paid_social > google_cpc > whatsapp > email,2,4
+meta_paid_social > sms > whatsapp > instagram_influencer,0,1
+whatsapp > sms,0,1
+google_organic > google_cpc > whatsapp > google_cpc > email,0,1
+google_organic > email > google_cpc > whatsapp,0,1
+google_cpc > whatsapp > google_cpc > email > meta_paid_social > google_cpc,1,0
+direct > google_cpc > meta_paid_social,0,2
+direct > google_cpc > sms > email,0,1
+instagram_influencer > whatsapp > sms,0,2
+instagram_influencer > whatsapp > meta_paid_social > whatsapp,0,1
+google_organic > whatsapp > google_cpc > email,0,1
+aggregator > whatsapp > email > whatsapp,1,1
+meta_paid_social > whatsapp > google_cpc > email > whatsapp,0,1
+google_cpc > instagram_influencer > google_cpc > whatsapp,0,1
+direct > instagram_influencer > whatsapp > email,0,1
+meta_paid_social > whatsapp > google_cpc > meta_paid_social,0,1
+google_cpc > instagram_influencer > email,2,0
+direct > whatsapp > sms > whatsapp,0,1
+google_cpc > whatsapp > sms > whatsapp > meta_paid_social > whatsapp > google_cpc > email,1,0
+meta_paid_social > email > meta_paid_social > google_cpc,0,1
+instagram_influencer > sms > email,0,1
+google_organic > meta_paid_social > sms > whatsapp > google_cpc,0,1
+google_cpc > meta_paid_social > instagram_influencer > sms,0,1
+meta_paid_social > google_cpc > email > whatsapp > email,1,0
+google_cpc > email > whatsapp > google_cpc > whatsapp > email,1,0
+google_cpc > meta_paid_social > sms,0,2
+instagram_influencer > google_cpc > email > whatsapp,0,2
+direct > instagram_influencer > google_cpc,1,1
+google_cpc > sms > google_cpc > whatsapp > email,0,1
+direct > email > google_cpc > sms > whatsapp,0,1
+google_organic > whatsapp > google_cpc > whatsapp > email,1,1
+google_organic > google_cpc > whatsapp > sms > google_cpc,1,0
+google_cpc > instagram_influencer > whatsapp > google_cpc,0,1
+direct > whatsapp > google_cpc > email,0,2
+google_cpc > meta_paid_social > email > google_cpc,1,0
+google_cpc > email > sms > google_cpc > whatsapp > google_cpc,1,0
+meta_paid_social > email > whatsapp > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > whatsapp > google_cpc,0,1
+meta_paid_social > email > google_cpc > email,0,1
+meta_paid_social > whatsapp > email > google_cpc > whatsapp,0,1
+instagram_influencer > google_cpc > whatsapp > google_cpc,0,1
+aggregator > whatsapp > email > google_cpc,1,0
+direct > email > instagram_influencer,0,1
+meta_paid_social > instagram_influencer > google_cpc > whatsapp,0,1
+google_cpc > sms > meta_paid_social,0,2
+google_organic > meta_paid_social > whatsapp > email > whatsapp,1,0
+aggregator > email > whatsapp > instagram_influencer,0,1
+instagram_influencer > email > whatsapp > google_cpc,1,0
+google_organic > whatsapp > email > meta_paid_social,0,1
+direct > email > whatsapp > email,0,1
+google_cpc > email > whatsapp > sms,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > email,0,2
+google_cpc > sms > instagram_influencer > whatsapp > google_cpc,0,1
+google_organic > google_cpc > meta_paid_social > google_cpc,0,1
+instagram_influencer > google_cpc > sms > email > whatsapp > google_cpc,1,0
+google_cpc > aggregator > google_cpc,0,1
+sms,1,1
+google_organic > email > google_cpc > meta_paid_social,0,1
+meta_paid_social > email > sms > whatsapp,0,1
+direct > whatsapp > email > whatsapp,0,1
+google_cpc > email > whatsapp > google_cpc,1,0
+aggregator > sms > instagram_influencer,0,1
+direct > whatsapp > instagram_influencer > whatsapp > google_cpc,1,0
+meta_paid_social > email > google_cpc > whatsapp,0,1
+google_organic > whatsapp > email > meta_paid_social > google_cpc > whatsapp,1,0
+google_organic > sms > email > whatsapp > google_cpc > whatsapp,0,1
+google_organic > sms > instagram_influencer,0,1
+meta_paid_social > instagram_influencer > email,0,1
+google_organic > google_cpc > whatsapp > email > google_cpc > whatsapp,0,1
+meta_paid_social > google_cpc > email > google_cpc,1,0
+instagram_influencer > email > meta_paid_social > whatsapp,1,0
+direct > email > whatsapp > google_cpc,2,2
+google_cpc > whatsapp > meta_paid_social > google_cpc > whatsapp,0,1
+google_cpc > instagram_influencer > google_cpc > email,0,1
+instagram_influencer > google_cpc > sms,0,1
+meta_paid_social > whatsapp > google_cpc > whatsapp > meta_paid_social > email,0,1
+direct > meta_paid_social > instagram_influencer,0,1
+google_cpc > meta_paid_social > whatsapp > email,0,1
+direct > email > meta_paid_social,0,1
+meta_paid_social > sms > whatsapp > meta_paid_social,0,1
+google_organic > email > whatsapp > google_cpc > whatsapp > google_cpc,1,0
+meta_paid_social > instagram_influencer > meta_paid_social > whatsapp,0,1
+google_organic > google_cpc > instagram_influencer,0,4
+instagram_influencer > meta_paid_social > sms,0,1
+aggregator > whatsapp > email,0,1
+google_organic > email > sms > google_cpc > whatsapp,1,0
+direct > meta_paid_social > whatsapp > google_cpc,1,0
+meta_paid_social > google_cpc > whatsapp > email > whatsapp,1,0
+instagram_influencer > whatsapp > instagram_influencer,0,1
+google_cpc > email > whatsapp > email > google_cpc > whatsapp > email,0,1
+google_cpc > whatsapp > meta_paid_social > whatsapp,1,1
+meta_paid_social > whatsapp > email > google_cpc,1,1
+meta_paid_social > whatsapp > meta_paid_social > instagram_influencer > email,0,1
+meta_paid_social > email > whatsapp > email > whatsapp > email,0,1
+google_organic > whatsapp > google_cpc > whatsapp > meta_paid_social,0,1
+google_cpc > whatsapp > google_cpc > meta_paid_social > email,0,1
+direct > whatsapp > email > meta_paid_social,0,1
+google_cpc > whatsapp > sms > whatsapp,0,1
+google_organic > google_cpc > whatsapp > google_cpc > meta_paid_social > google_cpc > email,1,0
+direct > meta_paid_social > whatsapp > google_cpc > whatsapp,1,0
+meta_paid_social > whatsapp > sms > google_cpc > sms,0,1
+meta_paid_social > email > whatsapp > instagram_influencer,0,1
+instagram_influencer > email > google_cpc > meta_paid_social > email,0,1
+meta_paid_social > google_cpc > instagram_influencer > email,0,1
+instagram_influencer > google_cpc > sms > meta_paid_social,0,1
+direct > google_cpc > instagram_influencer > google_cpc,0,1
+instagram_influencer > email > google_cpc > meta_paid_social,0,1
+meta_paid_social > email > whatsapp > email,0,1
+google_organic > instagram_influencer > email > google_cpc > email,1,0
+instagram_influencer > google_cpc > instagram_influencer,0,1
+google_cpc > email > google_cpc > email,1,1
+google_cpc > email > instagram_influencer > email,0,1
+direct > email > meta_paid_social > google_cpc > whatsapp,0,1
+meta_paid_social > whatsapp > instagram_influencer > google_cpc,0,1
+google_cpc > whatsapp > google_cpc > sms,0,1
+aggregator > email > instagram_influencer > email > google_cpc,1,0
+instagram_influencer > google_cpc > instagram_influencer > whatsapp,0,1
+direct > instagram_influencer > google_cpc > whatsapp,1,0
+google_organic > email > meta_paid_social > google_cpc,0,1
+instagram_influencer > google_cpc > email > whatsapp > email,0,1
+meta_paid_social > email > instagram_influencer > google_cpc,1,0
+meta_paid_social > google_cpc > meta_paid_social > sms > whatsapp,0,1
+google_organic > instagram_influencer > google_cpc > whatsapp > sms,0,1
+meta_paid_social > google_cpc > instagram_influencer > whatsapp,0,1
+direct > whatsapp > google_cpc > email > whatsapp,0,1

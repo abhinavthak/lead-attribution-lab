@@ -1,8 +1,9 @@
 // Synthetic lead journeys, shaped like a real enquiry export.
 //
-// Every row is an enquiry form submission with its landing URL. There is no
-// click or visit data: a WhatsApp or email message only appears when the lead
-// follows its link and submits the enquiry form again.
+// Rows follow the touch-history table in the AR report PRD. Enquiries are lead
+// form submissions with their landing URL; there is no click or visit data, so
+// a WhatsApp or email message only appears when the lead follows its link and
+// submits the enquiry form again. Calls are logged too but are not enquiries.
 //
 // The generator has a known "truth" so the models have something to find:
 //  - WhatsApp and email re-enquiries and influencer enquiries raise the
@@ -143,6 +144,44 @@ const URLS = {
 
 export const DEFAULT_SAMPLE = { nLeads: 10000, seed: 42 };
 
+const NO_UTM = "no utm parameters available";
+const STATES = ["Maharashtra", "Karnataka", "Delhi", "Uttar Pradesh", "Tamil Nadu", "Telangana", "Gujarat", "West Bengal", "Rajasthan", "Punjab"];
+
+// One touch-history row (AR PRD §3), built the way the capture would build it
+// from the landing URL. The capture reads parameters case-sensitively, so a
+// URL with `utm_Medium` leaves `medium` blank; the parser recovers it from
+// `reference_url`.
+function enquiryRow(leadId, ms, url, referrer, state) {
+  const u = new URL(url);
+  const get = (k) => u.searchParams.get(k) ?? "";
+  const hasUtm = [...u.searchParams.keys()].some((k) => k.startsWith("utm_"));
+  const direct = !hasUtm && !get("gclid") && !get("fbclid") && !referrer && !get("media");
+  const utm = (k) => (direct ? (k === "source" ? "direct" : NO_UTM) : hasUtm ? get(`utm_${k}`) : NO_UTM);
+  return {
+    lead_id: leadId,
+    touch_ts: toIST(ms),
+    touch_type: "Enquiry",
+    source: utm("source"),
+    medium: utm("medium"),
+    campaign: utm("campaign"),
+    content: utm("content"),
+    term: utm("term"),
+    reference_url: url,
+    referrer_domain: referrer ? new URL(referrer).hostname.replace(/^www\./, "") : "",
+    click_id: get("gclid") || get("gbraid") || get("fbclid"),
+    ip_state: state,
+  };
+}
+
+const blankRow = (leadId, ms, touchType, state) => ({
+  lead_id: leadId, touch_ts: toIST(ms), touch_type: touchType,
+  source: "", medium: "", campaign: "", content: "", term: "",
+  reference_url: "", referrer_domain: "", click_id: "", ip_state: state,
+});
+
+export const TOUCH_COLUMNS = ["lead_id", "touch_ts", "touch_type", "source", "medium", "campaign", "content", "term", "reference_url", "referrer_domain", "click_id", "ip_state"];
+export const LEAD_COLUMNS = ["lead_id", "university", "created_at", "enrolled_at"];
+
 export function generateDataset({
   nLeads = DEFAULT_SAMPLE.nLeads,
   seed = DEFAULT_SAMPLE.seed,
@@ -154,112 +193,118 @@ export function generateDataset({
   const endMs = Date.parse(exportDate);
   const touches = [];
   const leads = [];
+  const timeOfDay = () => (8 + rand() * 14) * 60 * 60 * 1000;
+  const dayStart = (ms) => ms - ((ms + 330 * 60 * 1000) % DAY);
 
   for (let i = 0; i < nLeads; i++) {
     const leadId = `L-${String(10001 + i)}`;
     const uni = pick(rand, UNIVERSITIES);
     const prog = weighted(rand, [["mba", 5], ["bca", 2], ["mca", 2], ["bba", 1]]);
+    const state = pick(rand, STATES);
     const highIntent = rand() < 0.28;
     const createdMs = startMs + Math.floor(rand() * (endMs - startMs - 3 * DAY));
-    const push = (ms, url, referrer = "") => {
+    let lastMs = createdMs;
+
+    // Record an enquiry from one of the URL builders. 1% of captures fail
+    // (Unknown); aggregator leads arrive with no URL and no UTMs.
+    const enquire = (ms, kind, ...args) => {
       if (ms > endMs) return false;
-      touches.push({ lead_id: leadId, timestamp: toIST(ms), url, referrer });
+      lastMs = Math.max(lastMs, ms);
+      if (rand() < 0.01) {
+        touches.push(blankRow(leadId, ms, "Enquiry", state));
+        return true;
+      }
+      if (kind === "aggregator") {
+        touches.push({ ...blankRow(leadId, ms, "Enquiry", state), source: NO_UTM, medium: NO_UTM, campaign: NO_UTM, content: NO_UTM, term: NO_UTM });
+        return true;
+      }
+      const referrer = kind === "organic" ? "https://www.google.com/" : "";
+      touches.push(enquiryRow(leadId, ms, URLS[kind](rand, uni, prog, ...args), referrer, state));
       return true;
     };
-    const timeOfDay = () => (8 + rand() * 14) * 60 * 60 * 1000;
-    const dayStart = (ms) => ms - ((ms + 330 * 60 * 1000) % DAY);
 
-    // First enquiry creates the lead.
-    const acq = weighted(rand, [
-      ["google_nonbrand", 32],
-      ["meta", 22],
-      ["organic", 18],
-      ["google_brand", 10],
-      ["influencer", 9],
-      ["direct", 9],
-    ]);
-    push(createdMs, URLS[acq](rand, uni, prog), acq === "organic" ? "https://www.google.com/" : "");
-
-    // Day-by-day life of the lead.
-    let wa = 0;
-    let emails = 0;
-    let influencer = acq === "influencer" ? 1 : 0;
-    let qualifiedMs = null;
-    const horizon = 80;
-
-    for (let d = 1; d <= horizon; d++) {
-      const day = dayStart(createdMs) + d * DAY;
-      if (day > endMs) break;
-      const week = Math.ceil(d / 7);
-      const fade = d > 45 ? 0.4 : 1;
-
-      // Nurture only shows up when the link leads to a new enquiry.
-      if (rand() < (highIntent ? 0.011 : 0.002) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week))) wa++;
-      if (rand() < (highIntent ? 0.0045 : 0.001) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week))) emails++;
-      if (rand() < 0.0008 * fade) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week));
-
-      // Re-enquiries by an existing lead through paid and influencer links.
-      if (rand() < 0.0015 * fade) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, pick(rand, PROGRAMS)));
-      if (rand() < 0.0012 * fade) push(day + timeOfDay(), URLS.meta(rand, uni, prog));
-      if (rand() < 0.001 * fade && push(day + timeOfDay(), URLS.influencer(rand, uni))) influencer++;
-      if (rand() < 0.001 * fade) push(day + timeOfDay(), URLS.google_brand(rand, uni, prog));
-
-      const base = highIntent ? 0.017 : 0.0026;
-      const lift = 1 + 1.1 * Math.min(wa, 3) + 0.5 * Math.min(emails, 2) + 0.9 * Math.min(influencer, 2);
-      if (rand() < Math.min(0.5, base * lift * fade)) {
-        qualifiedMs = day + timeOfDay();
-        break;
-      }
-    }
-
-    if (qualifiedMs !== null && qualifiedMs <= endMs) {
-      // Intent shows up as a brand search right before qualifying.
-      if (rand() < (highIntent ? 0.3 : 0.15)) {
-        const ms = qualifiedMs - Math.floor((0.1 + rand() * 2) * DAY);
-        if (ms > createdMs) push(ms, URLS.google_brand(rand, uni, prog));
-      }
-    } else {
-      qualifiedMs = null;
-    }
-
-    // After qualifying: nurture drives enrolment.
-    let enrolledMs = null;
-    if (qualifiedMs !== null) {
-      let postWa = 0;
-      let postEmail = 0;
-      const qDay = dayStart(qualifiedMs);
-      for (let d = 1; d <= 50; d++) {
-        const day = qDay + d * DAY;
-        if (day > endMs) break;
-        const week = 10 + Math.ceil(d / 7);
-        if (rand() < (highIntent ? 0.012 : 0.004) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week))) postWa++;
-        if (rand() < (highIntent ? 0.005 : 0.002) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week))) postEmail++;
-        if (rand() < 0.0008) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week));
-        if (rand() < 0.001) push(day + timeOfDay(), URLS.meta(rand, uni, prog));
-        if (rand() < 0.001) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, prog));
-
-        const base = highIntent ? 0.0075 : 0.0018;
-        const lift = 1 + 1.0 * Math.min(postWa, 2) + 0.4 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
-        if (rand() < Math.min(0.5, base * lift)) {
-          enrolledMs = day + timeOfDay();
+    // One journey: daily chances of nurture and paid re-enquiries until the
+    // lead qualifies, then until it enrols. Returns the enrolment time or null.
+    const journey = (fromMs, boost, influencer0) => {
+      let wa = 0;
+      let emails = 0;
+      let influencer = influencer0;
+      let qualifiedMs = null;
+      for (let d = 1; d <= 80; d++) {
+        const day = dayStart(fromMs) + d * DAY;
+        if (day > endMs) return null;
+        const week = Math.ceil(d / 7);
+        const fade = d > 45 ? 0.4 : 1;
+        if (rand() < (highIntent ? 0.011 : 0.002) * fade && enquire(day + timeOfDay(), "owned", "whatsapp", week)) wa++;
+        if (rand() < (highIntent ? 0.0045 : 0.001) * fade && enquire(day + timeOfDay(), "owned", "email", week)) emails++;
+        if (rand() < 0.0008 * fade) enquire(day + timeOfDay(), "owned", "sms", week);
+        if (rand() < 0.0015 * fade) enquire(day + timeOfDay(), "google_nonbrand");
+        if (rand() < 0.0012 * fade) enquire(day + timeOfDay(), "meta");
+        if (rand() < 0.001 * fade && enquire(day + timeOfDay(), "influencer")) influencer++;
+        if (rand() < 0.001 * fade) enquire(day + timeOfDay(), "google_brand");
+        const base = (highIntent ? 0.017 : 0.0026) * boost;
+        const lift = 1 + 1.1 * Math.min(wa, 3) + 0.5 * Math.min(emails, 2) + 0.9 * Math.min(influencer, 2);
+        if (rand() < Math.min(0.5, base * lift * fade)) {
+          qualifiedMs = day + timeOfDay();
           break;
         }
       }
-      if (enrolledMs !== null && rand() < (highIntent ? 0.3 : 0.15)) {
-        const ms = enrolledMs - Math.floor((0.1 + rand() * 1.5) * DAY);
-        if (ms > qualifiedMs) push(ms, URLS.google_brand(rand, uni, prog));
+      if (qualifiedMs === null || qualifiedMs > endMs) return null;
+      // Intent shows up as a brand search right before qualifying.
+      if (rand() < (highIntent ? 0.3 : 0.15)) enquire(qualifiedMs - Math.floor((0.1 + rand() * 2) * DAY), "google_brand");
+
+      let postWa = 0;
+      let postEmail = 0;
+      for (let d = 1; d <= 50; d++) {
+        const day = dayStart(qualifiedMs) + d * DAY;
+        if (day > endMs) return null;
+        const week = 10 + Math.ceil(d / 7);
+        if (rand() < (highIntent ? 0.012 : 0.004) && enquire(day + timeOfDay(), "owned", "whatsapp", week)) postWa++;
+        if (rand() < (highIntent ? 0.005 : 0.002) && enquire(day + timeOfDay(), "owned", "email", week)) postEmail++;
+        if (rand() < 0.0008) enquire(day + timeOfDay(), "owned", "sms", week);
+        if (rand() < 0.001) enquire(day + timeOfDay(), "meta");
+        if (rand() < 0.001) enquire(day + timeOfDay(), "google_nonbrand");
+        const base = highIntent ? 0.0075 : 0.0018;
+        const lift = 1 + 1.0 * Math.min(postWa, 2) + 0.4 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
+        if (rand() < Math.min(0.5, base * lift)) {
+          const enrolledMs = day + timeOfDay();
+          if (rand() < (highIntent ? 0.3 : 0.15)) enquire(enrolledMs - Math.floor((0.1 + rand() * 1.5) * DAY), "google_brand");
+          return enrolledMs;
+        }
       }
+      return null;
+    };
+
+    // First enquiry creates the lead.
+    const acq = weighted(rand, [
+      ["google_nonbrand", 30], ["meta", 21], ["organic", 17], ["google_brand", 9],
+      ["influencer", 8], ["direct", 8], ["aggregator", 7],
+    ]);
+    enquire(createdMs, acq);
+    // Some leads submit again within hours from another ad: a Duplicate.
+    if (rand() < 0.07) enquire(createdMs + Math.floor((0.3 + rand() * 40) * 60 * 60 * 1000), pick(rand, ["google_nonbrand", "meta", "google_brand"]));
+    // Sales calls are logged in the touch history but are not enquiries.
+    if (rand() < 0.55) touches.push(blankRow(leadId, createdMs + Math.floor((1 + rand() * 2) * DAY), "Call", state));
+
+    let enrolledMs = journey(createdMs, 1, acq === "influencer" ? 1 : 0);
+
+    // Leads that went quiet sometimes come back after 91+ days: a Reset,
+    // which starts a new journey.
+    if (enrolledMs === null && rand() < 0.16) {
+      const backMs = lastMs + Math.floor((92 + rand() * 70) * DAY);
+      const kind = weighted(rand, [["google_nonbrand", 4], ["meta", 3], ["organic", 2], ["google_brand", 2], ["direct", 1]]);
+      if (enquire(backMs, kind)) enrolledMs = journey(backMs, 1.3, 0);
     }
 
     leads.push({
       lead_id: leadId,
       university: uni.toLowerCase(),
       created_at: toIST(createdMs),
-      enrolled_at: enrolledMs === null ? "" : toIST(enrolledMs),
+      enrolled_at: enrolledMs === null || enrolledMs > endMs ? "" : toIST(enrolledMs),
     });
   }
 
-  touches.sort((a, b) => (a.lead_id === b.lead_id ? a.timestamp.localeCompare(b.timestamp) : a.lead_id.localeCompare(b.lead_id)));
+  touches.sort((a, b) => (a.lead_id === b.lead_id ? a.touch_ts.localeCompare(b.touch_ts) : a.lead_id.localeCompare(b.lead_id)));
   return { touches, leads, meta: { nLeads, seed, start, exportDate } };
 }
 

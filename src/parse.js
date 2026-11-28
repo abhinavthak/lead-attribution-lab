@@ -16,7 +16,10 @@ export const CHANNELS = {
   whatsapp: { label: "WhatsApp", group: "Owned" },
   email: { label: "Email", group: "Owned" },
   sms: { label: "SMS", group: "Owned" },
+  referral: { label: "Referral sites", group: "Organic" },
+  aggregator: { label: "Aggregator / API", group: "Other" },
   unmapped: { label: "Unmapped", group: "Other" },
+  unknown: { label: "Unknown (capture failed)", group: "Other" },
 };
 
 export function channelLabel(id) {
@@ -45,6 +48,13 @@ const META_PAID_MEDIA = new Set([
   "social_paid",
   "cpm",
 ]);
+// Lead aggregators and API partners. They send leads without UTMs.
+const AGGREGATORS = /^(internshala|opj_wp_leads|blackboard|shiksha|collegedunia|collegevidya|careers360)/i;
+// What the capture stores when a lead arrives with no UTMs (PRD §4).
+const NO_UTM = "no utm parameters available";
+// fbclid values start like this; other click IDs are treated as Google.
+const FB_CLICK_ID = /^(IwAR|IwZX|IwY|IwZ|IwA)/;
+
 const PROGRAM = /(?:^|[-/_])(mba|bba|bca|mca|mcom|bcom|msc|bsc|ma|ba)(?=$|[-/_])/i;
 
 // Lower-case every parameter name (utm_Medium → utm_medium) and drop values
@@ -83,7 +93,7 @@ function result(source, medium, channel, rule) {
 }
 
 // Returns { source, medium, channel, rule } for one touch.
-function mapChannel(params, { referrer }) {
+function mapChannel(params, { referrer, noUtm }) {
   const clickId = CLICK_IDS.find((k) => params[k]);
   if (clickId) {
     return result("google", "cpc", "google_cpc", `${clickId} present`);
@@ -91,6 +101,13 @@ function mapChannel(params, { referrer }) {
 
   const src = params.utm_source?.toLowerCase() ?? null;
   const med = params.utm_medium?.toLowerCase() ?? null;
+
+  if (src === "direct") {
+    return result("direct", "none", "direct", "source = direct");
+  }
+  if ((src && AGGREGATORS.test(src)) || (params.media && AGGREGATORS.test(params.media))) {
+    return result(src ?? params.media.toLowerCase(), med ?? "partner", "aggregator", "aggregator / API partner");
+  }
 
   if (src && OWNED_SOURCES.has(src)) {
     return result(src, "reengagement", src, "utm_source is an owned channel");
@@ -138,23 +155,56 @@ function mapChannel(params, { referrer }) {
     }
   }
 
+  if (noUtm && !refHost) {
+    return result("none", "none", "aggregator", "no utm parameters available");
+  }
+
   const hasTracking = Object.keys(params).some(
     (k) => k.startsWith("utm_") || k === "media" || k === "campaign",
   );
   if (!hasTracking && !refHost) {
     return result("direct", "none", "direct", "no parameters, no referrer");
   }
+  if (!hasTracking && refHost) {
+    return result(refHost.split(".")[0], "referral", "referral", `referrer = ${refHost}`);
+  }
 
   return result(src ?? media ?? "unknown", med ?? "unknown", "unmapped", "no rule matched");
 }
 
-// Full parse of one touch.
-//   raw:      the landing URL
-//   options:  { referrer, touchType, splitBrand, brandPattern }
+// Full parse of one enquiry.
+//   raw:      the landing URL (reference_url)
+//   options:  { referrer, utm: { source, medium, campaign, content, term },
+//               clickId, splitBrand, brandPattern }
+// `utm` and `clickId` are the touch-history columns from the AR PRD; when
+// present they override what the URL says.
 export function parseTouch(raw, options = {}) {
   const url = safeUrl(raw);
   const params = url ? readParams(url) : {};
-  const mapped = mapChannel(params, options);
+
+  const utm = options.utm ?? {};
+  let noUtm = false;
+  for (const k of ["source", "medium", "campaign", "content", "term"]) {
+    const v = (utm[k] ?? "").trim();
+    if (v === "") continue;
+    if (v.toLowerCase() === NO_UTM) {
+      noUtm = true;
+      continue;
+    }
+    params[`utm_${k}`] = v;
+  }
+  const clickId = (options.clickId ?? "").trim();
+  if (clickId && !CLICK_IDS.some((k) => params[k]) && !params.fbclid) {
+    params[FB_CLICK_ID.test(clickId) ? "fbclid" : "gclid"] = clickId;
+  }
+  // OTP status used to be written into `media` (PRD §1.1); it is not a channel.
+  if (params.media && /^otp/i.test(params.media)) delete params.media;
+
+  // Unknown = the capture failed: nothing at all was recorded (PRD §4).
+  const nothing = !url && !(options.referrer ?? "").trim() && !noUtm && !Object.keys(params).length;
+  const mapped = nothing
+    ? result("unknown", "unknown", "unknown", "capture failed: nothing recorded")
+    : mapChannel(params, { referrer: options.referrer, noUtm });
 
   const campaignName = params.campaign ?? null;
   const utmCampaign = params.utm_campaign ?? null;

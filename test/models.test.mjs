@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { parseTouch } from "../src/parse.js";
 import { positionWeights, markovModel, heuristicModel } from "../src/models.js";
-import { toSteps, prepareTouches, buildJourneys, DEFAULT_SETTINGS } from "../src/pipeline.js";
+import { toSteps, prepareTouches, buildJourneys, leadTypeForGap, leadStatus, DEFAULT_SETTINGS } from "../src/pipeline.js";
 import { touchCredits, leadLevelMarkov } from "../src/leadCredit.js";
 import { parseCsv, toCsv } from "../src/csv.js";
 
@@ -111,45 +111,9 @@ test("reconciliation makes lead-level sums equal channel-level totals", () => {
   close(sum(fixed, "B"), 0.8);
 });
 
-test("pipeline: every row is an enquiry; lookback, enrolment cut-off, labels", () => {
-  const touches = [
-    { lead_id: "L1", timestamp: "2026-05-01T10:00:00+05:30", url: "https://x.example/a?gclid=1" },
-    { lead_id: "L1", timestamp: "2026-09-01T10:00:00+05:30", url: "https://x.example/a?utm_source=whatsapp&utm_medium=reengagement" },
-    { lead_id: "L1", timestamp: "2026-09-20T10:00:00+05:30", url: "https://x.example/a?gclid=2" },
-    { lead_id: "L1", timestamp: "2026-10-01T10:00:00+05:30", url: "https://x.example/a?gclid=3" },
-    { lead_id: "L1", timestamp: "2026-10-20T10:00:00+05:30", url: "https://x.example/a?gclid=4" },
-  ];
-  const leads = [{ lead_id: "L1", enrolled_at: "2026-10-05T10:00:00+05:30" }];
-  const settings = { ...DEFAULT_SETTINGS, lookbackDays: 90, minLeadAgeDays: 0 };
-  const byLead = prepareTouches(touches, settings);
-  assert.deepEqual(byLead.get("L1").map((t) => t.label), ["new_lead", "reacquired", "reengagement", "reengagement", "reengagement"]);
-  const { journeys } = buildJourneys(byLead, leads, settings);
-  // May touch is outside 90 days; Oct 20 is after conversion.
-  assert.deepEqual(journeys[0].steps.map((s) => s.channel), ["whatsapp", "google_cpc"]);
-  assert.equal(journeys[0].sourceOfRecord, "google_cpc");
-});
-
 test("CSV round trip with commas and quotes", () => {
   const rows = [{ a: "x,y", b: 'say "hi"' }];
   assert.deepEqual(parseCsv(toCsv(rows, ["a", "b"])), rows);
-});
-
-test("enrolment is the only conversion; recent leads are left out", () => {
-  assert.equal("conversionEvent" in DEFAULT_SETTINGS, false);
-  const touches = [
-    { lead_id: "OLD", timestamp: "2026-08-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
-    { lead_id: "NEW", timestamp: "2026-11-20T10:00:00+05:30", url: "https://x.example/a?gclid=2", touch_type: "lead_submit" },
-  ];
-  const leads = [
-    { lead_id: "OLD", created_at: "2026-08-01T10:00:00+05:30", enrolled_at: "2026-09-01T10:00:00+05:30" },
-    { lead_id: "NEW", created_at: "2026-11-20T10:00:00+05:30", enrolled_at: "" },
-  ];
-  const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
-  const { journeys, immature } = buildJourneys(byLead, leads, DEFAULT_SETTINGS);
-  assert.equal(immature, 1);
-  assert.deepEqual(journeys.map((j) => j.lead_id), ["OLD"]);
-  assert.equal(journeys[0].converted, true);
-  assert.equal(journeys[0].conversionMs, Date.parse("2026-09-01T10:00:00+05:30"));
 });
 
 test("Markov lead credit falls back to an equal split when no channel has a removal effect", () => {
@@ -164,14 +128,104 @@ test("linear is not a model any more", () => {
   assert.throws(() => positionWeights("linear", 3));
 });
 
-test("counsellor calls are not modelled", () => {
-  const touches = [
-    { lead_id: "L1", timestamp: "2026-08-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
-    { lead_id: "L1", timestamp: "2026-08-02T10:00:00+05:30", url: "", touch_type: "call" },
-    { lead_id: "L1", timestamp: "2026-08-03T10:00:00+05:30", url: "", touch_type: "CALL" },
-    { lead_id: "L1", timestamp: "2026-08-04T10:00:00+05:30", url: "https://x.example/?utm_source=whatsapp&utm_medium=reengagement", touch_type: "click" },
-  ];
-  const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
-  assert.deepEqual(byLead.get("L1").map((t) => t.channel), ["google_cpc", "whatsapp"]);
-  assert.equal("includeCalls" in DEFAULT_SETTINGS, false);
+const ist = (d, t = "10:00") => `2026-${d}T${t}:00+05:30`;
+
+test("lead types follow the PRD gap rules", () => {
+  const at = (s) => Date.parse(s);
+  assert.equal(leadTypeForGap(null, at(ist("08-01"))), "new");
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("08-03", "18:00"))), "duplicate"); // 56 h
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("08-04", "10:00"))), "duplicate"); // exactly 72 h
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("08-04", "10:01"))), "reinquired");
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("08-16"))), "reinquired"); // 15 days
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("08-17"))), "reinitiated"); // 16 days
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("09-15"))), "reinitiated"); // 45 days
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("09-16"))), "reenabled"); // 46 days
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("10-30"))), "reenabled"); // 90 days
+  assert.equal(leadTypeForGap(at(ist("08-01")), at(ist("10-31"))), "reset"); // 91 days
 });
+
+test("PRD example lead: duplicate doesn't restart the clock; Reset starts a new journey", () => {
+  // Day 0 Meta, Day 0 +8h Google (duplicate), Day 10 Email, Day 35 Meta,
+  // Day 100 organic, Day 200 Google (Reset), enrols Day 210.
+  const rows = [
+    { lead_id: "L", timestamp: ist("01-01"), url: "https://x.example/?utm_source=facebook&utm_medium=paid_social" },
+    { lead_id: "L", timestamp: ist("01-01", "18:00"), url: "https://x.example/?gclid=1" },
+    { lead_id: "L", timestamp: ist("01-11"), url: "https://x.example/?utm_source=email&utm_medium=reengagement" },
+    { lead_id: "L", timestamp: ist("02-05"), url: "https://x.example/?utm_source=facebook&utm_medium=paid_social" },
+    { lead_id: "L", timestamp: ist("04-11"), url: "https://x.example/mba", referrer: "https://www.google.com/" },
+    { lead_id: "L", timestamp: ist("07-20"), url: "https://x.example/?gclid=2" },
+  ];
+  const settings = { ...DEFAULT_SETTINGS, minLeadAgeDays: 0 };
+  const byLead = prepareTouches(rows, settings);
+  assert.deepEqual(byLead.get("L").map((t) => t.label), ["new", "duplicate", "reinquired", "reinitiated", "reenabled", "reset"]);
+  const { journeys } = buildJourneys(byLead, [{ lead_id: "L", enrolled_at: ist("07-30") }], settings);
+  assert.deepEqual(journeys[0].steps.map((s) => s.channel), ["google_cpc"]);
+  assert.equal(journeys[0].status.original, "meta_paid_social");
+  assert.equal(journeys[0].status.firstTouch, "google_cpc");
+  assert.equal(journeys[0].status.lastTouch, "google_cpc");
+});
+
+test("journey before enrolment keeps duplicates and drops later enquiries", () => {
+  const rows = [
+    { lead_id: "L", timestamp: ist("08-01"), url: "https://x.example/?utm_source=facebook&utm_medium=paid_social" },
+    { lead_id: "L", timestamp: ist("08-01", "20:00"), url: "https://x.example/?gclid=1" },
+    { lead_id: "L", timestamp: ist("08-20"), url: "https://x.example/?utm_source=whatsapp&utm_medium=reengagement" },
+    { lead_id: "L", timestamp: ist("09-20"), url: "https://x.example/?gclid=2" },
+  ];
+  const settings = { ...DEFAULT_SETTINGS, minLeadAgeDays: 0 };
+  const { journeys } = buildJourneys(prepareTouches(rows, settings), [{ lead_id: "L", enrolled_at: ist("09-01") }], settings);
+  assert.deepEqual(journeys[0].steps.map((s) => s.channel), ["meta_paid_social", "google_cpc", "whatsapp"]);
+});
+
+test("journeys that started too recently are left out", () => {
+  const rows = [
+    { lead_id: "OLD", timestamp: ist("08-01"), url: "https://x.example/?gclid=1" },
+    { lead_id: "NEW", timestamp: ist("11-20"), url: "https://x.example/?gclid=2" },
+  ];
+  const leads = [{ lead_id: "OLD", enrolled_at: ist("09-01") }, { lead_id: "NEW", enrolled_at: "" }];
+  const { journeys, immature } = buildJourneys(prepareTouches(rows, DEFAULT_SETTINGS), leads, DEFAULT_SETTINGS);
+  assert.equal(immature, 1);
+  assert.deepEqual(journeys.map((j) => j.lead_id), ["OLD"]);
+});
+
+test("PRD touch-history rows: only enquiries count; UTM columns, click_id, Direct, no-UTM and Unknown", () => {
+  const NO = "no utm parameters available";
+  const base = { lead_id: "L", touch_type: "Enquiry", source: "", medium: "", campaign: "", content: "", term: "", reference_url: "", referrer_domain: "", click_id: "" };
+  const rows = [
+    { ...base, touch_ts: ist("08-01"), source: "google", medium: "cpc", campaign: "s-brand", reference_url: "https://x.example/mba" },
+    { ...base, touch_ts: ist("08-02"), touch_type: "Call" },
+    { ...base, touch_ts: ist("08-10"), click_id: "IwAR0abc", reference_url: "https://x.example/mba" },
+    { ...base, touch_ts: ist("08-20"), source: "direct", medium: NO, reference_url: "https://x.example/mba" },
+    { ...base, touch_ts: ist("09-01"), source: NO, medium: NO },
+    { ...base, touch_ts: ist("09-10") },
+    { ...base, touch_ts: ist("09-20"), referrer_domain: "chatgpt.com", reference_url: "https://x.example/mba", source: NO },
+  ];
+  const byLead = prepareTouches(rows, DEFAULT_SETTINGS);
+  assert.deepEqual(byLead.get("L").map((t) => t.channel), ["google_cpc", "meta_paid_social", "direct", "aggregator", "unknown", "referral"]);
+  const settings = { ...DEFAULT_SETTINGS, minLeadAgeDays: 0 };
+  const { journeys, unknownTouches } = buildJourneys(byLead, [{ lead_id: "L", enrolled_at: "" }], settings);
+  assert.equal(unknownTouches, 1);
+  assert.equal(journeys[0].touches.some((t) => t.channel === "unknown"), false);
+});
+
+test("OTP status in media is ignored; aggregators get their own channel", () => {
+  assert.equal(parseTouch("https://x.example/?media=OTP_nonVerified&gclid=1").channel, "google_cpc");
+  assert.equal(parseTouch("https://x.example/?media=OTP_nonVerified").channel, "direct");
+  assert.equal(parseTouch("https://x.example/?media=internshala").channel, "aggregator");
+});
+
+test("lead status: priority from days since last non-duplicate enquiry", () => {
+  const rows = [
+    { lead_id: "L", timestamp: ist("10-01"), url: "https://x.example/?gclid=1" },
+    { lead_id: "L", timestamp: ist("10-20"), url: "https://x.example/?utm_source=whatsapp&utm_medium=reengagement" },
+    { lead_id: "L", timestamp: ist("10-21"), url: "https://x.example/?gclid=2" },
+  ];
+  const list = prepareTouches(rows, DEFAULT_SETTINGS).get("L");
+  const s = leadStatus(list, Date.parse(ist("11-05")));
+  assert.equal(s.leadType, "reinitiated");
+  assert.equal(s.daysSinceLastEnquiry, 16);
+  assert.equal(s.priority, "P2");
+  assert.equal(s.lastTouch, "google_cpc");
+  assert.equal(s.enquiryCount, 3);
+});
+
