@@ -642,10 +642,29 @@ function syncSettingsUi() {
   });
 }
 
+// What the selected Markov order means, with the size of the model it
+// produced on the current data.
+const ORDER_HINTS = {
+  1: "Looks at the current channel only: where a lead goes next depends on the channel it is on now. Needs the least data. Recommended.",
+  2: "Looks at the last two channels, so Meta → WhatsApp and Google Ads → WhatsApp are treated differently. Needs several times more journeys.",
+  3: "Looks at the last three channels. Captures longer sequences but needs far more journeys and is usually unstable on a few thousand leads.",
+};
+
+function renderOrderHint() {
+  const order = state.settings.markovOrder;
+  const r = state.result;
+  const states = r ? [...r.markov.graph.probs.keys()].filter((k) => k !== "(start)").length : 0;
+  const perState = states ? r.markov.totalJourneys / states : 0;
+  $("#order-hint").innerHTML = `<b>Order ${order}.</b> ${ORDER_HINTS[order]}${
+    r ? ` On this data: ${fmtInt(states)} states, about ${fmtInt(perState)} journeys each.${order > 1 ? " Check the Stability tab." : ""}` : ""
+  }`;
+}
+
 function recompute() {
   try {
     $("#error").classList.add("hidden");
     compute();
+    renderOrderHint();
     renderActive();
   } catch (err) {
     console.error(err);
