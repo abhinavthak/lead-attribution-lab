@@ -417,3 +417,12 @@ pre.code { background: var(--surface-dark); color: #f1f2ec; border-radius: var(-
 
 .layout.no-sidebar { grid-template-columns: minmax(0, 1fr); max-width: 1080px; }
 .layout.no-sidebar .sidebar { display: none; }
+
+.ex-ushape { display: flex; gap: 2px; border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+.ex-ushape div { padding: 10px 8px; text-align: center; color: #fff; background: var(--series-4); min-width: 0; }
+.ex-ushape div:nth-child(2) { background: #a3a59a; }
+.ex-ushape b { display: block; font-size: 18px; color: #23251d; }
+.ex-ushape small { display: block; font-size: 12px; color: #23251d; }
+.small-list { margin-top: 0; gap: 6px; }
+.small-list li { font-size: 14px; }
+.ex-verdict { font-size: 14.5px; }

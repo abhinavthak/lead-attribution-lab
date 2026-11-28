@@ -3,9 +3,9 @@
 // the rest of the app.
 
 import { channelLabel } from "./parse.js";
-import { LEAD_TYPES } from "./pipeline.js";
+import { LEAD_TYPES, toSteps, pathTable } from "./pipeline.js";
 import { touchCredits } from "./leadCredit.js";
-import { toSteps } from "./pipeline.js";
+import { markovModel } from "./models.js";
 
 const OWNED = ["whatsapp", "email", "sms"];
 const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
@@ -14,12 +14,29 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // The example journey used to show "one lead, four answers".
 const EXAMPLE = ["meta_paid_social", "whatsapp", "google_cpc"];
 
+// Same check as the Stability tab: Markov on two random halves of the leads.
+// If any channel's share moves by more than 5 points, there isn't enough data.
+function stabilityCheck(r, order) {
+  const hash = (s) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return h >>> 0;
+  };
+  const a = markovModel(pathTable(r.journeys.filter((j) => hash(j.lead_id) % 2 === 0)), order);
+  const b = markovModel(pathTable(r.journeys.filter((j) => hash(j.lead_id) % 2 === 1)), order);
+  let worst = 0;
+  for (const c of new Set([...Object.keys(a.shares), ...Object.keys(b.shares)])) {
+    worst = Math.max(worst, Math.abs((a.shares[c] ?? 0) - (b.shares[c] ?? 0)));
+  }
+  return { worst, stable: worst <= 0.05 };
+}
+
 function shareOf(r, model, channels) {
   const total = r.markov.totalConversions || 1;
   return channels.reduce((a, c) => a + (r.credit[model][c] ?? 0), 0) / total;
 }
 
-export function renderExplainer(el, r, { isSample, validationGap }) {
+export function renderExplainer(el, r, { isSample, validationGap, markovOrder = 1 }) {
   const enrolled = r.journeys.filter((j) => j.converted);
   const multi = enrolled.filter((j) => new Set(j.steps.map((s) => s.channel)).size > 1).length;
   const paidSearch = r.channels.filter((c) => c.startsWith("google_cpc"));
@@ -38,6 +55,13 @@ export function renderExplainer(el, r, { isSample, validationGap }) {
     { id: "ushaped", label: "U-shaped", says: "First and last get 40% each; the middle shares 20%." },
     { id: "markov", label: "Markov", says: "Each channel gets credit for how much enrolments depend on it." },
   ].map((m) => ({ ...m, credits: touchCredits(journey, m.id, r.markov.removalEffects, "step") }));
+
+  const stability = stabilityCheck(r, markovOrder);
+  const nurtureU = shareOf(r, "ushaped", OWNED);
+  const uExample = models.find((m) => m.id === "ushaped").credits;
+  const lead = stability.stable
+    ? `<div class="callout ok ex-verdict"><b>✓ Lead with Markov.</b> On this data, Markov gives the same answer on two random halves of the leads (shares move by at most ${(stability.worst * 100).toFixed(1)} points). Show U-shaped beside it as a check.</div>`
+    : `<div class="callout warn ex-verdict"><b>! Lead with U-shaped for now.</b> On this data, Markov's answer changes between two random halves of the leads (by up to ${(stability.worst * 100).toFixed(1)} points), so there isn't enough history yet. Treat Markov as directional.</div>`;
 
   const topRemoval = Object.entries(r.markov.removalEffects).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const sampleNote = isSample
@@ -106,6 +130,43 @@ export function renderExplainer(el, r, { isSample, validationGap }) {
         <p class="small muted" style="margin-top:8px">Checked against the open-source <code>ChannelAttribution</code> package: ${validationGap === null ? "see the Validation tab." : `results match within ${(validationGap * 100).toFixed(1)} percentage points (see Validation).`}</p>
       </div>
     </div>
+  </section>
+
+  <section class="card">
+    <h2>U-shaped: the fallback</h2>
+    <p class="muted" style="margin-bottom:16px">A fixed rule that needs no history. Used when there aren't enough enrolments for Markov to give a stable answer, and as a sanity check beside it.</p>
+    <div class="grid-2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">The rule</div>
+        <div class="ex-ushape" role="img" aria-label="U-shaped split: 40% to the first channel, 20% shared by the middle, 40% to the last">
+          <div style="flex:40"><b>40%</b><small>First channel</small></div>
+          <div style="flex:20"><b>20%</b><small>Shared by the middle</small></div>
+          <div style="flex:40"><b>40%</b><small>Last channel</small></div>
+        </div>
+        <ul class="ex-list small-list">
+          <li>Only two channels: <b>50% each</b>. Only one: <b>100%</b>.</li>
+          <li>Back-to-back enquiries from the same channel count once, as in every model.</li>
+        </ul>
+        <div class="eyebrow" style="margin:18px 0 8px">On the example lead</div>
+        <div class="path">${EXAMPLE.map((c, i) => `<span class="chip">${esc(channelLabel(c))} · <b>${pct(uExample[i])}</b></span>`).join('<span class="arrow">→</span>')}</div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Good at</div>
+        <ul class="ex-list small-list">
+          <li><b>Works from day one.</b> No history needed, so it's usable right after release.</li>
+          <li><b>Easy to explain.</b> The same split for every lead.</li>
+          <li><b>Credits both ends.</b> The channel that found the lead and the one that closed it.</li>
+        </ul>
+        <div class="eyebrow" style="margin:16px 0 8px">Falls short on</div>
+        <ul class="ex-list small-list">
+          <li><b>The split is a convention, not measured.</b> 40/20/40 is the same whether a channel mattered or not.</li>
+          <li><b>The middle gets squeezed.</b> On this data U-shaped gives WhatsApp, email and SMS ${pct(nurtureU)}, while Markov gives them ${pct(shareOf(r, "markov", OWNED))}.</li>
+          <li><b>Can't tell which channels drive enrolment,</b> only where they sit in the journey.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin:20px 0 8px">Which to lead with today</div>
+    ${lead}
   </section>
 
   <section class="card">

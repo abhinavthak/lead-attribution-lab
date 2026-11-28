@@ -622,7 +622,7 @@ function validationGap() {
 }
 
 const renderers = {
-  explain: () => renderExplainer($("#explain-body"), state.result, { isSample: state.data.isSample, validationGap: validationGap() }),
+  explain: () => renderExplainer($("#explain-body"), state.result, { isSample: state.data.isSample, validationGap: validationGap(), markovOrder: state.settings.markovOrder }),
   overview: () => { renderKpis(); renderInsights(); renderCredit(); renderRemoval(); renderLifecycle(); renderPaths(); renderGap(); },
   leads: renderLeadList,
   try: runTry,
