@@ -31,7 +31,9 @@ Everything runs in the browser. Nothing is uploaded.
 - Journeys that started within 60 days of the export date are left out by default, because they haven't had time to enrol.
 - Each lead also shows its PRD **priority** (P0–P4 / Dormant) as of the latest date in the data.
 
-Settings: minimum journey age, Markov order 1–3, merging repeated enquiries, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+Settings: minimum journey age, Markov order 1–3, merging repeated enquiries, brand/non-brand split, and per-step or per-touch lead credit.
+
+**Lead-level credit is a drill-down.** Each lead's credit adds up to 100%, split by its channels' removal effects. Added up across leads it does not equal the channel totals (single-channel leads give their channel 100%; channels that only appear alongside others get small slices), so budget numbers come from the channel totals. An optional switch scales each channel to force the two to match, but it is off by default because single leads then go well above or below 100%.
 
 ## Are these real models?
 
@@ -103,7 +105,7 @@ assets/styles.css          design tokens (PostHog DESIGN.md via getdesign.md) + 
 src/parse.js               URL → source / medium / channel + tags
 src/pipeline.js            enquiries → lead types, journeys (PRD rules), merging → path table
 src/models.js              Markov (k-order, removal effects) + heuristics
-src/leadCredit.js          lead-level credit and reconciliation
+src/leadCredit.js          lead-level credit (drill-down) and optional scaling
 src/synth.js               seeded synthetic data generator
 src/charts.js              SVG bar charts
 src/explainer.js           "How it works" executive tab

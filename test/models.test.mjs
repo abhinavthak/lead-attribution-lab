@@ -229,3 +229,14 @@ test("lead status: priority from days since last non-duplicate enquiry", () => {
   assert.equal(s.enquiryCount, 3);
 });
 
+test("lead-level credit is not scaled by default, so every lead adds up to 100%", () => {
+  assert.equal(DEFAULT_SETTINGS.reconcile, false);
+  const mk = (id, chs) => {
+    const touches = chs.map((channel) => ({ channel }));
+    return { lead_id: id, touches, steps: toSteps(touches, true), converted: true };
+  };
+  const markov = { removalEffects: { A: 0.6, B: 0.4 }, attributed: { A: 1.2, B: 0.8 } };
+  const res = leadLevelMarkov([mk(1, ["A", "B"]), mk(2, ["A"])], markov);
+  res.rows.forEach((r) => close(r.credits.reduce((a, b) => a + b, 0), 1));
+});
+

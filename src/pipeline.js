@@ -50,7 +50,9 @@ export const DEFAULT_SETTINGS = {
   splitBrand: false,
   markovOrder: 1,
   splitRule: "step", // "step" | "touch"
-  reconcile: true,
+  // Off by default: each lead's credit adds up to 100%. Lead-level credit is
+  // a drill-down; budget decisions use the channel-level Markov totals.
+  reconcile: false,
 };
 
 export function toMs(ts) {

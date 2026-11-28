@@ -200,13 +200,12 @@ function renderGap() {
   const g = state.result.leadLevel.gap;
   const reconciled = state.settings.reconcile;
   $("#gap-table").innerHTML = `
-    <div class="callout ${reconciled ? "ok" : "warn"}" style="margin-bottom:12px">${
+    <div class="callout ${reconciled ? "warn" : "ok"}" style="margin-bottom:12px">${
       reconciled
-        ? "Reconciliation is on: lead-level credit is rescaled per channel, so the lead table adds up to the channel table. A single lead's credits may then add up to slightly more or less than 100%."
-        : "Reconciliation is off: each lead's credits add up to exactly 100%, but summing them gives the “Lead-level sum” column, not the channel totals."
+        ? "Scaling to channel totals is on: each channel's lead-level credit is multiplied by its factor below, so the lead table adds up to the channel table. Single leads can then add up to well above or below 100%, which is hard to explain per lead. Turn it off unless you need the lead table to add up."
+        : "Each lead's credit adds up to exactly 100%, split in proportion to its channels' removal effects. Adding leads up gives the “Lead-level sum” column, which differs from the channel totals: single-channel leads (often Google Ads) give their channel 100%, while channels that only appear alongside others (email, SMS, direct) get small slices. Use the channel totals for budget; use lead level to understand a journey."
     }</div>
-    ${Math.max(...g.map((r) => Math.max(r.factor, 1 / r.factor))) > 2 ? `<div class="callout warn" style="margin-bottom:12px">Some factors are far from 1. Low-volume channels get much more credit at channel level than per-lead weighting gives them, so report channel-level numbers and use lead level for drill-down only.</div>` : ""}
-    <div class="table-wrap"><table><thead><tr><th>Channel</th><th class="num">Channel level</th><th class="num">Lead-level sum</th><th class="num">Gap</th><th class="num">Factor</th></tr></thead><tbody>${g
+    <div class="table-wrap"><table><thead><tr><th>Channel</th><th class="num">Channel level</th><th class="num">Lead-level sum</th><th class="num">Gap</th><th class="num">Scale factor</th></tr></thead><tbody>${g
       .map((row) => {
         const gap = row.leadLevelSum - row.channelLevel;
         return `<tr><td><div class="cell-channel">${channelChip(row.channel)}</div></td><td class="num">${row.channelLevel.toFixed(1)}</td><td class="num">${row.leadLevelSum.toFixed(1)}</td>
@@ -258,7 +257,7 @@ function creditTable(journey, credits, reconciled) {
   const totals = Object.entries(byChannel)
     .map(([c, v]) => `<tr><td></td><td>${channelChip(c)}</td><td class="muted small">channel total</td>${models.map((m) => `<td class="num"><b>${pct(v[m.id])}</b></td>`).join("")}</tr>`)
     .join("");
-  const leadTotal = `<tr class="total"><td></td><td><b>Lead total</b></td><td class="muted small">${reconciled ? "Markov reconciled to channel totals" : ""}</td>${models.map((m) => `<td class="num"><b>${pct(m.credits.reduce((a, b) => a + b, 0))}</b></td>`).join("")}</tr>`;
+  const leadTotal = `<tr class="total"><td></td><td><b>Lead total</b></td><td class="muted small">${reconciled ? "Markov scaled to channel totals" : ""}</td>${models.map((m) => `<td class="num"><b>${pct(m.credits.reduce((a, b) => a + b, 0))}</b></td>`).join("")}</tr>`;
   return `<div class="table-wrap"><table><thead><tr><th class="num">#</th><th>Channel</th><th>Campaign</th>${models.map((m) => `<th class="num">${m.label}</th>`).join("")}</tr></thead>
     <tbody>${rows}${totals}${leadTotal}</tbody></table></div>`;
 }
@@ -305,7 +304,8 @@ function leadDetailHtml(journey, allTouches, credits, extra = "", reconciled = f
     ${journey.converted ? `<span class="badge badge-green">Enrolled</span>` : `<span class="badge badge-grey">Not enrolled</span>`}</div>${statusGrid(journey.status)}`;
   const path = `<div class="eyebrow" style="margin-bottom:8px">Path the model sees</div>${pathChips(journey.steps.map((s) => s.channel), journey.converted)}`;
   const credit = journey.converted
-    ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per touch</div>${creditTable(journey, credits, reconciled)}`
+    ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per enquiry</div>${creditTable(journey, credits, reconciled)}
+       <p class="small muted" style="margin-top:8px">Drill-down only: lead-level credit explains this journey. Don't add it up across leads; channel totals come from the Overview.</p>`
     : `<div class="callout" style="margin-top:16px">This lead has not converted, so it earns no credit. It still matters: it is one of the failed paths Markov learns from.</div>`;
   return `${head}${extra}${path}<div class="eyebrow" style="margin:20px 0 8px">Timeline</div>${timeline(allTouches, journey)}${credit}`;
 }
@@ -511,7 +511,8 @@ function renderMethod() {
       <li><b>Markov</b> – builds a transition graph from all journeys, enrolled and not, and computes the probability of reaching enrolment from the start. Each channel is then removed in turn; the drop in that probability is its <b>removal effect</b>. Credit is proportional to the removal effect. This is the same definition as the ChannelAttribution package (see Validation).</li>
     </ul>
     <h3>5. Lead-level credit</h3>
-    <p>Within a lead, each channel's share is its removal effect divided by the sum over the lead's channels. That share is split across the channel's steps, then across the enquiries merged into each step (“per step”), or across all of the channel's enquiries (“per touch”). Optionally, every channel is rescaled so lead-level credit adds up to the channel-level totals.</p>
+    <p>Within a lead, each channel's share is its removal effect divided by the sum over the lead's channels, so every lead adds up to 100%. That share is split across the channel's steps, then across the enquiries merged into each step (“per step”), or across all of the channel's enquiries (“per touch”).</p>
+    <p>Lead-level credit is a <b>drill-down</b>: added up across leads, it does not equal the channel totals, because single-channel leads give their channel 100% while channels that only appear alongside others get small slices. Budget numbers come from the channel totals. Scaling each channel to force the two to match is available but off by default: it pushes single leads well above or below 100%. Balancing both at once (iterative proportional fitting) was tested and rejected, because it moves the distortion inside leads; for example, SMS would jump from about 4% to 46% of the leads it appears in.</p>
     <h3>What Markov can't tell you</h3>
     <p>Markov measures how much enrolments depend on a channel being in the journey, not what the channel caused. A brand search right before enrolment gets credit even when the lead had already decided. Use holdout tests before moving budget.</p>
     <h3>Upload format</h3>
@@ -584,7 +585,8 @@ function leadLevelJson() {
       campaign: t.tags.campaign, program: t.tags.program, label: t.label,
       credit: Math.round(credits[i] * 10000) / 10000,
     })),
-    model: state.settings.reconcile ? "markov_removal_weighted_reconciled" : "markov_removal_weighted",
+    model: state.settings.reconcile ? "markov_removal_weighted_scaled_to_channel_totals" : "markov_removal_weighted",
+    drill_down_only: true,
   }));
 }
 

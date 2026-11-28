@@ -57,7 +57,7 @@ export function touchCredits(journey, model, removalEffects, splitRule = "step")
 
 // Lead-level Markov credit for every converting journey, plus the
 // reconciliation against channel-level totals.
-export function leadLevelMarkov(journeys, markov, { splitRule = "step", reconcile = true } = {}) {
+export function leadLevelMarkov(journeys, markov, { splitRule = "step", reconcile = false } = {}) {
   const rows = [];
   const raw = {};
   for (const j of journeys) {

@@ -127,6 +127,7 @@ export function renderExplainer(el, r, { isSample, validationGap }) {
       <ul class="ex-list">
         <li><b>It shows dependence, not cause.</b> A brand search right before enrolling gets credit even if the lead had already decided. Test with holdouts before moving budget.</li>
         <li><b>Nurture is a minimum.</b> A WhatsApp message that was read but didn't lead to an enquiry can't be seen.</li>
+        <li><b>Budget numbers are channel totals.</b> Per-lead credit explains a single journey; it isn't meant to be added up.</li>
         <li><b>It needs history.</b> Tracking starts at release with no backfill, so expect 4–6 months before Markov is reliable. The Stability check says when.</li>
       </ul>
     </section>

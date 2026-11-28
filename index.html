@@ -105,9 +105,9 @@
           </div>
         </div>
         <div class="setting">
-          <div class="setting-row"><label for="s-reconcile">Reconcile to channel totals</label>
+          <div class="setting-row"><label for="s-reconcile">Scale leads to channel totals</label>
             <span class="switch"><input type="checkbox" id="s-reconcile" data-setting="reconcile" /><span></span></span></div>
-          <span class="hint">Rescales lead-level Markov credit so it adds up to the channel-level numbers.</span>
+          <span class="hint">Off (recommended): every lead adds up to 100%. On: the lead table adds up to the channel totals, but single leads can go well above or below 100%.</span>
         </div>
       </section>
 
@@ -198,7 +198,7 @@
         </div>
 
         <section class="card">
-          <div class="card-head"><div><h2>Lead level vs channel level</h2><p>Summing per-lead Markov credit does not give back the channel totals on its own. This shows the gap and the factor used to close it.</p></div></div>
+          <div class="card-head"><div><h2>Lead level vs channel level</h2><p>Lead-level credit is for drilling into a journey. Adding it up across leads does not give the channel totals, so use the channel totals for budget decisions.</p></div></div>
           <div id="gap-table"></div>
         </section>
       </section>
