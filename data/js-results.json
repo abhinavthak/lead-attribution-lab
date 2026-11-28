@@ -45,6 +45,17 @@
     "sms": 15,
     "direct": 0
   },
+  "ushaped": {
+    "google_cpc": 219.72734912146933,
+    "counsellor_call": 142.96495148642325,
+    "whatsapp": 122.80305909776548,
+    "google_organic": 91.75183261183284,
+    "instagram_influencer": 25.532822732822705,
+    "email": 58.037345399698395,
+    "meta_paid_social": 84.7336800127979,
+    "sms": 10.442213505448795,
+    "direct": 36.00674603174597
+  },
   "order_2": {
     "removal_effects": {
       "direct": 0.15563411423902773,

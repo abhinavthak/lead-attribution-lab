@@ -24,7 +24,7 @@ const out = {};
 for (const order of [1, 2, 3]) {
   const r = runAllModels(paths, order);
   out[`order_${order}`] = { removal_effects: r.markov.removalEffects, markov: r.credit.markov };
-  if (order === 1) Object.assign(out, { first: r.credit.first, last: r.credit.last });
+  if (order === 1) Object.assign(out, { first: r.credit.first, last: r.credit.last, ushaped: r.credit.ushaped });
 }
 writeFileSync("data/js-results.json", JSON.stringify(out, null, 2));
 console.log(`touches=${ds.touches.length} leads=${ds.leads.length} paths=${paths.length}`);

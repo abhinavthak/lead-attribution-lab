@@ -1,12 +1,13 @@
 # Lead Attribution Lab
 
-A working prototype for multi-touch lead attribution. It takes a CRM touch log (one row per touch, with the landing URL) and splits each conversion across channels with a Markov-chain model. First touch and last touch are shown beside it as reference points, because they are the two numbers people already know:
+A working prototype for multi-touch lead attribution. It takes a CRM touch log (one row per touch, with the landing URL) and splits each conversion across channels with four models, side by side:
 
 | Model | Question it answers |
 |---|---|
 | **Markov** (primary) | Which channels do conversions depend on? Removal effect from a transition graph of every journey, converting and not. |
 | First touch | What brought the lead in? |
 | Last touch | What made them act? |
+| U-shaped | 40% first, 40% last, 20% shared by the middle steps. The fallback when there isn't enough data for Markov |
 
 Everything runs in the browser. Nothing is uploaded.
 
@@ -15,7 +16,7 @@ Everything runs in the browser. Nothing is uploaded.
 - **Overview**: credit by channel under each model, Markov removal effects, the most common journeys, and auto-generated notes on where the models disagree.
 - **Lead explorer**: any lead's timeline, its merged path, and the credit each touch gets under every model.
 - **Try your URLs**: paste a lead's URL dump (`timestamp, url` per line) to see how each URL is mapped and credited.
-- **Stability check**: Markov on two halves of the data. If channel shares move by more than 5 points, there isn't enough data yet, so treat Markov as directional.
+- **Stability check**: Markov on two halves of the data. If channel shares move by more than 5 points, there isn't enough data yet.
 - **Validation**: the in-browser Markov and heuristic models compared with the reference [`ChannelAttribution`](https://pypi.org/project/ChannelAttribution/) Python package.
 - **Downloads**: channel-level and lead-level JSON, plus the sample CSVs.
 
@@ -28,7 +29,7 @@ Settings: conversion event (enrolment, or qualified lead), minimum lead age, loo
 Yes. `src/models.js` implements ChannelAttribution's definitions:
 
 - Markov builds a k-order transition graph with `(start)`, `(conversion)` and `(null)` states. It computes P(conversion | start), then removes each channel in turn and measures the drop. That drop is the removal effect, and credit is proportional to it. ChannelAttribution estimates these probabilities by simulation; this code solves the absorbing chain exactly.
-- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if first or last touch differs at all. Current result: at most **0.20 points** for Markov orders 1–3, and an exact match for first and last touch. CI runs this check on every push.
+- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if first or last touch differs at all. (ChannelAttribution has no U-shaped model; unit tests cover it.) Current result: at most **0.20 points** for Markov orders 1–3, and an exact match for first and last touch. CI runs this check on every push.
 
 ## Run it locally
 

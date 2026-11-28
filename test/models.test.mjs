@@ -35,10 +35,13 @@ test("Markov handles loops (A > B > A)", () => {
   close(m.attributed.A + m.attributed.B, 2);
 });
 
-test("first/last position weights", () => {
-  assert.deepEqual(positionWeights("first", 3), [1, 0, 0]);
-  assert.deepEqual(positionWeights("last", 3), [0, 0, 1]);
-  assert.throws(() => positionWeights("ushaped", 3));
+test("U-shaped weights", () => {
+  assert.deepEqual(positionWeights("ushaped", 1), [1]);
+  assert.deepEqual(positionWeights("ushaped", 2), [0.5, 0.5]);
+  const w = positionWeights("ushaped", 4);
+  close(w[0], 0.4);
+  close(w[1], 0.1);
+  close(w[3], 0.4);
 });
 
 test("heuristics credit converting paths only", () => {
@@ -87,8 +90,10 @@ test("worked example: per-step split gives 37.5% / 25% / 4 × 9.375%", () => {
   [0.375, 0.25, 0.09375, 0.09375, 0.09375, 0.09375].forEach((v, k) => close(credits[k], v));
   const perTouch = touchCredits(journey, "markov", { g: 0.3, i: 0.1 }, "touch");
   close(perTouch[0], 0.15);
-  const last = touchCredits(journey, "last", {}, "step");
-  [0, 0, 0.25, 0.25, 0.25, 0.25].forEach((v, k) => close(last[k], v));
+  const u = touchCredits(journey, "ushaped", {}, "step");
+  close(u[0], 0.4);
+  close(u[1], 0.2);
+  close(u[5], 0.1);
 });
 
 test("reconciliation makes lead-level sums equal channel-level totals", () => {
@@ -154,4 +159,8 @@ test("Markov lead credit falls back to an equal split when no channel has a remo
   const credits = touchCredits(journey, "markov", {}, "step");
   close(credits[0], 0.5);
   close(credits[1], 0.5);
+});
+
+test("linear is not a model any more", () => {
+  assert.throws(() => positionWeights("linear", 3));
 });

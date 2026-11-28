@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lead Attribution Lab</title>
-  <meta name="description" content="Markov-chain lead attribution compared with first touch and last touch, running in the browser on a CRM-shaped touch log." />
+  <meta name="description" content="Markov-chain lead attribution compared with first touch, last touch and U-shaped, running in the browser on a CRM-shaped touch log." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
         <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 12 8 4 13 12" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="3" cy="12" r="2" fill="#f7a501"/><circle cx="8" cy="4" r="2" fill="#fff"/><circle cx="13" cy="12" r="2" fill="#fff"/></svg>
       </div>
       <span class="brand-title">Lead Attribution Lab</span>
-      <span class="brand-sub">Markov attribution, with first and last touch for reference</span>
+      <span class="brand-sub">Markov vs first touch, last touch and U-shaped</span>
     </div>
     <div class="spacer"></div>
     <span class="badge badge-grey" id="dataset-badge">Sample data</span>
@@ -238,7 +238,7 @@
       <!-- Stability -->
       <section data-panel="stability" class="stack hidden">
         <section class="card">
-          <div class="card-head"><div><h2>Is there enough data for Markov?</h2><p>Markov is run separately on two halves of the journeys. If channel shares move by more than 5 points between halves, there isn't enough data yet: treat the Markov split as directional and pool more months before acting on it.</p></div></div>
+          <div class="card-head"><div><h2>Is there enough data for Markov?</h2><p>Markov is run separately on two halves of the journeys. If channel shares move by more than 5 points between halves, treat Markov as directional and lead with U-shaped.</p></div></div>
           <div id="stability-body"></div>
         </section>
       </section>
