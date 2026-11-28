@@ -1,12 +1,16 @@
-// Synthetic lead journeys, shaped like a real CRM touch-log export.
+// Synthetic lead journeys, shaped like a real enquiry export.
+//
+// Every row is an enquiry form submission with its landing URL. There is no
+// click or visit data: a WhatsApp or email message only appears when the lead
+// follows its link and submits the enquiry form again.
 //
 // The generator has a known "truth" so the models have something to find:
-//  - WhatsApp and email clicks and influencer touches raise the daily chance
-//    a lead qualifies (they cause qualification);
+//  - WhatsApp and email re-enquiries and influencer enquiries raise the
+//    daily chance a lead qualifies (they cause qualification);
 //  - high-intent leads often search the brand name just before qualifying
 //    (brand search follows intent, it barely causes anything) — the pattern
 //    that makes last touch over-credit paid search;
-//  - after qualifying, WhatsApp and email clicks raise the chance of
+//  - after qualifying, WhatsApp and email re-enquiries raise the chance of
 //    enrolling; a brand search often comes right before
 //    enrolment too (intent again);
 //  - most leads never enrol, so the model sees failed journeys too.
@@ -157,26 +161,15 @@ export function generateDataset({
     const prog = weighted(rand, [["mba", 5], ["bca", 2], ["mca", 2], ["bba", 1]]);
     const highIntent = rand() < 0.28;
     const createdMs = startMs + Math.floor(rand() * (endMs - startMs - 3 * DAY));
-    const push = (ms, url, touchType, referrer = "") => {
+    const push = (ms, url, referrer = "") => {
       if (ms > endMs) return false;
-      touches.push({ lead_id: leadId, timestamp: toIST(ms), url, touch_type: touchType, referrer });
+      touches.push({ lead_id: leadId, timestamp: toIST(ms), url, referrer });
       return true;
     };
     const timeOfDay = () => (8 + rand() * 14) * 60 * 60 * 1000;
     const dayStart = (ms) => ms - ((ms + 330 * 60 * 1000) % DAY);
 
-    // Pre-lead visits (only visible because the form captured them).
-    if (rand() < 0.3) {
-      const n = rand() < 0.7 ? 1 : 2;
-      for (let k = 0; k < n; k++) {
-        const ms = createdMs - Math.floor((1 + rand() * 13) * DAY);
-        if (ms < startMs) continue;
-        const kind = weighted(rand, [["organic", 5], ["direct", 2], ["meta", 2]]);
-        push(ms, URLS[kind](rand, uni, prog), "visit", kind === "organic" ? "https://www.google.com/" : "");
-      }
-    }
-
-    // Acquisition (the lead is created by this submit).
+    // First enquiry creates the lead.
     const acq = weighted(rand, [
       ["google_nonbrand", 32],
       ["meta", 22],
@@ -185,7 +178,7 @@ export function generateDataset({
       ["influencer", 9],
       ["direct", 9],
     ]);
-    push(createdMs, URLS[acq](rand, uni, prog), "lead_submit", acq === "organic" ? "https://www.google.com/" : "");
+    push(createdMs, URLS[acq](rand, uni, prog), acq === "organic" ? "https://www.google.com/" : "");
 
     // Day-by-day life of the lead.
     let wa = 0;
@@ -200,18 +193,19 @@ export function generateDataset({
       const week = Math.ceil(d / 7);
       const fade = d > 45 ? 0.4 : 1;
 
-      if (rand() < (highIntent ? 0.05 : 0.022) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week), "click")) wa++;
-      if (rand() < (highIntent ? 0.022 : 0.01) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week), "click")) emails++;
-      if (rand() < 0.004 * fade) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week), "click");
+      // Nurture only shows up when the link leads to a new enquiry.
+      if (rand() < (highIntent ? 0.011 : 0.002) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week))) wa++;
+      if (rand() < (highIntent ? 0.0045 : 0.001) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week))) emails++;
+      if (rand() < 0.0008 * fade) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week));
 
-      // Re-submits by an existing lead.
-      if (rand() < 0.008 * fade) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, pick(rand, PROGRAMS)), "lead_submit");
-      if (rand() < 0.006 * fade) push(day + timeOfDay(), URLS.meta(rand, uni, prog), "lead_submit");
-      if (rand() < 0.003 * fade && push(day + timeOfDay(), URLS.influencer(rand, uni), "lead_submit")) influencer++;
-      if (rand() < 0.004 * fade) push(day + timeOfDay(), URLS.google_brand(rand, uni, prog), "lead_submit");
+      // Re-enquiries by an existing lead through paid and influencer links.
+      if (rand() < 0.0015 * fade) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, pick(rand, PROGRAMS)));
+      if (rand() < 0.0012 * fade) push(day + timeOfDay(), URLS.meta(rand, uni, prog));
+      if (rand() < 0.001 * fade && push(day + timeOfDay(), URLS.influencer(rand, uni))) influencer++;
+      if (rand() < 0.001 * fade) push(day + timeOfDay(), URLS.google_brand(rand, uni, prog));
 
-      const base = highIntent ? 0.011 : 0.0016;
-      const lift = 1 + 0.75 * Math.min(wa, 4) + 0.35 * Math.min(emails, 3) + 0.9 * Math.min(influencer, 2);
+      const base = highIntent ? 0.017 : 0.0026;
+      const lift = 1 + 1.1 * Math.min(wa, 3) + 0.5 * Math.min(emails, 2) + 0.9 * Math.min(influencer, 2);
       if (rand() < Math.min(0.5, base * lift * fade)) {
         qualifiedMs = day + timeOfDay();
         break;
@@ -220,9 +214,9 @@ export function generateDataset({
 
     if (qualifiedMs !== null && qualifiedMs <= endMs) {
       // Intent shows up as a brand search right before qualifying.
-      if (rand() < (highIntent ? 0.42 : 0.22)) {
+      if (rand() < (highIntent ? 0.3 : 0.15)) {
         const ms = qualifiedMs - Math.floor((0.1 + rand() * 2) * DAY);
-        if (ms > createdMs) push(ms, URLS.google_brand(rand, uni, prog), "lead_submit");
+        if (ms > createdMs) push(ms, URLS.google_brand(rand, uni, prog));
       }
     } else {
       qualifiedMs = null;
@@ -238,22 +232,22 @@ export function generateDataset({
         const day = qDay + d * DAY;
         if (day > endMs) break;
         const week = 10 + Math.ceil(d / 7);
-        if (rand() < (highIntent ? 0.045 : 0.02) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week), "click")) postWa++;
-        if (rand() < (highIntent ? 0.02 : 0.01) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week), "click")) postEmail++;
-        if (rand() < 0.004) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week), "click");
-        if (rand() < 0.003) push(day + timeOfDay(), URLS.meta(rand, uni, prog), "lead_submit");
-        if (rand() < 0.003) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, prog), "lead_submit");
+        if (rand() < (highIntent ? 0.012 : 0.004) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week))) postWa++;
+        if (rand() < (highIntent ? 0.005 : 0.002) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week))) postEmail++;
+        if (rand() < 0.0008) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week));
+        if (rand() < 0.001) push(day + timeOfDay(), URLS.meta(rand, uni, prog));
+        if (rand() < 0.001) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, prog));
 
-        const base = highIntent ? 0.0042 : 0.001;
-        const lift = 1 + 0.7 * Math.min(postWa, 3) + 0.3 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
+        const base = highIntent ? 0.0075 : 0.0018;
+        const lift = 1 + 1.0 * Math.min(postWa, 2) + 0.4 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
         if (rand() < Math.min(0.5, base * lift)) {
           enrolledMs = day + timeOfDay();
           break;
         }
       }
-      if (enrolledMs !== null && rand() < (highIntent ? 0.35 : 0.2)) {
+      if (enrolledMs !== null && rand() < (highIntent ? 0.3 : 0.15)) {
         const ms = enrolledMs - Math.floor((0.1 + rand() * 1.5) * DAY);
-        if (ms > qualifiedMs) push(ms, URLS.google_brand(rand, uni, prog), "lead_submit");
+        if (ms > qualifiedMs) push(ms, URLS.google_brand(rand, uni, prog));
       }
     }
 

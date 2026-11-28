@@ -1,5 +1,5 @@
 // Builds the default demo dataset and writes:
-//   data/example-touches.csv, data/example-leads.csv – first 200 leads, to show the
+//   data/example-enquiries.csv, data/example-leads.csv – first 200 leads, to show the
 //                                                     upload format (the app generates the full sample itself)
 //   data/paths.csv                                  – path table for ChannelAttribution
 //   data/js-results.json                            – this repo's model output
@@ -12,7 +12,7 @@ import { toCsv } from "../src/csv.js";
 
 const ds = generateDataset({});
 const exampleIds = new Set(ds.leads.slice(0, 200).map((l) => l.lead_id));
-writeFileSync("data/example-touches.csv", toCsv(ds.touches.filter((t) => exampleIds.has(t.lead_id)), ["lead_id", "timestamp", "url", "touch_type", "referrer"]));
+writeFileSync("data/example-enquiries.csv", toCsv(ds.touches.filter((t) => exampleIds.has(t.lead_id)), ["lead_id", "timestamp", "url", "referrer"]));
 writeFileSync("data/example-leads.csv", toCsv(ds.leads.slice(0, 200), ["lead_id", "university", "created_at", "enrolled_at"]));
 
 const byLead = prepareTouches(ds.touches, DEFAULT_SETTINGS);

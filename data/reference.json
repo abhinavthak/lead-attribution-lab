@@ -1,93 +1,93 @@
 {
   "package": "ChannelAttribution 2.2.5",
-  "total_conversions": 574,
+  "total_conversions": 737,
   "order_1": {
     "markov": {
-      "direct": 28.736232641156242,
-      "instagram_influencer": 31.03513125244874,
-      "whatsapp": 126.13956728048409,
-      "email": 81.68586478603457,
-      "meta_paid_social": 73.6147316181272,
-      "google_cpc": 143.75612729093203,
-      "google_organic": 58.097165991902834,
-      "sms": 30.935179138914286
+      "google_cpc": 294.9297154590789,
+      "email": 59.842065121736574,
+      "whatsapp": 146.36227632736873,
+      "google_organic": 54.65344675858023,
+      "meta_paid_social": 85.95811088295687,
+      "instagram_influencer": 48.297389263713704,
+      "direct": 31.91000293341156,
+      "sms": 15.046993253153417
     },
     "removal_effects": {
-      "direct": 0.15519568151147098,
-      "instagram_influencer": 0.16761133603238867,
-      "whatsapp": 0.6812415654520918,
-      "email": 0.44116059379217276,
-      "meta_paid_social": 0.39757085020242916,
-      "google_cpc": 0.7763832658569501,
-      "google_organic": 0.31376518218623484,
-      "sms": 0.16707152496626182
+      "google_cpc": 0.7009557085602713,
+      "email": 0.14222587606618026,
+      "whatsapp": 0.34785736306648857,
+      "google_organic": 0.1298941527078409,
+      "meta_paid_social": 0.20429555030315485,
+      "instagram_influencer": 0.11478779159387524,
+      "direct": 0.07584009865378687,
+      "sms": 0.03576199773918405
     },
-    "max_share_diff_pp": 0.2849728387023376
+    "max_share_diff_pp": 0.23464696172776045
   },
   "order_2": {
     "markov": {
-      "direct": 25.45674461467573,
-      "instagram_influencer": 30.10728410705372,
-      "whatsapp": 139.7365894866183,
-      "email": 92.68018277464193,
-      "meta_paid_social": 65.6144837384326,
-      "google_cpc": 135.17421188035172,
-      "google_organic": 54.836693161310144,
-      "sms": 30.39381023691587
+      "google_cpc": 249.30401737242127,
+      "email": 68.20032573289903,
+      "whatsapp": 172.11943539630838,
+      "google_organic": 51.17752442996743,
+      "meta_paid_social": 94.60749185667751,
+      "instagram_influencer": 56.524429967426705,
+      "direct": 30.699239956568945,
+      "sms": 14.367535287730727
     },
     "removal_effects": {
-      "direct": 0.15443241075010028,
-      "instagram_influencer": 0.1826447386014173,
-      "whatsapp": 0.8477069126888621,
-      "email": 0.5622409413023132,
-      "meta_paid_social": 0.3980478673619468,
-      "google_cpc": 0.8200294156972857,
-      "google_organic": 0.33266479475865757,
-      "sms": 0.18438293889557428
+      "google_cpc": 0.7111433907449678,
+      "email": 0.19454243619008094,
+      "whatsapp": 0.49097323096078027,
+      "google_organic": 0.14598464411703674,
+      "meta_paid_social": 0.26986926748288026,
+      "instagram_influencer": 0.16123677111433907,
+      "direct": 0.08757003527702843,
+      "sms": 0.040983606557377046
     },
-    "max_share_diff_pp": 0.22067304220441564
+    "max_share_diff_pp": 0.36933028068019524
   },
   "order_3": {
     "markov": {
-      "direct": 22.869300225733635,
-      "instagram_influencer": 28.181715575620768,
-      "whatsapp": 144.66613995485326,
-      "email": 98.68999247554552,
-      "meta_paid_social": 67.26899924755456,
-      "google_cpc": 133.02633559066967,
-      "google_organic": 51.67727614747931,
-      "sms": 27.620240782543267
+      "google_cpc": 244.8219675262655,
+      "email": 73.207258834766,
+      "whatsapp": 173.0929321872015,
+      "google_organic": 49.098137535816626,
+      "meta_paid_social": 96.6476599808978,
+      "instagram_influencer": 56.665234001910214,
+      "direct": 27.875071633237823,
+      "sms": 15.591738299904488
     },
     "removal_effects": {
-      "direct": 0.14283787429188022,
-      "instagram_influencer": 0.17601834367413002,
-      "whatsapp": 0.9035608308605341,
-      "email": 0.6164014027515511,
-      "meta_paid_social": 0.42015106555165904,
-      "google_cpc": 0.8308605341246291,
-      "google_organic": 0.32276773671432424,
-      "sms": 0.17251146479633125
+      "google_cpc": 0.7178534571723426,
+      "email": 0.21465428276573786,
+      "whatsapp": 0.5075335397316821,
+      "google_organic": 0.14396284829721362,
+      "meta_paid_social": 0.2833849329205366,
+      "instagram_influencer": 0.16615067079463364,
+      "direct": 0.08173374613003095,
+      "sms": 0.0457172342621259
     },
-    "max_share_diff_pp": 0.18004593634031174
+    "max_share_diff_pp": 0.0974195964099831
   },
   "first": {
-    "direct": 66.0,
-    "instagram_influencer": 45.0,
-    "whatsapp": 2.0,
-    "email": 0.0,
-    "meta_paid_social": 135.0,
-    "google_cpc": 182.0,
-    "google_organic": 144.0,
+    "google_cpc": 287.0,
+    "email": 1.0,
+    "whatsapp": 1.0,
+    "google_organic": 111.0,
+    "meta_paid_social": 182.0,
+    "instagram_influencer": 94.0,
+    "direct": 61.0,
     "sms": 0.0
   },
   "last": {
-    "direct": 0.0,
-    "instagram_influencer": 4.0,
-    "whatsapp": 236.0,
-    "email": 83.0,
-    "meta_paid_social": 11.0,
-    "google_cpc": 218.0,
-    "google_organic": 2.0,
-    "sms": 20.0
+    "google_cpc": 352.0,
+    "email": 63.0,
+    "whatsapp": 213.0,
+    "google_organic": 17.0,
+    "meta_paid_social": 38.0,
+    "instagram_influencer": 28.0,
+    "direct": 14.0,
+    "sms": 12.0
   }
 }

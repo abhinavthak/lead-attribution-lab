@@ -111,18 +111,18 @@ test("reconciliation makes lead-level sums equal channel-level totals", () => {
   close(sum(fixed, "B"), 0.8);
 });
 
-test("pipeline: lookback, conversion cut-off, re-engagement labels", () => {
+test("pipeline: every row is an enquiry; lookback, enrolment cut-off, labels", () => {
   const touches = [
-    { lead_id: "L1", timestamp: "2026-05-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
-    { lead_id: "L1", timestamp: "2026-09-01T10:00:00+05:30", url: "https://x.example/a?utm_source=whatsapp&utm_medium=reengagement", touch_type: "click" },
-    { lead_id: "L1", timestamp: "2026-09-20T10:00:00+05:30", url: "https://x.example/a?gclid=2", touch_type: "lead_submit" },
-    { lead_id: "L1", timestamp: "2026-10-01T10:00:00+05:30", url: "https://x.example/a?gclid=3", touch_type: "lead_submit" },
-    { lead_id: "L1", timestamp: "2026-10-20T10:00:00+05:30", url: "https://x.example/a?gclid=4", touch_type: "lead_submit" },
+    { lead_id: "L1", timestamp: "2026-05-01T10:00:00+05:30", url: "https://x.example/a?gclid=1" },
+    { lead_id: "L1", timestamp: "2026-09-01T10:00:00+05:30", url: "https://x.example/a?utm_source=whatsapp&utm_medium=reengagement" },
+    { lead_id: "L1", timestamp: "2026-09-20T10:00:00+05:30", url: "https://x.example/a?gclid=2" },
+    { lead_id: "L1", timestamp: "2026-10-01T10:00:00+05:30", url: "https://x.example/a?gclid=3" },
+    { lead_id: "L1", timestamp: "2026-10-20T10:00:00+05:30", url: "https://x.example/a?gclid=4" },
   ];
   const leads = [{ lead_id: "L1", enrolled_at: "2026-10-05T10:00:00+05:30" }];
   const settings = { ...DEFAULT_SETTINGS, lookbackDays: 90, minLeadAgeDays: 0 };
   const byLead = prepareTouches(touches, settings);
-  assert.deepEqual(byLead.get("L1").map((t) => t.label), ["new_lead", "click", "reacquired", "reengagement", "reengagement"]);
+  assert.deepEqual(byLead.get("L1").map((t) => t.label), ["new_lead", "reacquired", "reengagement", "reengagement", "reengagement"]);
   const { journeys } = buildJourneys(byLead, leads, settings);
   // May touch is outside 90 days; Oct 20 is after conversion.
   assert.deepEqual(journeys[0].steps.map((s) => s.channel), ["whatsapp", "google_cpc"]);

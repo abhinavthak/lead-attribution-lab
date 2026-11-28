@@ -28,18 +28,22 @@ export function toMs(ts) {
   return Number.isNaN(ms) ? null : ms;
 }
 
-// Parse and label every touch once; the result does not depend on the
+// Every row is an enquiry: a lead lands on a page and submits the enquiry
+// form, and the landing URL is recorded. There is no click or visit data, so
+// a nurture message only shows up when it leads to an enquiry.
+//
+// Parse and label every enquiry once; the result does not depend on the
 // window settings, so it can be cached while those change.
 export function prepareTouches(touches, settings) {
   const byLead = new Map();
   for (const t of touches) {
     // Counsellor calls are a sales action, not a marketing channel: not modelled.
+    // (Only relevant if an export happens to include them.)
     if ((t.touch_type ?? "").toLowerCase() === "call") continue;
     const ms = toMs(t.timestamp);
     if (ms === null) continue;
     const parsed = parseTouch(t.url, {
       referrer: t.referrer,
-      touchType: t.touch_type,
       splitBrand: settings.splitBrand,
     });
     const row = { ...t, ms, ...parsed };
@@ -53,13 +57,11 @@ export function prepareTouches(touches, settings) {
   return byLead;
 }
 
+// First enquiry = new lead; later ones are re-engagements if they come
+// within the window of the previous enquiry, otherwise re-acquisitions.
 function labelSubmits(list, reengagementDays) {
   let previousSubmit = null;
   for (const t of list) {
-    if (t.touch_type !== "lead_submit") {
-      t.label = t.touch_type ?? "visit";
-      continue;
-    }
     if (previousSubmit === null) t.label = "new_lead";
     else if (t.ms - previousSubmit <= reengagementDays * DAY) t.label = "reengagement";
     else t.label = "reacquired";
@@ -90,7 +92,7 @@ export function buildJourneys(byLead, leads, settings) {
 
   for (const lead of leads) {
     const all = byLead.get(lead.lead_id) ?? [];
-    const createdMs = toMs(lead.created_at) ?? all.find((t) => t.touch_type === "lead_submit")?.ms ?? all[0]?.ms ?? null;
+    const createdMs = toMs(lead.created_at) ?? all[0]?.ms ?? null;
     if (minAge > 0 && createdMs !== null && createdMs > cutoff) {
       immature++;
       continue;
@@ -149,12 +151,11 @@ export function pathTable(journeys) {
   return [...table.values()];
 }
 
-// Share of paid lead submits that came from leads who already existed.
+// Share of paid enquiries that came from leads who already existed.
 export function reengagementStats(byLead) {
   const out = { paidSubmits: 0, paidNew: 0, paidReengagement: 0, paidReacquired: 0 };
   for (const list of byLead.values()) {
     for (const t of list) {
-      if (t.touch_type !== "lead_submit") continue;
       if (!t.channel.startsWith("google_cpc") && t.channel !== "meta_paid_social") continue;
       out.paidSubmits++;
       if (t.label === "new_lead") out.paidNew++;

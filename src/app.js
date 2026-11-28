@@ -302,20 +302,18 @@ function runTry() {
   let guessed = 0;
   const base = Date.parse("2026-09-01T12:00:00+05:30");
   lines.forEach((line, i) => {
-    const m = line.match(/^([^,]*?),\s*(\S+)(?:\s*,\s*(\w+))?\s*$/);
+    const m = line.match(/^([^,]*?),\s*(\S+)/);
     let ts;
     let url;
-    let type = "lead_submit";
     if (m && toMs(normaliseTs(m[1])) !== null) {
       ts = normaliseTs(m[1]);
       url = m[2];
-      if (m[3]) type = m[3].toLowerCase();
     } else {
       guessed++;
       ts = new Date(base + i * 86400000).toISOString();
       url = line.replace(/^,\s*/, "");
     }
-    touches.push({ lead_id: "PASTED", timestamp: ts, url, touch_type: type, referrer: "" });
+    touches.push({ lead_id: "PASTED", timestamp: ts, url, referrer: "" });
   });
   if (touches.length === 0) {
     $("#try-output").innerHTML = `<p class="muted">Paste at least one line.</p>`;
@@ -449,7 +447,7 @@ function renderMethod() {
     <p>The internal <code>source</code> param holds the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down; the model only sees the channel.</p>
     <h3>2. From touches to journeys</h3>
     <ul>
-      <li>The conversion is <b>enrolment</b>. Lead submits, nurture clicks and visits are touches, so a re-submit through paid stays inside the same journey.</li>
+      <li>The conversion is <b>enrolment</b>. Every touch is an <b>enquiry</b>: the lead submits the enquiry form and the landing URL is recorded. There is no click or visit data, so WhatsApp, email and SMS only appear when a message leads to a new enquiry. A re-enquiry through paid stays inside the same journey.</li>
       <li>Leads created within the minimum lead age (default 60 days) of the export date are left out. They haven't had time to enrol yet, and counting them as failed journeys would make every channel look weaker.</li>
       <li>Only touches in the lookback window before the conversion count. For leads that never converted, the window ends at their last touch.</li>
       <li>Consecutive touches from the same channel are merged into one step.</li>
@@ -466,17 +464,18 @@ function renderMethod() {
     <h3>What Markov can't tell you</h3>
     <p>Markov measures how much conversions depend on a channel being in the path, not what the channel caused. In the sample data, brand search appears just before enrolment because the lead already intended to enrol, and Markov still credits it. Use holdout tests to prove incrementality before moving budget.</p>
     <h3>Upload format</h3>
-    <p><code>touches.csv</code> – one row per touch:</p>
-    <pre class="code">lead_id,timestamp,url,touch_type,referrer
-L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&amp;gclid=…,lead_submit,
-L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_medium=reengagement,click,</pre>
-    <p><code>touch_type</code> is one of <code>lead_submit</code>, <code>click</code>, <code>visit</code>. <code>referrer</code> is optional. Rows with <code>touch_type</code> = <code>call</code> are ignored: counsellor calls are a sales action, not a marketing channel, so they are not credited.</p>
+    <p><code>enquiries.csv</code> – one row per enquiry form submission:</p>
+    <pre class="code">lead_id,timestamp,url,referrer
+L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&amp;gclid=…,
+L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_medium=reengagement,
+L-10001,2026-10-02T09:12:00+05:30,https://…/online-mba,https://www.google.com/</pre>
+    <p><code>referrer</code> is optional but worth capturing as a hidden form field: without it, an organic-search enquiry with no UTMs looks the same as a direct one. Counsellor calls are not modelled; if the export has a <code>touch_type</code> column, rows marked <code>call</code> are ignored.</p>
     <p><code>leads.csv</code> – one row per lead, including leads that never enrolled (blank dates):</p>
     <pre class="code">lead_id,university,created_at,enrolled_at
 L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30</pre>
     <p><code>created_at</code> drives the minimum-lead-age filter.</p>
     <h3>About the sample data</h3>
-    <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp and email clicks and influencer touches raise the chance of qualifying; WhatsApp and email after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
+    <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp and email re-enquiries and influencer enquiries raise the chance of qualifying; WhatsApp and email re-enquiries after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
 }
 
 // ---------------------------------------------------------------- downloads
@@ -526,7 +525,7 @@ function leadLevelJson() {
     path_collapsed: j.steps.map((s) => s.channel),
     touches: j.touches.map((t, i) => ({
       seq: i + 1, timestamp: t.timestamp, channel: t.channel, utm_source: t.source, utm_medium: t.medium,
-      campaign: t.tags.campaign, program: t.tags.program, touch_type: t.touch_type, label: t.label,
+      campaign: t.tags.campaign, program: t.tags.program, label: t.label,
       credit: Math.round(credits[i] * 10000) / 10000,
     })),
     model: state.settings.reconcile ? "markov_removal_weighted_reconciled" : "markov_removal_weighted",
@@ -536,7 +535,7 @@ function leadLevelJson() {
 function onDownload(kind) {
   if (kind === "channel") download("channel-level.json", JSON.stringify(channelLevelJson(), null, 2), "application/json");
   if (kind === "lead") download("lead-level.json", JSON.stringify(leadLevelJson(), null, 2), "application/json");
-  if (kind === "touches") download("touches.csv", toCsv(state.data.touches, ["lead_id", "timestamp", "url", "touch_type", "referrer"]), "text/csv");
+  if (kind === "touches") download("enquiries.csv", toCsv(state.data.touches, ["lead_id", "timestamp", "url", "referrer"]), "text/csv");
   if (kind === "leads") download("leads.csv", toCsv(state.data.leads, ["lead_id", "university", "created_at", "enrolled_at"]), "text/csv");
 }
 
@@ -694,7 +693,7 @@ function wire() {
     const tf = $("#d-touches").files[0];
     const lf = $("#d-leads").files[0];
     if (!tf || !lf) {
-      $("#error").textContent = "Choose both touches.csv and leads.csv.";
+      $("#error").textContent = "Choose both enquiries.csv and leads.csv.";
       $("#error").classList.remove("hidden");
       return;
     }
@@ -702,11 +701,10 @@ function wire() {
     const leads = parseCsv(await lf.text());
     const missing = ["lead_id", "timestamp", "url"].filter((c) => !(touches[0] && c in touches[0]));
     if (missing.length || !(leads[0] && "lead_id" in leads[0])) {
-      $("#error").textContent = `Unexpected columns. touches.csv needs lead_id, timestamp, url (missing: ${missing.join(", ") || "none"}); leads.csv needs lead_id, created_at and enrolled_at.`;
+      $("#error").textContent = `Unexpected columns. enquiries.csv needs lead_id, timestamp, url (missing: ${missing.join(", ") || "none"}); leads.csv needs lead_id, created_at and enrolled_at.`;
       $("#error").classList.remove("hidden");
       return;
     }
-    touches.forEach((t) => (t.touch_type = (t.touch_type || "lead_submit").toLowerCase()));
     setData({ touches, leads, meta: {}, label: `${tf.name} · ${fmtInt(leads.length)} leads`, isSample: false });
   });
 

@@ -54,7 +54,7 @@
 
         <div class="setting">
           <div class="setting-row"><span class="label">Conversion</span><span class="badge badge-green">Enrolment</span></div>
-          <span class="hint">Lead submits, nurture clicks and visits are touches. Counsellor calls are not modelled. Leads that never enrol are the failed journeys.</span>
+          <span class="hint">Every touch is an enquiry form submission. WhatsApp, email and SMS count when they lead to an enquiry. Leads that never enrol are the failed journeys.</span>
         </div>
 
         <div class="setting">
@@ -93,7 +93,7 @@
         <div class="setting">
           <div class="setting-row"><label for="s-collapse">Merge repeated touches</label>
             <span class="switch"><input type="checkbox" id="s-collapse" data-setting="collapseRepeats" /><span></span></span></div>
-          <span class="hint">Five WhatsApp clicks in a row count as one step.</span>
+          <span class="hint">Back-to-back enquiries from the same channel count as one step.</span>
         </div>
         <div class="setting">
           <div class="setting-row"><label for="s-brand">Split brand search</label>
@@ -130,7 +130,7 @@
         <div class="setting">
           <span class="label">Your export</span>
           <div class="drop">
-            <label class="small" for="d-touches">touches.csv</label>
+            <label class="small" for="d-touches">enquiries.csv</label>
             <input type="file" id="d-touches" accept=".csv,text/csv" />
             <label class="small" for="d-leads">leads.csv</label>
             <input type="file" id="d-leads" accept=".csv,text/csv" />
@@ -143,7 +143,7 @@
           <div class="download-grid">
             <button class="btn btn-tertiary" data-download="channel">Channel-level JSON</button>
             <button class="btn btn-tertiary" data-download="lead">Lead-level JSON</button>
-            <button class="btn btn-tertiary" data-download="touches">touches.csv</button>
+            <button class="btn btn-tertiary" data-download="touches">enquiries.csv</button>
             <button class="btn btn-tertiary" data-download="leads">leads.csv</button>
           </div>
         </div>
@@ -211,7 +211,7 @@
       <!-- Try your URLs -->
       <section data-panel="try" class="stack hidden">
         <section class="card">
-          <div class="card-head"><div><h2>Paste a lead's URL dump</h2><p>One touch per line: <code>timestamp, url</code>, with an optional third field for the touch type (<code>lead_submit</code>, <code>click</code>, <code>visit</code>). Nothing leaves your browser.</p></div></div>
+          <div class="card-head"><div><h2>Paste a lead's enquiry URLs</h2><p>One enquiry per line: <code>timestamp, url</code>. Nothing leaves your browser.</p></div></div>
           <textarea id="try-input" spellcheck="false" aria-label="Touches, one per line"></textarea>
           <div class="grid-2" style="margin-top:12px; align-items:end">
             <div class="setting" style="padding:0;border:0">
