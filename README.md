@@ -21,14 +21,16 @@ Everything runs in the browser. Nothing is uploaded.
 - **Validation**: the in-browser Markov and heuristic models compared with the reference [`ChannelAttribution`](https://pypi.org/project/ChannelAttribution/) Python package.
 - **Downloads**: channel-level and lead-level JSON, plus the sample CSVs.
 
-Settings: conversion event (qualified lead or enrolment), lookback window, re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+**The conversion is enrolment.** Lead submits, counsellor calls and nurture clicks are touches, and leads that never enrol are the failed journeys Markov learns from. Leads created within 60 days of the export date are left out by default, because they haven't had time to enrol yet.
+
+Settings: conversion event (enrolment, or qualified lead), minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
 
 ## Are these real models?
 
 Yes. `src/models.js` implements ChannelAttribution's definitions:
 
 - Markov builds a k-order transition graph with `(start)`, `(conversion)` and `(null)` states. It computes P(conversion | start), then removes each channel in turn and measures the drop. That drop is the removal effect, and credit is proportional to it. ChannelAttribution estimates these probabilities by simulation; this code solves the absorbing chain exactly.
-- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if any heuristic differs at all. Current result: at most **0.17 points** for Markov orders 1–3, and an exact match for first, last and linear. CI runs this check on every push.
+- `scripts/reference_channelattribution.py` runs ChannelAttribution 2.2.5 on the same path table and fails if any channel's Markov share differs by more than 1 point, or if any heuristic differs at all. Current result: at most **0.20 points** for Markov orders 1–3, and an exact match for first, last and linear. CI runs this check on every push.
 
 ## Run it locally
 
@@ -59,11 +61,11 @@ L-10001,2026-09-21T10:05:00+05:30,,call,
 
 `touch_type` is `lead_submit`, `click`, `visit` or `call`. `referrer` is optional.
 
-`leads.csv`, one row per lead, **including leads that never converted** (leave the dates blank):
+`leads.csv`, one row per lead, **including leads that never enrolled** (leave the dates blank). `created_at` is used for the minimum-lead-age filter; `qualified_at` is only needed if you switch the conversion to qualified lead. See `data/example-*.csv` for 200 sample leads.
 
 ```
 lead_id,university,created_at,qualified_at,enrolled_at
-L-10001,univa,2026-09-14T11:22:00+05:30,2026-11-27T11:00:00+05:30,
+L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-02T11:00:00+05:30,2026-10-27T16:30:00+05:30
 ```
 
 ## How a URL becomes a channel
@@ -95,12 +97,12 @@ src/charts.js              SVG bar charts
 src/app.js                 UI
 scripts/                   export + ChannelAttribution comparison
 test/                      node:test unit tests
-data/                      sample export + reference results
+data/                      example export (200 leads) + reference results
 ```
 
 ## Caveats
 
-- **The sample data is synthetic.** It has a known pattern: WhatsApp, counsellor calls and influencer touches raise the chance of qualifying, while brand search mostly follows intent. Domains, IDs and campaign names are made up.
+- **The sample data is synthetic**: 10,000 leads, April–November 2026. It has a known pattern: WhatsApp, counsellor calls and influencer touches raise the chance of qualifying; follow-up calls and WhatsApp after qualification raise the chance of enrolling; brand search mostly follows intent. Domains, IDs and campaign names are made up.
 - **Markov shows dependence, not causation.** It still credits brand search that only shows up because the lead already intended to convert. Use holdout tests before moving budget.
 - **Data quality matters more than the model.** Untagged WhatsApp links or overwritten sources give a confident but wrong answer from every model.
 

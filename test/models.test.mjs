@@ -121,9 +121,10 @@ test("pipeline: lookback, conversion cut-off, re-engagement labels", () => {
     { lead_id: "L1", timestamp: "2026-10-20T10:00:00+05:30", url: "https://x.example/a?gclid=4", touch_type: "lead_submit" },
   ];
   const leads = [{ lead_id: "L1", qualified_at: "2026-10-05T10:00:00+05:30" }];
-  const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
+  const settings = { ...DEFAULT_SETTINGS, conversionEvent: "qualified", lookbackDays: 90, minLeadAgeDays: 0 };
+  const byLead = prepareTouches(touches, settings);
   assert.deepEqual(byLead.get("L1").map((t) => t.label), ["new_lead", "click", "reacquired", "reengagement", "reengagement"]);
-  const { journeys } = buildJourneys(byLead, leads, DEFAULT_SETTINGS);
+  const { journeys } = buildJourneys(byLead, leads, settings);
   // May touch is outside 90 days; Oct 20 is after conversion.
   assert.deepEqual(journeys[0].steps.map((s) => s.channel), ["whatsapp", "google_cpc"]);
   assert.equal(journeys[0].sourceOfRecord, "google_cpc");
@@ -132,4 +133,22 @@ test("pipeline: lookback, conversion cut-off, re-engagement labels", () => {
 test("CSV round trip with commas and quotes", () => {
   const rows = [{ a: "x,y", b: 'say "hi"' }];
   assert.deepEqual(parseCsv(toCsv(rows, ["a", "b"])), rows);
+});
+
+test("enrolment is the default conversion; recent leads are left out", () => {
+  assert.equal(DEFAULT_SETTINGS.conversionEvent, "enrolled");
+  const touches = [
+    { lead_id: "OLD", timestamp: "2026-08-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
+    { lead_id: "NEW", timestamp: "2026-11-20T10:00:00+05:30", url: "https://x.example/a?gclid=2", touch_type: "lead_submit" },
+  ];
+  const leads = [
+    { lead_id: "OLD", created_at: "2026-08-01T10:00:00+05:30", qualified_at: "2026-08-10T10:00:00+05:30", enrolled_at: "2026-09-01T10:00:00+05:30" },
+    { lead_id: "NEW", created_at: "2026-11-20T10:00:00+05:30", qualified_at: "", enrolled_at: "" },
+  ];
+  const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
+  const { journeys, immature } = buildJourneys(byLead, leads, DEFAULT_SETTINGS);
+  assert.equal(immature, 1);
+  assert.deepEqual(journeys.map((j) => j.lead_id), ["OLD"]);
+  assert.equal(journeys[0].converted, true);
+  assert.equal(journeys[0].conversionMs, Date.parse("2026-09-01T10:00:00+05:30"));
 });

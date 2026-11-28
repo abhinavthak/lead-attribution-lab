@@ -10,8 +10,11 @@ import { parseTouch } from "./parse.js";
 const DAY = 24 * 60 * 60 * 1000;
 
 export const DEFAULT_SETTINGS = {
-  conversionEvent: "qualified", // "qualified" | "enrolled"
-  lookbackDays: 90,
+  conversionEvent: "enrolled", // "enrolled" | "qualified"
+  lookbackDays: 120,
+  // Leads younger than this at export time are left out: they haven't had
+  // time to enrol yet, so counting them as failed journeys would bias Markov.
+  minLeadAgeDays: 60,
   reengagementDays: 45,
   collapseRepeats: true,
   includeCalls: true,
@@ -64,13 +67,35 @@ function labelSubmits(list, reengagementDays) {
   }
 }
 
+// Latest timestamp anywhere in the export, used as "today" for lead age.
+export function dataEndMs(byLead, leads) {
+  let end = -Infinity;
+  for (const list of byLead.values()) for (const t of list) end = Math.max(end, t.ms);
+  for (const lead of leads) {
+    for (const k of ["created_at", "qualified_at", "enrolled_at"]) {
+      const ms = toMs(lead[k]);
+      if (ms !== null) end = Math.max(end, ms);
+    }
+  }
+  return end;
+}
+
 export function buildJourneys(byLead, leads, settings) {
   const journeys = [];
   let dropped = 0;
+  let immature = 0;
   const convKey = settings.conversionEvent === "enrolled" ? "enrolled_at" : "qualified_at";
+  const minAge = settings.minLeadAgeDays ?? 0;
+  const end = minAge > 0 ? dataEndMs(byLead, leads) : Infinity;
+  const cutoff = end - minAge * DAY;
 
   for (const lead of leads) {
     const all = byLead.get(lead.lead_id) ?? [];
+    const createdMs = toMs(lead.created_at) ?? all.find((t) => t.touch_type === "lead_submit")?.ms ?? all[0]?.ms ?? null;
+    if (minAge > 0 && createdMs !== null && createdMs > cutoff) {
+      immature++;
+      continue;
+    }
     const convMs = toMs(lead[convKey]);
     const converted = convMs !== null;
 
@@ -98,7 +123,7 @@ export function buildJourneys(byLead, leads, settings) {
       steps: toSteps(inWindow, settings.collapseRepeats),
     });
   }
-  return { journeys, dropped };
+  return { journeys, dropped, immature, cutoffMs: minAge > 0 ? cutoff : null };
 }
 
 // Each step is one channel plus the indexes of the touches it covers.
