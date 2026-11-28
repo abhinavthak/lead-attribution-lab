@@ -241,25 +241,37 @@ function renderLeadList() {
   renderLeadDetail();
 }
 
-function creditTable(journey, credits, reconciled) {
+// Two separate tables for a converted lead: a per-channel summary, then the
+// per-enquiry detail. Mixing totals into the detail rows was confusing.
+function creditTables(journey, credits, reconciled) {
   const models = MODELS.map((m) => ({
     ...m,
     credits: m.id === "markov" && credits ? credits : touchCredits(journey, m.id, state.result.markov.removalEffects, state.settings.splitRule),
   }));
-  const rows = journey.touches
+  const head = (first) => `<thead><tr>${first}${models.map((m) => `<th class="num">${m.label}</th>`).join("")}</tr></thead>`;
+  const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+
+  // Per channel, in the order channels first appear in the journey.
+  const byChannel = new Map();
+  journey.touches.forEach((t, i) => {
+    if (!byChannel.has(t.channel)) byChannel.set(t.channel, { n: 0, credit: Object.fromEntries(models.map((m) => [m.id, 0])) });
+    const row = byChannel.get(t.channel);
+    row.n++;
+    models.forEach((m) => (row.credit[m.id] += m.credits[i]));
+  });
+  const channelRows = [...byChannel.entries()]
+    .map(([c, v]) => `<tr><td>${channelChip(c)}</td><td class="num muted">${v.n}</td>${models.map((m) => `<td class="num">${pct(v.credit[m.id])}</td>`).join("")}</tr>`)
+    .join("");
+  const totalRow = `<tr class="total"><td><b>Lead total</b>${reconciled ? ` <span class="small muted">· Markov scaled to channel totals</span>` : ""}</td><td class="num muted">${journey.touches.length}</td>${models.map((m) => `<td class="num"><b>${pct(sum(m.credits))}</b></td>`).join("")}</tr>`;
+  const summary = `<div class="table-wrap"><table>${head('<th>Channel</th><th class="num">Enquiries</th>')}<tbody>${channelRows}${totalRow}</tbody></table></div>`;
+
+  const enquiryRows = journey.touches
     .map((t, i) => `<tr><td class="num muted">${i + 1}</td><td>${channelChip(t.channel)}</td><td class="small campaign">${esc(t.tags.campaign ?? "—")}</td>${models.map((m) => `<td class="num">${pct(m.credits[i])}</td>`).join("")}</tr>`)
     .join("");
-  const byChannel = {};
-  journey.touches.forEach((t, i) => models.forEach((m) => {
-    byChannel[t.channel] ??= {};
-    byChannel[t.channel][m.id] = (byChannel[t.channel][m.id] ?? 0) + m.credits[i];
-  }));
-  const totals = Object.entries(byChannel)
-    .map(([c, v]) => `<tr><td></td><td>${channelChip(c)}</td><td class="muted small">channel total</td>${models.map((m) => `<td class="num"><b>${pct(v[m.id])}</b></td>`).join("")}</tr>`)
-    .join("");
-  const leadTotal = `<tr class="total"><td></td><td><b>Lead total</b></td><td class="muted small">${reconciled ? "Markov scaled to channel totals" : ""}</td>${models.map((m) => `<td class="num"><b>${pct(m.credits.reduce((a, b) => a + b, 0))}</b></td>`).join("")}</tr>`;
-  return `<div class="table-wrap"><table><thead><tr><th class="num">#</th><th>Channel</th><th>Campaign</th>${models.map((m) => `<th class="num">${m.label}</th>`).join("")}</tr></thead>
-    <tbody>${rows}${totals}${leadTotal}</tbody></table></div>`;
+  const detail = `<div class="table-wrap"><table>${head('<th class="num">#</th><th>Channel</th><th>Campaign</th>')}<tbody>${enquiryRows}</tbody></table></div>`;
+
+  return `<div class="eyebrow" style="margin:20px 0 8px">Credit by channel</div>${summary}
+    <div class="eyebrow" style="margin:20px 0 8px">Credit per enquiry</div>${detail}`;
 }
 
 function timeline(allTouches, journey) {
@@ -304,7 +316,7 @@ function leadDetailHtml(journey, allTouches, credits, extra = "", reconciled = f
     ${journey.converted ? `<span class="badge badge-green">Enrolled</span>` : `<span class="badge badge-grey">Not enrolled</span>`}</div>${statusGrid(journey.status)}`;
   const path = `<div class="eyebrow" style="margin-bottom:8px">Path the model sees</div>${pathChips(journey.steps.map((s) => s.channel), journey.converted)}`;
   const credit = journey.converted
-    ? `<div class="eyebrow" style="margin:20px 0 8px">Credit per enquiry</div>${creditTable(journey, credits, reconciled)}
+    ? `${creditTables(journey, credits, reconciled)}
        <p class="small muted" style="margin-top:8px">Drill-down only: lead-level credit explains this journey. Don't add it up across leads; channel totals come from the Overview.</p>`
     : `<div class="callout" style="margin-top:16px">This lead has not converted, so it earns no credit. It still matters: it is one of the failed paths Markov learns from.</div>`;
   return `${head}${extra}${path}<div class="eyebrow" style="margin:20px 0 8px">Timeline</div>${timeline(allTouches, journey)}${credit}`;
