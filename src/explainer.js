@@ -187,6 +187,7 @@ export function renderExplainer(el, r, { isSample, validationGap, markovOrder = 
 
   <div class="btn-row" style="justify-content:flex-end">
     <a class="btn btn-secondary" href="#leads" data-goto="leads">Explore a lead</a>
+    <a class="btn btn-secondary" href="#roles" data-goto="roles">What each channel is good at</a>
     <a class="btn btn-primary" href="#overview" data-goto="overview">See the full results</a>
   </div>`;
 }

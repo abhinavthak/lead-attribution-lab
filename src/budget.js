@@ -58,6 +58,16 @@ function loadSpend() {
   usingSample = true;
 }
 
+// Shared with the Channel roles tab.
+export function getSpend() {
+  if (spend === null) loadSpend();
+  return spend;
+}
+export function spendIsSample() {
+  if (spend === null) loadSpend();
+  return usingSample;
+}
+
 function saveSpend() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(spend));
@@ -163,7 +173,7 @@ export function renderBudget(el, r, ctx) {
     <div class="legend" id="bp-legend"></div>
     <div id="bp-chart"></div>
     <div id="bp-table" style="margin-top:16px"></div>
-    <p class="small muted" style="margin-top:8px">Action rule, on ${leadLabel}: <b>Scale (test)</b> if cost per enrolment is under 80% of the average across paid channels, <b>Review</b> if it's over 125%, otherwise <b>Hold</b>.</p>
+    <p class="small muted" style="margin-top:8px">“Best at” comes from the <a href="#roles" data-goto="roles">Channel roles</a> tab: judge a discovery channel on the leads it finds, not only on cost per enrolment. Action rule, on ${leadLabel}: <b>Scale (test)</b> if cost per enrolment is under 80% of the average across paid channels, <b>Review</b> if it's over 125%, otherwise <b>Hold</b>.</p>
   </section>
 
   <section class="card">
@@ -227,6 +237,13 @@ export function renderBudget(el, r, ctx) {
   updateOutputs(el);
 }
 
+const ROLE_BADGE = { discovery: ["badge-purple", "Discovery"], reengagement: ["badge-blue", "Re-engagement"], enrolment: ["badge-green", "Enrolment"] };
+function bestAt(r, channel) {
+  const row = r.roles?.rows.find((x) => x.channel === channel);
+  const [cls, label] = ROLE_BADGE[row?.bestAt] ?? ["badge-grey", "Balanced"];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
 function updateOutputs(el) {
   const { r, ctx, leadModel, leadLabel } = lastResult;
   const a = analyse(r, leadModel);
@@ -261,10 +278,10 @@ function updateOutputs(el) {
   const actionBadge = { scale: "badge-green", hold: "badge-grey", review: "badge-red" };
   const cell = (v) => (v === null ? "—" : rupees(v));
   el.querySelector("#bp-table").innerHTML = `<div class="table-wrap"><table>
-    <thead><tr><th>Paid channel</th><th class="num">Spend</th><th class="num">Enrolments (${leadLabel})</th><th class="num">Cost / enrolment · ${leadLabel}</th><th class="num">Cost / enrolment · Last touch</th><th class="num">vs average</th><th>Action</th></tr></thead>
+    <thead><tr><th>Paid channel</th><th>Best at</th><th class="num">Spend</th><th class="num">Enrolments (${leadLabel})</th><th class="num">Cost / enrolment · ${leadLabel}</th><th class="num">Cost / enrolment · Last touch</th><th class="num">vs average</th><th>Action</th></tr></thead>
     <tbody>${a.rows
       .map(
-        (row) => `<tr><td>${esc(channelLabel(row.channel))}</td><td class="num nowrap">${compact(row.spend)}</td><td class="num">${num(row.credit[leadModel], 1)}</td>
+        (row) => `<tr><td>${esc(channelLabel(row.channel))}</td><td>${bestAt(r, row.channel)}</td><td class="num nowrap">${compact(row.spend)}</td><td class="num">${num(row.credit[leadModel], 1)}</td>
         <td class="num bp-lead nowrap">${cell(row.cpe[leadModel])}</td><td class="num nowrap">${cell(row.cpe.last)}</td>
         <td class="num">${row.ratio === null ? "—" : `${Math.round(row.ratio * 100)}%`}</td>
         <td><span class="badge ${actionBadge[row.action.id]}">${row.action.label}</span>${row.lastNote ? `<div class="small muted" style="margin-top:4px">${row.lastNote}</div>` : ""}</td></tr>`,

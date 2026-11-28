@@ -240,3 +240,25 @@ test("lead-level credit is not scaled by default, so every lead adds up to 100%"
   res.rows.forEach((r) => close(r.credits.reduce((a, b) => a + b, 0), 1));
 });
 
+test("channel roles: discovery = New, re-engagement = returns (not duplicates), index vs volume", async () => {
+  const { computeRoles } = await import("../src/roles.js");
+  const rows = [
+    { lead_id: "A", timestamp: ist("08-01"), url: "https://x.example/?utm_source=facebook&utm_medium=paid_social" },
+    { lead_id: "A", timestamp: ist("08-01", "20:00"), url: "https://x.example/?gclid=1" },
+    { lead_id: "A", timestamp: ist("08-20"), url: "https://x.example/?utm_source=whatsapp&utm_medium=reengagement" },
+    { lead_id: "B", timestamp: ist("08-05"), url: "https://x.example/?gclid=2" },
+  ];
+  const settings = { ...DEFAULT_SETTINGS, minLeadAgeDays: 0 };
+  const byLead = prepareTouches(rows, settings);
+  const { journeys } = buildJourneys(byLead, [{ lead_id: "A", enrolled_at: ist("09-01") }, { lead_id: "B", enrolled_at: "" }], settings);
+  const credit = { markov: { whatsapp: 1 }, last: { whatsapp: 1 } };
+  const r = computeRoles({ byLead, journeys, credit, totalConversions: 1 });
+  const get = (c) => r.rows.find((x) => x.channel === c);
+  assert.equal(r.totals.newLeads, 2);
+  assert.equal(r.totals.returns, 1); // the 8-hour Google enquiry is a duplicate
+  assert.equal(get("whatsapp").reengagement, 1);
+  assert.equal(get("whatsapp").bestAt, "reengagement");
+  assert.equal(get("meta_paid_social").discovery, 0.5);
+  close(get("meta_paid_social").index.discovery, (0.5 / 0.25) * 100);
+});
+

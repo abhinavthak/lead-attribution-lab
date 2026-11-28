@@ -5,6 +5,8 @@ import { touchCredits, leadLevelMarkov } from "./leadCredit.js";
 import { generateDataset, SAMPLE_JOURNEY, DEFAULT_SAMPLE, TOUCH_COLUMNS, LEAD_COLUMNS } from "./synth.js";
 import { renderExplainer } from "./explainer.js";
 import { renderBudget } from "./budget.js";
+import { computeRoles } from "./roles.js";
+import { renderRoles } from "./rolesView.js";
 import { parseCsv, toCsv } from "./csv.js";
 import { groupedBarChart } from "./charts.js";
 
@@ -78,6 +80,7 @@ function compute() {
   }
   state.result = {
     byLead, journeys, dropped, immature, unknownTouches, endMs, cutoffMs, paths, markov, credit, leadLevel, channels, leadCreditById, journeyById,
+    roles: computeRoles({ byLead, journeys, credit, totalConversions: markov.totalConversions }),
     types: leadTypeStats(byLead),
     priorities: priorityStats(byLead, endMs),
     unmapped: [...byLead.values()].flat().filter((t) => t.channel === "unmapped").length,
@@ -624,6 +627,7 @@ function validationGap() {
 
 const renderers = {
   explain: () => renderExplainer($("#explain-body"), state.result, { isSample: state.data.isSample, validationGap: validationGap(), markovOrder: state.settings.markovOrder }),
+  roles: () => renderRoles($("#roles-body"), state.result),
   budget: () => renderBudget($("#budget-body"), state.result, { markovOrder: state.settings.markovOrder, color, fmtDate }),
   overview: () => { renderKpis(); renderInsights(); renderCredit(); renderRemoval(); renderLifecycle(); renderPaths(); renderGap(); },
   leads: renderLeadList,
@@ -640,7 +644,7 @@ function showTab(name) {
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
   document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== name));
   // The explainer and budget planner read best without the settings sidebar.
-  document.querySelector(".layout").classList.toggle("no-sidebar", name === "explain" || name === "budget");
+  document.querySelector(".layout").classList.toggle("no-sidebar", ["explain", "roles", "budget"].includes(name));
 }
 
 function renderActive() {
