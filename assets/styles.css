@@ -426,3 +426,26 @@ pre.code { background: var(--surface-dark); color: #f1f2ec; border-radius: var(-
 .small-list { margin-top: 0; gap: 6px; }
 .small-list li { font-size: 14px; }
 .ex-verdict { font-size: 14.5px; }
+
+/* ---------- Budget planner ---------- */
+.bp-steps { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bp-steps li { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; background: var(--surface-doc); border: 1px solid var(--hairline-soft); border-radius: 9999px; font-size: 14px; color: var(--ink); }
+.bp-steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 12px; }
+.bp-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.bp-input { display: grid; gap: 6px; font: 600 13.5px/1.3 var(--font); color: var(--ink); min-width: 0; }
+.bp-field { position: relative; display: block; }
+.bp-field i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--mute); font-size: 14px; pointer-events: none; }
+.bp-field input { padding-left: 26px; font-variant-numeric: tabular-nums; }
+td.bp-lead { background: var(--blue-soft); font-weight: 600; }
+.bp-whatif { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.bp-whatif label { display: grid; gap: 6px; font: 600 13.5px/1.3 var(--font); color: var(--ink); min-width: 180px; flex: 1 1 180px; }
+.bp-result { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bp-result div { padding: 14px 16px; background: var(--surface-doc); border: 1px solid var(--hairline-soft); border-radius: var(--radius); display: grid; gap: 2px; min-width: 0; }
+.bp-result span { font-size: 13px; color: var(--mute); }
+.bp-result b { font: 700 24px/1.2 var(--font); font-variant-numeric: tabular-nums; }
+.bp-result small { font-size: 12.5px; color: var(--mute); }
+@media (max-width: 640px) { .bp-result { grid-template-columns: minmax(0, 1fr); } }
+.nowrap { white-space: nowrap; }
+.bp-more { margin-top: 12px; }
+.bp-more summary { cursor: pointer; font-size: 14px; color: var(--link); }
+.bp-input small { font-weight: 400; font-size: 12.5px; }

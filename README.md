@@ -14,6 +14,7 @@ Everything runs in the browser. Nothing is uploaded.
 ## What's in the demo
 
 - **How it works**: a short, executive-friendly walkthrough with live headline numbers, how a journey is built, one lead credited four ways, why Markov, what changes from today, and the caveats.
+- **Budget planner**: for marketing managers. Enter spend per channel for the period (prefilled with sample figures, saved in the browser) to get cost per enrolment under the lead model (Markov, or U-shaped when Markov isn't stable) vs last touch, a Scale / Hold / Review suggestion per paid channel, and a "what if we move budget" estimate to size a test. WhatsApp, email and SMS are shown separately: their spend is a platform cost and they only reach existing leads, so they're left out of averages, actions and the what-if.
 - **Overview**: credit by channel under each model, Markov removal effects, enquiries by lead type, leads by priority, the most common journeys, and notes on where the models disagree.
 - **Lead explorer**: any lead's original source, journey first-touch and last-touch, lead type and priority, its timeline (including earlier journeys and failed captures) and the credit each enquiry gets.
 - **Try your URLs**: paste a lead's enquiry URLs (`timestamp, url` per line) to see how each is mapped, typed and credited.

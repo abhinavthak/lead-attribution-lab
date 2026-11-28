@@ -3,9 +3,9 @@
 // the rest of the app.
 
 import { channelLabel } from "./parse.js";
-import { LEAD_TYPES, toSteps, pathTable } from "./pipeline.js";
+import { LEAD_TYPES, toSteps } from "./pipeline.js";
 import { touchCredits } from "./leadCredit.js";
-import { markovModel } from "./models.js";
+import { stabilityCheck } from "./stability.js";
 
 const OWNED = ["whatsapp", "email", "sms"];
 const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
@@ -13,23 +13,6 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 // The example journey used to show "one lead, four answers".
 const EXAMPLE = ["meta_paid_social", "whatsapp", "google_cpc"];
-
-// Same check as the Stability tab: Markov on two random halves of the leads.
-// If any channel's share moves by more than 5 points, there isn't enough data.
-function stabilityCheck(r, order) {
-  const hash = (s) => {
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-    return h >>> 0;
-  };
-  const a = markovModel(pathTable(r.journeys.filter((j) => hash(j.lead_id) % 2 === 0)), order);
-  const b = markovModel(pathTable(r.journeys.filter((j) => hash(j.lead_id) % 2 === 1)), order);
-  let worst = 0;
-  for (const c of new Set([...Object.keys(a.shares), ...Object.keys(b.shares)])) {
-    worst = Math.max(worst, Math.abs((a.shares[c] ?? 0) - (b.shares[c] ?? 0)));
-  }
-  return { worst, stable: worst <= 0.05 };
-}
 
 function shareOf(r, model, channels) {
   const total = r.markov.totalConversions || 1;
@@ -56,7 +39,7 @@ export function renderExplainer(el, r, { isSample, validationGap, markovOrder = 
     { id: "markov", label: "Markov", says: "Each channel gets credit for how much enrolments depend on it." },
   ].map((m) => ({ ...m, credits: touchCredits(journey, m.id, r.markov.removalEffects, "step") }));
 
-  const stability = stabilityCheck(r, markovOrder);
+  const stability = stabilityCheck(r.journeys, markovOrder);
   const nurtureU = shareOf(r, "ushaped", OWNED);
   const uExample = models.find((m) => m.id === "ushaped").credits;
   const lead = stability.stable

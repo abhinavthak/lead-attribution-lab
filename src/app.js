@@ -4,6 +4,7 @@ import { MODELS, runAllModels, markovModel } from "./models.js";
 import { touchCredits, leadLevelMarkov } from "./leadCredit.js";
 import { generateDataset, SAMPLE_JOURNEY, DEFAULT_SAMPLE, TOUCH_COLUMNS, LEAD_COLUMNS } from "./synth.js";
 import { renderExplainer } from "./explainer.js";
+import { renderBudget } from "./budget.js";
 import { parseCsv, toCsv } from "./csv.js";
 import { groupedBarChart } from "./charts.js";
 
@@ -623,6 +624,7 @@ function validationGap() {
 
 const renderers = {
   explain: () => renderExplainer($("#explain-body"), state.result, { isSample: state.data.isSample, validationGap: validationGap(), markovOrder: state.settings.markovOrder }),
+  budget: () => renderBudget($("#budget-body"), state.result, { markovOrder: state.settings.markovOrder, color, fmtDate }),
   overview: () => { renderKpis(); renderInsights(); renderCredit(); renderRemoval(); renderLifecycle(); renderPaths(); renderGap(); },
   leads: renderLeadList,
   try: runTry,
@@ -637,8 +639,8 @@ function showTab(name) {
   activeTab = name;
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
   document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== name));
-  // The executive explainer reads best without the settings sidebar.
-  document.querySelector(".layout").classList.toggle("no-sidebar", name === "explain");
+  // The explainer and budget planner read best without the settings sidebar.
+  document.querySelector(".layout").classList.toggle("no-sidebar", name === "explain" || name === "budget");
 }
 
 function renderActive() {
