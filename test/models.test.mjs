@@ -72,7 +72,6 @@ test("URL parsing: placeholders dropped, media=Instagram → influencer, referre
   assert.equal(parseTouch("https://x.example/online-mba", { referrer: "https://www.google.com/" }).channel, "google_organic");
   assert.equal(parseTouch("https://x.example/online-mba").channel, "direct");
   assert.equal(parseTouch("https://x.example/?utm_source=whatsapp&utm_medium=nurture").channel, "whatsapp");
-  assert.equal(parseTouch("", { touchType: "call" }).channel, "counsellor_call");
 });
 
 test("brand split uses the campaign name", () => {
@@ -163,4 +162,16 @@ test("Markov lead credit falls back to an equal split when no channel has a remo
 
 test("linear is not a model any more", () => {
   assert.throws(() => positionWeights("linear", 3));
+});
+
+test("counsellor calls are not modelled", () => {
+  const touches = [
+    { lead_id: "L1", timestamp: "2026-08-01T10:00:00+05:30", url: "https://x.example/a?gclid=1", touch_type: "lead_submit" },
+    { lead_id: "L1", timestamp: "2026-08-02T10:00:00+05:30", url: "", touch_type: "call" },
+    { lead_id: "L1", timestamp: "2026-08-03T10:00:00+05:30", url: "", touch_type: "CALL" },
+    { lead_id: "L1", timestamp: "2026-08-04T10:00:00+05:30", url: "https://x.example/?utm_source=whatsapp&utm_medium=reengagement", touch_type: "click" },
+  ];
+  const byLead = prepareTouches(touches, DEFAULT_SETTINGS);
+  assert.deepEqual(byLead.get("L1").map((t) => t.channel), ["google_cpc", "whatsapp"]);
+  assert.equal("includeCalls" in DEFAULT_SETTINGS, false);
 });

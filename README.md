@@ -20,9 +20,9 @@ Everything runs in the browser. Nothing is uploaded.
 - **Validation**: the in-browser Markov and heuristic models compared with the reference [`ChannelAttribution`](https://pypi.org/project/ChannelAttribution/) Python package.
 - **Downloads**: channel-level and lead-level JSON, plus the sample CSVs.
 
-**The conversion is enrolment.** Lead submits, counsellor calls and nurture clicks are touches, and leads that never enrol are the failed journeys Markov learns from. Leads created within 60 days of the export date are left out by default, because they haven't had time to enrol yet.
+**The conversion is enrolment.** Lead submits, nurture clicks (WhatsApp, email, SMS) and visits are touches, and leads that never enrol are the failed journeys Markov learns from. Leads created within 60 days of the export date are left out by default, because they haven't had time to enrol yet.
 
-Settings: minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, counsellor calls on or off, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
+Settings: minimum lead age, lookback window (default 120 days), re-engagement window, Markov order 1–3, merging repeated touches, brand/non-brand split, per-step or per-touch lead credit, and reconciling lead-level credit to the channel totals.
 
 ## Are these real models?
 
@@ -55,10 +55,9 @@ Load two CSVs from the sidebar.
 lead_id,timestamp,url,touch_type,referrer
 L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&gclid=…,lead_submit,
 L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&utm_medium=reengagement,click,
-L-10001,2026-09-21T10:05:00+05:30,,call,
 ```
 
-`touch_type` is `lead_submit`, `click`, `visit` or `call`. `referrer` is optional.
+`touch_type` is `lead_submit`, `click` or `visit`. `referrer` is optional. **Counsellor calls are not modelled**: they are a sales action rather than a marketing channel, so rows with `touch_type = call` are ignored.
 
 `leads.csv`, one row per lead, **including leads that never enrolled** (leave the dates blank). `created_at` is used for the minimum-lead-age filter. See `data/example-*.csv` for 200 sample leads.
 
@@ -71,14 +70,13 @@ L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30
 
 Parameter names are lower-cased first, so `utm_Medium` works, and unfilled placeholders such as `{gender}` are dropped. Then the first matching rule wins:
 
-1. `touch_type = call` → counsellor call
-2. `gclid` / `gbraid` / `wbraid` → Google Ads (works even when `utm_source` is missing)
-3. `utm_source` = whatsapp / email / sms → that owned channel
-4. `utm_source` + `utm_medium` → Google Ads, Meta Ads, influencer, organic
-5. Internal `media` param: `IGAW-Search` → Google Ads, `Instagram` → influencer
-6. `fbclid` → Meta Ads
-7. Search-engine or social referrer → organic search or organic social
-8. No parameters and no referrer → direct. Anything else → **Unmapped**, flagged for review
+1. `gclid` / `gbraid` / `wbraid` → Google Ads (works even when `utm_source` is missing)
+2. `utm_source` = whatsapp / email / sms → that owned channel
+3. `utm_source` + `utm_medium` → Google Ads, Meta Ads, influencer, organic
+4. Internal `media` param: `IGAW-Search` → Google Ads, `Instagram` → influencer
+5. `fbclid` → Meta Ads
+6. Search-engine or social referrer → organic search or organic social
+7. No parameters and no referrer → direct. Anything else → **Unmapped**, flagged for review
 
 The internal `source` param is the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down. Add rules in `src/parse.js`.
 
@@ -101,7 +99,7 @@ data/                      example export (200 leads) + reference results
 
 ## Caveats
 
-- **The sample data is synthetic**: 10,000 leads, April–November 2026. It has a known pattern: WhatsApp, counsellor calls and influencer touches raise the chance of qualifying; follow-up calls and WhatsApp after qualification raise the chance of enrolling; brand search mostly follows intent. Domains, IDs and campaign names are made up.
+- **The sample data is synthetic**: 10,000 leads, April–November 2026. It has a known pattern: WhatsApp and email clicks and influencer touches raise the chance of qualifying; WhatsApp and email after qualification raise the chance of enrolling; brand search mostly follows intent. Domains, IDs and campaign names are made up.
 - **Markov shows dependence, not causation.** It still credits brand search that only shows up because the lead already intended to convert. Use holdout tests before moving budget.
 - **Data quality matters more than the model.** Untagged WhatsApp links or overwritten sources give a confident but wrong answer from every model.
 

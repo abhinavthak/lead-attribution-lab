@@ -54,7 +54,7 @@
 
         <div class="setting">
           <div class="setting-row"><span class="label">Conversion</span><span class="badge badge-green">Enrolment</span></div>
-          <span class="hint">Lead submits, calls and nurture clicks are touches. Leads that never enrol are the failed journeys.</span>
+          <span class="hint">Lead submits, nurture clicks and visits are touches. Counsellor calls are not modelled. Leads that never enrol are the failed journeys.</span>
         </div>
 
         <div class="setting">
@@ -94,10 +94,6 @@
           <div class="setting-row"><label for="s-collapse">Merge repeated touches</label>
             <span class="switch"><input type="checkbox" id="s-collapse" data-setting="collapseRepeats" /><span></span></span></div>
           <span class="hint">Five WhatsApp clicks in a row count as one step.</span>
-        </div>
-        <div class="setting">
-          <div class="setting-row"><label for="s-calls">Include counsellor calls</label>
-            <span class="switch"><input type="checkbox" id="s-calls" data-setting="includeCalls" /><span></span></span></div>
         </div>
         <div class="setting">
           <div class="setting-row"><label for="s-brand">Split brand search</label>
@@ -215,7 +211,7 @@
       <!-- Try your URLs -->
       <section data-panel="try" class="stack hidden">
         <section class="card">
-          <div class="card-head"><div><h2>Paste a lead's URL dump</h2><p>One touch per line: <code>timestamp, url</code>, with an optional third field for the touch type (<code>lead_submit</code>, <code>click</code>, <code>visit</code>, <code>call</code>). Nothing leaves your browser.</p></div></div>
+          <div class="card-head"><div><h2>Paste a lead's URL dump</h2><p>One touch per line: <code>timestamp, url</code>, with an optional third field for the touch type (<code>lead_submit</code>, <code>click</code>, <code>visit</code>). Nothing leaves your browser.</p></div></div>
           <textarea id="try-input" spellcheck="false" aria-label="Touches, one per line"></textarea>
           <div class="grid-2" style="margin-top:12px; align-items:end">
             <div class="setting" style="padding:0;border:0">

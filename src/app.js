@@ -10,7 +10,7 @@ import { groupedBarChart } from "./charts.js";
 
 const MODEL_COLORS = { markov: "--series-1", first: "--series-2", last: "--series-3", ushaped: "--series-4" };
 const GROUP_COLORS = { Paid: "var(--purple-ink)", Organic: "var(--green)", Owned: "var(--blue-ink)", Other: "var(--ash)" };
-const OWNED = ["whatsapp", "email", "sms", "counsellor_call"];
+const OWNED = ["whatsapp", "email", "sms"];
 
 const state = {
   settings: { ...DEFAULT_SETTINGS },
@@ -93,7 +93,7 @@ function renderKpis() {
   const leadsNote = r.immature > 0 ? `${fmtInt(r.immature)} newer leads left out` : `${fmtInt(r.paths.length)} distinct paths`;
   $("#kpis").innerHTML = [
     ["Leads modelled", fmtInt(r.journeys.length), leadsNote],
-    [event, fmtInt(conv.length), `${pct(r.markov.observedConversionRate)} of leads`],
+    ["Enrolled", fmtInt(conv.length), `${pct(r.markov.observedConversionRate)} of leads`],
     ["Multi-channel journeys", pct(conv.length ? multi / conv.length : 0, 0), "of enrolled leads"],
     ["Paid submits from existing leads", pct(existing, 0), `${fmtInt(r.reeng.paidReengagement)} re-engagements`],
   ]
@@ -112,7 +112,7 @@ function renderInsights() {
   const ownedFirst = OWNED.reduce((a, c) => a + share("first", c), 0);
   const ownedMarkov = OWNED.reduce((a, c) => a + share("markov", c), 0);
   if (ownedMarkov > 0) {
-    items.push(["badge-blue", "Nurture", `First touch gives WhatsApp, email, SMS and counsellor calls ${pct(ownedFirst)} combined. Markov gives them <b>${pct(ownedMarkov)}</b>.`]);
+    items.push(["badge-blue", "Nurture", `First touch gives WhatsApp, email and SMS ${pct(ownedFirst)} combined. Markov gives them <b>${pct(ownedMarkov)}</b>.`]);
   }
   const under = r.channels.filter((c) => groupOf(c) !== "Owned").map((c) => ({ c, d: share("first", c) - share("markov", c) })).sort((a, b) => b.d - a.d)[0];
   if (under && under.d > 0.01) {
@@ -315,7 +315,7 @@ function runTry() {
       ts = new Date(base + i * 86400000).toISOString();
       url = line.replace(/^,\s*/, "");
     }
-    touches.push({ lead_id: "PASTED", timestamp: ts, url: type === "call" ? "" : url, touch_type: type, referrer: "" });
+    touches.push({ lead_id: "PASTED", timestamp: ts, url, touch_type: type, referrer: "" });
   });
   if (touches.length === 0) {
     $("#try-output").innerHTML = `<p class="muted">Paste at least one line.</p>`;
@@ -438,7 +438,6 @@ function renderMethod() {
     <h3>1. From URL to channel</h3>
     <p>Parameter names are lower-cased first (<code>utm_Medium</code> → <code>utm_medium</code>), and unfilled placeholders like <code>{gender}</code> are dropped. Then the first matching rule wins:</p>
     <ol>
-      <li>Touch type <code>call</code> → counsellor call</li>
       <li><code>gclid</code>, <code>gbraid</code> or <code>wbraid</code> present → Google Ads (even with no <code>utm_source</code>)</li>
       <li><code>utm_source</code> = whatsapp / email / sms → that owned channel</li>
       <li><code>utm_source</code> + <code>utm_medium</code> → Google Ads, Meta Ads, influencer or organic</li>
@@ -450,7 +449,7 @@ function renderMethod() {
     <p>The internal <code>source</code> param holds the university, not the traffic source. Campaign, ad group, keyword, program and landing page are kept as tags for drill-down; the model only sees the channel.</p>
     <h3>2. From touches to journeys</h3>
     <ul>
-      <li>The conversion is <b>enrolment</b>. Lead submits, counsellor calls and nurture clicks are touches, so a re-submit through paid stays inside the same journey.</li>
+      <li>The conversion is <b>enrolment</b>. Lead submits, nurture clicks and visits are touches, so a re-submit through paid stays inside the same journey.</li>
       <li>Leads created within the minimum lead age (default 60 days) of the export date are left out. They haven't had time to enrol yet, and counting them as failed journeys would make every channel look weaker.</li>
       <li>Only touches in the lookback window before the conversion count. For leads that never converted, the window ends at their last touch.</li>
       <li>Consecutive touches from the same channel are merged into one step.</li>
@@ -470,15 +469,14 @@ function renderMethod() {
     <p><code>touches.csv</code> – one row per touch:</p>
     <pre class="code">lead_id,timestamp,url,touch_type,referrer
 L-10001,2026-09-14T11:22:00+05:30,https://…/online-bca-lp?utm_source=Google&amp;gclid=…,lead_submit,
-L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_medium=reengagement,click,
-L-10001,2026-09-21T10:05:00+05:30,,call,</pre>
-    <p><code>touch_type</code> is one of <code>lead_submit</code>, <code>click</code>, <code>visit</code>, <code>call</code>. <code>referrer</code> is optional.</p>
+L-10001,2026-09-20T18:40:00+05:30,https://…/?utm_source=whatsapp&amp;utm_medium=reengagement,click,</pre>
+    <p><code>touch_type</code> is one of <code>lead_submit</code>, <code>click</code>, <code>visit</code>. <code>referrer</code> is optional. Rows with <code>touch_type</code> = <code>call</code> are ignored: counsellor calls are a sales action, not a marketing channel, so they are not credited.</p>
     <p><code>leads.csv</code> – one row per lead, including leads that never enrolled (blank dates):</p>
     <pre class="code">lead_id,university,created_at,enrolled_at
 L-10001,univa,2026-09-14T11:22:00+05:30,2026-10-27T16:30:00+05:30</pre>
     <p><code>created_at</code> drives the minimum-lead-age filter.</p>
     <h3>About the sample data</h3>
-    <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp clicks, counsellor calls and influencer touches raise the chance of qualifying; follow-up calls and WhatsApp after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
+    <p>The sample is synthetic: 10,000 leads from April to November 2026, generated with a known pattern. WhatsApp and email clicks and influencer touches raise the chance of qualifying; WhatsApp and email after qualification raise the chance of enrolling; brand search mostly follows intent. URLs reproduce real-export quirks (capital-M <code>utm_Medium</code>, missing <code>utm_source</code>, unfilled placeholders, legacy <code>utm_medium=nurture</code>). Domains, IDs and campaign names are made up.</p>`;
 }
 
 // ---------------------------------------------------------------- downloads

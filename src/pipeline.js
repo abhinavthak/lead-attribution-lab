@@ -16,7 +16,6 @@ export const DEFAULT_SETTINGS = {
   minLeadAgeDays: 60,
   reengagementDays: 45,
   collapseRepeats: true,
-  includeCalls: true,
   splitBrand: false,
   markovOrder: 1,
   splitRule: "step", // "step" | "touch"
@@ -34,6 +33,8 @@ export function toMs(ts) {
 export function prepareTouches(touches, settings) {
   const byLead = new Map();
   for (const t of touches) {
+    // Counsellor calls are a sales action, not a marketing channel: not modelled.
+    if ((t.touch_type ?? "").toLowerCase() === "call") continue;
     const ms = toMs(t.timestamp);
     if (ms === null) continue;
     const parsed = parseTouch(t.url, {
@@ -97,8 +98,7 @@ export function buildJourneys(byLead, leads, settings) {
     const convMs = toMs(lead.enrolled_at);
     const converted = convMs !== null;
 
-    let eligible = all.filter((t) => settings.includeCalls || t.channel !== "counsellor_call");
-    if (converted) eligible = eligible.filter((t) => t.ms <= convMs);
+    const eligible = converted ? all.filter((t) => t.ms <= convMs) : all;
     if (eligible.length === 0) {
       dropped++;
       continue;

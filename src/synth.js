@@ -1,13 +1,13 @@
 // Synthetic lead journeys, shaped like a real CRM touch-log export.
 //
 // The generator has a known "truth" so the models have something to find:
-//  - WhatsApp clicks, counsellor calls and influencer touches raise the daily
-//    chance a lead qualifies (they cause qualification);
+//  - WhatsApp and email clicks and influencer touches raise the daily chance
+//    a lead qualifies (they cause qualification);
 //  - high-intent leads often search the brand name just before qualifying
 //    (brand search follows intent, it barely causes anything) — the pattern
 //    that makes last touch over-credit paid search;
-//  - after qualifying, counsellor follow-up calls and WhatsApp clicks raise
-//    the chance of enrolling; a brand search often comes right before
+//  - after qualifying, WhatsApp and email clicks raise the chance of
+//    enrolling; a brand search often comes right before
 //    enrolment too (intent again);
 //  - most leads never enrol, so the model sees failed journeys too.
 //
@@ -189,12 +189,10 @@ export function generateDataset({
 
     // Day-by-day life of the lead.
     let wa = 0;
-    let calls = 0;
     let emails = 0;
     let influencer = acq === "influencer" ? 1 : 0;
     let qualifiedMs = null;
     const horizon = 80;
-    const callDay = rand() < 0.62 ? 1 + Math.floor(rand() * 3) : null;
 
     for (let d = 1; d <= horizon; d++) {
       const day = dayStart(createdMs) + d * DAY;
@@ -202,11 +200,9 @@ export function generateDataset({
       const week = Math.ceil(d / 7);
       const fade = d > 45 ? 0.4 : 1;
 
-      if (d === callDay && push(day + timeOfDay(), "", "call")) calls++;
       if (rand() < (highIntent ? 0.05 : 0.022) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week), "click")) wa++;
       if (rand() < (highIntent ? 0.022 : 0.01) * fade && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week), "click")) emails++;
       if (rand() < 0.004 * fade) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week), "click");
-      if (wa > 0 && rand() < 0.01 && push(day + timeOfDay(), "", "call")) calls++;
 
       // Re-submits by an existing lead.
       if (rand() < 0.008 * fade) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, pick(rand, PROGRAMS)), "lead_submit");
@@ -215,7 +211,7 @@ export function generateDataset({
       if (rand() < 0.004 * fade) push(day + timeOfDay(), URLS.google_brand(rand, uni, prog), "lead_submit");
 
       const base = highIntent ? 0.011 : 0.0016;
-      const lift = 1 + 0.55 * Math.min(wa, 4) + 0.7 * Math.min(calls, 2) + 0.25 * Math.min(emails, 3) + 0.9 * Math.min(influencer, 2);
+      const lift = 1 + 0.75 * Math.min(wa, 4) + 0.35 * Math.min(emails, 3) + 0.9 * Math.min(influencer, 2);
       if (rand() < Math.min(0.5, base * lift * fade)) {
         qualifiedMs = day + timeOfDay();
         break;
@@ -232,10 +228,9 @@ export function generateDataset({
       qualifiedMs = null;
     }
 
-    // After qualifying: follow-up calls and nurture drive enrolment.
+    // After qualifying: nurture drives enrolment.
     let enrolledMs = null;
     if (qualifiedMs !== null) {
-      let postCalls = 0;
       let postWa = 0;
       let postEmail = 0;
       const qDay = dayStart(qualifiedMs);
@@ -243,7 +238,6 @@ export function generateDataset({
         const day = qDay + d * DAY;
         if (day > endMs) break;
         const week = 10 + Math.ceil(d / 7);
-        if (rand() < (d <= 7 ? 0.14 : 0.03) && push(day + timeOfDay(), "", "call")) postCalls++;
         if (rand() < (highIntent ? 0.045 : 0.02) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "whatsapp", week), "click")) postWa++;
         if (rand() < (highIntent ? 0.02 : 0.01) && push(day + timeOfDay(), URLS.owned(rand, uni, prog, "email", week), "click")) postEmail++;
         if (rand() < 0.004) push(day + timeOfDay(), URLS.owned(rand, uni, prog, "sms", week), "click");
@@ -251,7 +245,7 @@ export function generateDataset({
         if (rand() < 0.003) push(day + timeOfDay(), URLS.google_nonbrand(rand, uni, prog), "lead_submit");
 
         const base = highIntent ? 0.0042 : 0.001;
-        const lift = 1 + 0.6 * Math.min(postCalls, 3) + 0.45 * Math.min(postWa, 3) + 0.2 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
+        const lift = 1 + 0.7 * Math.min(postWa, 3) + 0.3 * Math.min(postEmail, 2) + 0.4 * Math.min(influencer, 2);
         if (rand() < Math.min(0.5, base * lift)) {
           enrolledMs = day + timeOfDay();
           break;

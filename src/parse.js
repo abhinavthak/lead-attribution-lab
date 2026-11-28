@@ -16,7 +16,6 @@ export const CHANNELS = {
   whatsapp: { label: "WhatsApp", group: "Owned" },
   email: { label: "Email", group: "Owned" },
   sms: { label: "SMS", group: "Owned" },
-  counsellor_call: { label: "Counsellor call", group: "Owned" },
   unmapped: { label: "Unmapped", group: "Other" },
 };
 
@@ -84,11 +83,7 @@ function result(source, medium, channel, rule) {
 }
 
 // Returns { source, medium, channel, rule } for one touch.
-function mapChannel(params, { referrer, touchType }) {
-  if (touchType === "call") {
-    return result("counsellor", "call", "counsellor_call", "touch type = call");
-  }
-
+function mapChannel(params, { referrer }) {
   const clickId = CLICK_IDS.find((k) => params[k]);
   if (clickId) {
     return result("google", "cpc", "google_cpc", `${clickId} present`);
@@ -154,7 +149,7 @@ function mapChannel(params, { referrer, touchType }) {
 }
 
 // Full parse of one touch.
-//   raw:      the landing URL ("" for calls)
+//   raw:      the landing URL
 //   options:  { referrer, touchType, splitBrand, brandPattern }
 export function parseTouch(raw, options = {}) {
   const url = safeUrl(raw);
